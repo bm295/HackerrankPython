@@ -115,6 +115,8 @@ Các dòng dưới đây được chuyển từ ghi chú ôn lại đã có, m�
 
 | AZ900-R014 | 2026-11-28 | AZ900-H002 | B (F, T, F, T) | B (F, T, F, T), người học xác nhận | 4/4 | +4 | ARM không phải scripting language; IaC repeatability; không thao tác thủ công; Terraform đa cloud. |
 | AZ900-R015 | 2026-11-28 | AZ900-H006 | A (Azure Storage Account) | A (Azure Storage Account), người học xác nhận | 1/1 | +1 | Blob, Table, Queue, File. |
+| AZ900-R016 | 2026-12-01 | AZ900-H020 | A (ARM service vs ARM templates) | A, người học xác nhận | 1/1 | +1 | ARM là dịch vụ quản lý; template là JSON khai báo, không phải script tuần tự. |
+| AZ900-R017 | 2026-12-01 | AZ900-H006 | B (Azure Storage Account) | B, người học xác nhận | 1/1 | +1 | Blob, Table, Queue, File; lượt ôn mới. |
 
 ## Điểm hiện hành sau khi tính các lần ôn
 
@@ -123,8 +125,8 @@ Các dòng dưới đây được chuyển từ ghi chú ôn lại đã có, m�
 | Domain | Câu riêng biệt | Lượt tính điểm | Điểm thô các lượt | Điểm cộng/trừ | Trung bình có trọng số | Đánh giá |
 | --- | --- | --- | --- | --- | --- | --- |
 | Describe cloud concepts | 11 | 13 | 12/14 | +10 | Cần tính lại theo trọng số từng lượt | Vững |
-| Describe Azure management and governance | 18 | 20 | 24/33 | +15 | Cần tính lại theo trọng số từng lượt | Đang củng cố |
-| Describe Azure architecture and services | 30 | 38 | 32/52 | +12 | Cần tính lại theo trọng số từng lượt | Cần ôn |
+| Describe Azure management and governance | 18 | 21 | 25/34 | +16 | Cần tính lại theo trọng số từng lượt | Đang củng cố |
+| Describe Azure architecture and services | 30 | 39 | 33/53 | +13 | Cần tính lại theo trọng số từng lượt | Cần ôn |
 
 Chưa đủ dữ liệu để kết luận mức sẵn sàng tổng thể: mỗi domain cần ít nhất 15 câu riêng biệt với chủ đề và độ khó đa dạng. Kết quả hiện hành bao gồm các lượt đã xem phản hồi trước đó; không diễn giải thành tỷ lệ đỗ.
 
@@ -179,3 +181,7 @@ Người học xác nhận hai câu đúng: R014 4/4 (+4 governance), R015 1/1 (
 ### 2026-11-28 — Logic Apps và Availability Zone
 
 Người học xác nhận đáp án trợ lý cho cả hai câu. H069 −1, H070 +1; net 0. Architecture 30 câu riêng biệt, 38 lượt, 32/52, +12 theo bảng hiện hành. Chưa tính lại weighted mean.
+
+### 2026-12-01 — Ôn lại ARM và Storage Account
+
+Người học xác nhận cả hai câu đúng. R016 và R017 mỗi lượt +1, tổng +2. Không tăng số câu riêng biệt. Tổng điểm ba domain +39; weighted mean cần đối soát lại.
