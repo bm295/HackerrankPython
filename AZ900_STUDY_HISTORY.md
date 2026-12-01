@@ -87,6 +87,8 @@ Nhật ký ghi lại câu đã luyện, điểm thô và ghi chú để đối c
 
 | AZ900-H069 | 2026-11-28 | 2026-07-20 | Describe Azure architecture and services | Logic Apps vs Functions | Email từ khách hàng cụ thể kích hoạt SMS; người dùng ít kỹ năng kỹ thuật | Trung bình | C (Azure Functions) | A (Azure Logic Apps), người học xác nhận | 0/1 | Sai | Low-code workflow và connectors phù hợp hơn custom code; −1. |
 | AZ900-H070 | 2026-11-28 | 2026-07-20 | Describe Azure architecture and services | Availability Zone | Chọn phạm vi có ít nhất một datacenter | Dễ | C (Availability Zone) | C (Availability Zone), người học xác nhận | 1/1 | Đúng | Zone gồm một hoặc nhiều datacenter với hạ tầng độc lập; không bảo đảm không có outage; +1. |
+| AZ900-H071 | 2026-12-01 | 2026-07-20 | Describe cloud concepts | Pay-as-you-go | Practice question 1/10: đặc điểm PAYG, chọn nhiều | Dễ | A, C | C, D | 1/2 | Một phần | Ảnh chấm 0,5/1; chọn đúng C, sai A, bỏ D. Nhà cung cấp bảo trì hạ tầng; giải phóng tài nguyên để ngừng phí tương ứng. Signed 0 theo quy tắc đã thống nhất; người học xác nhận. |
+| AZ900-H072 | 2026-12-01 | 2026-07-20 | Describe Azure management and governance | Azure Portal continuous updates | Practice question 4/10: bảo trì Portal không yêu cầu downtime | Dễ | False | True | 0/1 | Sai | Ảnh kết quả và người học xác nhận. Bảo trì không yêu cầu downtime không đồng nghĩa không bao giờ có sự cố. Signed −1. |
 
 ## Lịch sử các lần ôn lại
 
@@ -124,8 +126,8 @@ Các dòng dưới đây được chuyển từ ghi chú ôn lại đã có, m�
 
 | Domain | Câu riêng biệt | Lượt tính điểm | Điểm thô các lượt | Điểm cộng/trừ | Trung bình có trọng số | Đánh giá |
 | --- | --- | --- | --- | --- | --- | --- |
-| Describe cloud concepts | 11 | 13 | 12/14 | +10 | Cần tính lại theo trọng số từng lượt | Vững |
-| Describe Azure management and governance | 18 | 21 | 25/34 | +16 | Cần tính lại theo trọng số từng lượt | Đang củng cố |
+| Describe cloud concepts | 12 | 14 | 13/16 | +10 | Cần tính lại theo trọng số từng lượt | Vững |
+| Describe Azure management and governance | 19 | 22 | 25/35 | +15 | Cần tính lại theo trọng số từng lượt | Đang củng cố |
 | Describe Azure architecture and services | 30 | 39 | 33/53 | +13 | Cần tính lại theo trọng số từng lượt | Cần ôn |
 
 Chưa đủ dữ liệu để kết luận mức sẵn sàng tổng thể: mỗi domain cần ít nhất 15 câu riêng biệt với chủ đề và độ khó đa dạng. Kết quả hiện hành bao gồm các lượt đã xem phản hồi trước đó; không diễn giải thành tỷ lệ đỗ.
@@ -185,3 +187,7 @@ Người học xác nhận đáp án trợ lý cho cả hai câu. H069 −1, H07
 ### 2026-12-01 — Ôn lại ARM và Storage Account
 
 Người học xác nhận cả hai câu đúng. R016 và R017 mỗi lượt +1, tổng +2. Không tăng số câu riêng biệt. Tổng điểm ba domain +39; weighted mean cần đối soát lại.
+
+### 2026-12-01 — PAYG và Azure Portal
+
+Người học xác nhận hai câu H071/H072. Điểm thô lần lượt 1/2 và 0/1, signed 0 và −1. Tổng ba domain +38; tỷ lệ thô 71/104. Chưa tính lại weighted mean.
