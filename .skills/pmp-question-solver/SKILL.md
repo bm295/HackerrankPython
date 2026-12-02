@@ -154,6 +154,8 @@ Add a concise uncertainty note only when needed to assess the lesson; keep sourc
 
 - When missing stakeholder input has already caused decision-making conflict, prioritize direct dialogue to understand concerns before formal risk analysis or contingency planning. Written feedback can supplement dialogue; assess strategic alignment and benefits after hearing the affected stakeholders. Do not confuse existing interpersonal conflict with uncertain future risk.
 
+- When a key team member announces an impending resignation during a critical phase, prefer proactive collaboration with their line manager to plan transition and mitigate disruption over merely logging risk or notifying stakeholders, when these are the alternatives. Respect confidentiality and staffing authority; assess schedule impact, knowledge transfer and replacement options. Do not treat risk documentation as unnecessary or assume the resignation is already effective.
+
 ## Answer format
 
 Use this structure, scaled to the question's complexity and translated into the user's preferred language:
