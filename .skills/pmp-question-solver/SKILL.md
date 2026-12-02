@@ -152,6 +152,8 @@ Add a concise uncertainty note only when needed to assess the lesson; keep sourc
 
 - When a persistent technical issue already exists and threatens delivery, prefer recording its current impact and urgency in the issue log over convening all stakeholders, training without evidence of a skills gap, or team building, when these are the available options. Logging enables ownership and tracking but does not replace timely resolution or necessary escalation; do not assume documentation must always precede urgent action.
 
+- When missing stakeholder input has already caused decision-making conflict, prioritize direct dialogue to understand concerns before formal risk analysis or contingency planning. Written feedback can supplement dialogue; assess strategic alignment and benefits after hearing the affected stakeholders. Do not confuse existing interpersonal conflict with uncertain future risk.
+
 ## Answer format
 
 Use this structure, scaled to the question's complexity and translated into the user's preferred language:
