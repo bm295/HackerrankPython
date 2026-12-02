@@ -35,7 +35,7 @@ Tìm keyword và mục tiêu câu hỏi trong bảng, rồi đọc mục PMP tư
 | Work completed last Sprint, estimate next iteration, velocity | [PMP-019](#pmp-019) | Dùng khối lượng đã hoàn thành mỗi iteration để dự báo, có điều chỉnh theo capacity và bối cảnh. |
 | Slow approvals, another department, blocked, unable to resolve dependency | [PMP-020](#pmp-020) | Khi nhóm không tự tháo gỡ được blocker liên phòng ban, PM chủ động phối hợp và theo dõi đến khi giải quyết. |
 | Neighboring business, believes it will be affected, stakeholder register | [PMP-021](#pmp-021) | Nhận diện bên cho rằng mình chịu ảnh hưởng và lên cách trao đổi phù hợp ngay khi lập kế hoạch. |
-| Balanced matrix, functional manager, competing demands, key team member, milestone at risk | [PMP-022](#pmp-022) | Thương lượng phân bổ thời gian với functional manager trước khi chọn phương án dự phòng hoặc escalation. |
+| Balanced matrix, functional manager, competing demands, key team member, milestone at risk, resignation, transition plan | [PMP-022](#pmp-022) | Thương lượng phân bổ thời gian với functional manager trước khi chọn phương án dự phòng hoặc escalation. |
 | No additional revenue, financial return, user safety, nonfinancial benefits | [PMP-023](#pmp-023) | Cùng stakeholder đánh giá tổng giá trị trước khi ưu tiên hoặc loại tính năng. |
 | Related projects, duplicating effort, conflicting decisions, combined benefit | [PMP-024](#pmp-024) | Nhận diện nhu cầu điều phối cấp program để đạt lợi ích chung. |
 | Morale has dropped, going through the motions, lasting engagement, broader vision | [PMP-025](#pmp-025) | Kết nối công việc hằng ngày của cả nhóm với mục tiêu và tác động thực tế lên khách hàng. |
@@ -395,6 +395,9 @@ Bổ sung cho PMP-006. Chọn công thức có giả định phù hợp với đ
 <a id="pmp-022"></a>
 
 ## PMP-022 | Thương lượng phân bổ nhân sự trong balanced matrix
+
+**Ví dụ đã xác nhận — key team member impending resignation:** Thành viên chủ chốt dự định nộp đơn nghỉ việc trong giai đoạn quan trọng. Chọn D: phối hợp chủ động với line manager để lập transition plan, chuyển giao kiến thức, xem xét người thay thế và giảm gián đoạn. Ghi risk register và đánh giá deadline vẫn cần thiết nhưng không thay thế kế hoạch giảm thiểu. Tôn trọng bảo mật và thẩm quyền nhân sự; không giả định thành viên đã nghỉ.
+
 
 **Dấu hiệu:** Functional manager nhiều lần điều một thành viên chủ chốt sang công việc vận hành, khiến milestone có nguy cơ trễ. Đề hỏi PM làm gì trước.
 
