@@ -112,6 +112,9 @@ Khi threat đã được ghi trong risk register, nay thực sự xảy ra và l
 
 ## PMP-004 | Phân tích câu hỏi về nhóm bức xúc vì thay đổi liên tục
 
+**Ví dụ đã xác nhận:** Stakeholders quan trọng vắng mặt trong cuộc họp về strategic alignment và business benefits, dẫn đến xung đột quyết định. Chọn A — đối thoại trực tiếp để hiểu mối lo trước; B — lấy phản hồi bằng văn bản có thể hỗ trợ; C — formal risk analysis và D — contingency plan chưa giải quyết xung đột hiện hữu. Phân biệt conflict đang xảy ra với rủi ro tương lai; sau đối thoại, đánh giá lại alignment và benefits cùng các bên.
+
+
 **Dấu hiệu:** Nhóm bức xúc, muốn ít thay đổi hơn; đề hỏi PM nên làm gì FIRST. Domain chính: People.
 
 **Liên hệ lý thuyết:** Active listening giúp hiểu trải nghiệm của nhóm; emotional intelligence giúp nhận diện và phản hồi cảm xúc; servant leadership chú trọng hỗ trợ nhóm và tháo gỡ trở ngại. Bức xúc là dấu hiệu cần tìm hiểu, chưa chứng minh change management process bị lỗi.
