@@ -13,6 +13,9 @@ Keywords giúp tìm phần hướng dẫn phù hợp; luôn đọc yêu cầu v�
 | distributing traffic, multiple instances, availability zones within a region | [AZ900-005](#az900-005) | Load Balancer chia traffic tới backend khỏe mạnh; kiểm tra cấu hình đa zone và tách biệt autoscale. |
 | various formats, Blob, Table, Queue, File, Storage Account | [AZ900-006](#az900-006) | Nhận diện nhóm dịch vụ Azure Storage và phân biệt Table Storage với SQL Database. |
 | fully serverless compute, Functions, triggers, storage account, language, event-driven scaling | [AZ900-007](#az900-007) | Phân biệt hạ tầng máy chủ với storage, trigger và cách scale theo hosting plan. |
+| serverless benefits, end-to-end delivery, faster time to market | [AZ900-007](#az900-007) | LinkedIn chấp nhận cả bốn lợi ích, kể cả end-to-end delivery. |
+| Azure mobile application, Cloud Shell, Azure Portal | [AZ900-020](#az900-020) | Key LinkedIn chọn Cloud Shell và Portal; CLI/PowerShell chạy gián tiếp qua Cloud Shell. |
+| service level agreement, SLA, contract | [AZ900-030](#az900-030) | Thỏa thuận mức dịch vụ giữa nhà cung cấp và khách hàng. |
 | web tier, 250 GB, dedicated compute, custom domain, SSL | [AZ900-008](#az900-008) | Xác định 250 GB là quota App Service hay dữ liệu ở Azure Storage riêng trước khi chọn tier. |
 | consumption-based, pay only, capacity utilized, reservation, fixed-cost serverless | [AZ900-009](#az900-009) | Xác định đơn vị tính phí và phạm vi cam kết; consumption bao gồm nhiều loại tài nguyên. |
 | sovereign region, national cloud, China, East US, Germany | [AZ900-010](#az900-010) | Phân biệt loại cloud với đơn vị vận hành; kiểm tra thông tin Azure Germany cũ. |
@@ -143,6 +146,8 @@ Keywords giúp tìm phần hướng dẫn phù hợp; luôn đọc yêu cầu v�
 <a id="az900-007"></a>
 
 ## AZ900-007 | Azure Functions và serverless compute
+
+**Lợi ích serverless:** Key LinkedIn xác nhận faster time to market, end-to-end delivery, dynamic scaling và efficient resource use đều đúng. End-to-end delivery ở đây là khả năng tập trung xây dựng sản phẩm nhờ giảm quản trị hạ tầng, không phải nhà cung cấp đảm nhiệm toàn bộ ứng dụng.
 
 **Dấu hiệu:** Serverless compute, event-driven code, HTTP trigger, short tasks, minimal management overhead.
 
@@ -332,6 +337,8 @@ Keywords giúp tìm phần hướng dẫn phù hợp; luôn đọc yêu cầu v�
 
 ## AZ900-020 | Phân biệt Azure Monitor và Azure Portal
 
+**Azure mobile app:** Key LinkedIn chọn Azure Cloud Shell và Azure Portal, không chọn Azure CLI hay Azure PowerShell riêng. Về kỹ thuật CLI và PowerShell có thể chạy thông qua Cloud Shell; phân biệt công cụ truy cập với môi trường lệnh. Không suy diễn rằng CLI/PowerShell bắt buộc cài trên desktop.
+
 **Dấu hiệu:** Centralized monitoring, telemetry, alerts, automated response, unified web console, graphical interface.
 
 **Nhóm kiến thức:** Describe Azure management and governance → monitoring tools và resource management tools.
@@ -479,6 +486,8 @@ Keywords giúp tìm phần hướng dẫn phù hợp; luôn đọc yêu cầu v�
 <a id="az900-030"></a>
 
 ## AZ900-030 | Public Preview và cam kết SLA
+
+**Định nghĩa SLA:** Thỏa thuận giữa nhà cung cấp dịch vụ và khách hàng về mức dịch vụ cam kết; không mặc định áp dụng cho mọi dịch vụ miễn phí hoặc preview.
 
 **Dấu hiệu** Public Preview, support, service-level agreement, General Availability (GA).
 
