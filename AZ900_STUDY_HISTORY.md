@@ -90,6 +90,10 @@ Nhật ký ghi lại câu đã luyện, điểm thô và ghi chú để đối c
 | AZ900-H071 | 2026-12-01 | 2026-07-20 | Describe cloud concepts | Pay-as-you-go | Practice question 1/10: đặc điểm PAYG, chọn nhiều | Dễ | A, C | C, D | 1/2 | Một phần | Ảnh chấm 0,5/1; chọn đúng C, sai A, bỏ D. Nhà cung cấp bảo trì hạ tầng; giải phóng tài nguyên để ngừng phí tương ứng. Signed 0 theo quy tắc đã thống nhất; người học xác nhận. |
 | AZ900-H072 | 2026-12-01 | 2026-07-20 | Describe Azure management and governance | Azure Portal continuous updates | Practice question 4/10: bảo trì Portal không yêu cầu downtime | Dễ | False | True | 0/1 | Sai | Ảnh kết quả và người học xác nhận. Bảo trì không yêu cầu downtime không đồng nghĩa không bao giờ có sự cố. Signed −1. |
 
+| AZ900-H073 | 2026-12-02 | 2026-07-20 | Describe cloud concepts | Serverless benefits | LinkedIn 1/3: lợi ích serverless | Dễ | A, C, D (trợ lý) | A, B, C, D (provider-confirmed) | 3/4 | Sai theo LinkedIn; một phần theo điểm thành phần | Bỏ B end-to-end delivery; +3 điểm thành phần, bỏ trống không trừ. Không đồng nghĩa nhà cung cấp chịu toàn bộ trách nhiệm ứng dụng. |
+| AZ900-H074 | 2026-12-02 | 2026-07-20 | Describe Azure management and governance | Azure mobile app | LinkedIn 2/3: management tools trên mobile | Trung bình; đề mơ hồ | A, B, C (trợ lý) | A, D (provider-confirmed) | 1/2 | Sai | +1 −2 = −1 theo lựa chọn; loại khỏi readiness vì CLI và PowerShell có thể chạy qua Cloud Shell. |
+| AZ900-H075 | 2026-12-02 | 2026-07-20 | Kiến thức bổ trợ, ngoài mục tiêu nêu riêng | SLA | LinkedIn 3/3: định nghĩa SLA | Dễ | B (trợ lý) | B (người dùng xác nhận) | 1/1 | Đúng | Thỏa thuận mức dịch vụ giữa khách hàng và Azure; +1 điểm bổ trợ. |
+
 ## Lịch sử các lần ôn lại
 
 Các dòng dưới đây được chuyển từ ghi chú ôn lại đã có, mỗi lượt tính đúng một lần; điểm domain kế thừa phân loại và độ khó của câu gốc.
@@ -126,7 +130,7 @@ Các dòng dưới đây được chuyển từ ghi chú ôn lại đã có, m�
 
 | Domain | Câu riêng biệt | Lượt tính điểm | Điểm thô các lượt | Điểm cộng/trừ | Trung bình có trọng số | Đánh giá |
 | --- | --- | --- | --- | --- | --- | --- |
-| Describe cloud concepts | 12 | 14 | 13/16 | +10 | Cần tính lại theo trọng số từng lượt | Vững |
+| Describe cloud concepts | 13 | 15 | 16/20 | +13 | Cần tính lại theo trọng số từng lượt | Chờ đối soát |
 | Describe Azure management and governance | 19 | 22 | 25/35 | +15 | Cần tính lại theo trọng số từng lượt | Đang củng cố |
 | Describe Azure architecture and services | 30 | 39 | 33/53 | +13 | Cần tính lại theo trọng số từng lượt | Cần ôn |
 
@@ -191,3 +195,7 @@ Người học xác nhận cả hai câu đúng. R016 và R017 mỗi lượt +1,
 ### 2026-12-01 — PAYG và Azure Portal
 
 Người học xác nhận hai câu H071/H072. Điểm thô lần lượt 1/2 và 0/1, signed 0 và −1. Tổng ba domain +38; tỷ lệ thô 71/104. Chưa tính lại weighted mean.
+
+### 2026-12-02 — Đối chiếu ba câu trả lời của trợ lý
+
+H073–H075: người dùng xác nhận hai câu sai, một câu đúng. Điểm theo câu của LinkedIn 1/3; signed theo câu −1 (chỉ số riêng của trợ lý). Điểm thành phần theo skill: +3, −1, +1; H074 loại khỏi readiness do đề mơ hồ, H075 lưu bổ trợ. Chỉ H073 cộng +3 vào bảng domain hiện hành. Các đáp án là của trợ lý, không phải bằng chứng năng lực độc lập của người học; bảng hiện hành kế thừa cách ghi lịch sử trước đó và chưa được đối soát toàn bộ.
