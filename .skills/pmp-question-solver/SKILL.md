@@ -150,6 +150,8 @@ Add a concise uncertainty note only when needed to assess the lesson; keep sourc
 
 - When rescheduling exposes new risks from concurrent critical activities, review and analyze those risks with the team before selecting responses; do not assume concurrency necessarily causes delay. This sequence applies absent urgent protective action.
 
+- When a persistent technical issue already exists and threatens delivery, prefer recording its current impact and urgency in the issue log over convening all stakeholders, training without evidence of a skills gap, or team building, when these are the available options. Logging enables ownership and tracking but does not replace timely resolution or necessary escalation; do not assume documentation must always precede urgent action.
+
 ## Answer format
 
 Use this structure, scaled to the question's complexity and translated into the user's preferred language:
