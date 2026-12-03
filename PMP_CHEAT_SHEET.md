@@ -206,6 +206,9 @@ Ví dụ **SPI = 1,2; CPI = 0,76**: giá trị công việc đạt được bằ
 <a id="pmp-008"></a>
 
 ## PMP-008 | Nhận diện charter và hiểu business case trước khi xin phê duyệt
+
+**Lần luyện xác nhận lại (2026-12-03):** Practice Question 2 chỉ cung cấp assumptions, high-level risk, preliminary scope. Key D — hiểu business case; người học chọn B (schedule), trợ lý chọn C (charter approval). Quy tắc PMP-008 đã có nhưng chưa được áp dụng đúng: kiểm tra bằng chứng business case đã được hiểu và charter đã sẵn sàng trước khi chọn approval.
+
 **PM mới được phân công vào dự án agile:** Nếu tổ chức khởi động dự án mới và hỏi hành động *FIRST*, lựa chọn rà soát **project charter** giúp PM nắm mục tiêu, high-level deliverables, ràng buộc và thẩm quyền trước khi điều chỉnh schedule hay ngân sách. Không suy ra có former PM và project diary khi đề không nói đến việc bàn giao. Agile không tự động loại bỏ charter; tuy nhiên không mặc định mọi sáng kiến agile đều có charter nếu đề không cung cấp căn cứ.
 
 
