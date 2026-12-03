@@ -9,6 +9,7 @@ Tìm keyword và mục tiêu câu hỏi trong bảng, rồi đọc mục PMP tư
 | Lessons learned, busy team, multiple projects, project meetings, deliverable accepted | [PMP-035](#pmp-035) | Thu thập liên tục trong các cuộc họp phù hợp và cập nhật register, không chờ nghiệm thu. |
 | Sustainability, negative environmental impact, avoid, minimize, restore, offset | [PMP-037](#pmp-037) | Ưu tiên phòng tránh tác động ngay từ nguồn khi khả thi. |
 | International kick-off, stakeholder engagement, time zones, delegates, attendance | [PMP-038](#pmp-038) | Đảm bảo người cần thiết tham dự; cân nhắc lịch phù hợp múi giờ. |
+| Shared developer, waterfall, Scrum, resource allocation | [PMP-040](#pmp-040) | Xem xét ràng buộc thời điểm; đáp án C theo key cụ thể, không phải quy tắc chung. |
 | Effort estimation, oversized tasks, 5–200 points, decomposition | [PMP-039](#pmp-039) | Phân rã task lớn và ước lượng lại trước khi đổi kỹ thuật. |
 | FIRST, NEXT; hành động đầu tiên hoặc tiếp theo | [PMP-001](#pmp-001) | Phân biệt bước cần làm ngay với giải pháp cuối cùng. |
 | Change request, scope creep, baseline, approval, backlog; fixed go-live date, additional scope, fully committed; cannot agree how to implement changes; fixed budget, regulated scope | [PMP-002](#pmp-002) | Xác định thẩm quyền và quy trình thay đổi; scope tăng nhưng giữ ngày giao cần phân tích tác động và phương án trước khi xin phê duyệt. |
@@ -611,3 +612,11 @@ Bổ sung cho PMP-006. Chọn công thức có giả định phù hợp với đ
 **Cách phân tích đáp án:** A — chia task thành sub-tasks (người học xác nhận). B — đổi kỹ thuật ước lượng và D — hiệu chỉnh thang điểm chưa trực tiếp xử lý task quá lớn; C — cố định điểm cho mọi task không phản ánh effort khác nhau.
 
 **Bẫy:** Không coi decomposition là kỹ thuật nén tiến độ hay đảm bảo giảm tổng effort. Nếu có bằng chứng phương pháp ước lượng không phù hợp, vẫn có thể thay đổi phương pháp.
+
+<a id="pmp-040"></a>
+
+## PMP-040 | Phân bổ chuyên gia dùng chung giữa Waterfall và Scrum
+
+**Tình huống:** Hai dự án cần cùng một developer chủ chốt; một Waterfall, một Scrum. Đáp án chính thức do người học xác nhận: C — Waterfall vì các giai đoạn có nhu cầu chuyên môn tại thời điểm định trước. Người học chọn D; trợ lý dự đoán B, cả hai sai.
+
+**Bài học:** Xem xét ràng buộc thời điểm và phụ thuộc giữa các giai đoạn, không chỉ quick wins hay tiến độ đã đạt. Đề không đủ dữ liệu để kết luận phân bổ tối ưu trong thực tế. Không suy rộng rằng Waterfall luôn ưu tiên hơn Scrum; cần cân nhắc giá trị, ưu tiên tổ chức, năng lực, phụ thuộc và thương lượng nguồn lực.
