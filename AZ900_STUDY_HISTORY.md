@@ -199,3 +199,16 @@ Người học xác nhận hai câu H071/H072. Điểm thô lần lượt 1/2 v�
 ### 2026-12-02 — Đối chiếu ba câu trả lời của trợ lý
 
 H073–H075: người dùng xác nhận hai câu sai, một câu đúng. Điểm theo câu của LinkedIn 1/3; signed theo câu −1 (chỉ số riêng của trợ lý). Điểm thành phần theo skill: +3, −1, +1; H074 loại khỏi readiness do đề mơ hồ, H075 lưu bổ trợ. Chỉ H073 cộng +3 vào bảng domain hiện hành. Các đáp án là của trợ lý, không phải bằng chứng năng lực độc lập của người học; bảng hiện hành kế thừa cách ghi lịch sử trước đó và chưa được đối soát toàn bộ.
+
+### 2026-12-03 — Kết quả trợ lý, LinkedIn bộ 4 câu
+
+Người dùng xác nhận cả bốn dự đoán của trợ lý đúng. Đây là điểm trợ lý, không phải lượt trả lời độc lập của người học. Không thay đổi learner readiness hoặc bảng điểm legacy.
+
+| ID | Câu | Domain | Chủ đề | Đáp án trợ lý | Key người dùng xác nhận | Điểm thô | Signed tutor delta |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AZ900-T001 | 1/4 | Describe Azure architecture and services | Dịch vụ tương tự AWS IAM | D (Azure Active Directory) | D | 1/1 | +1 |
+| AZ900-T002 | 2/4 | Describe Azure management and governance | Purview data discoverability qua business glossary | A | A | 1/1 | +1 |
+| AZ900-T003 | 3/4 | Describe Azure architecture and services | Scope tổ chức subscriptions | C (Management Groups) | C | 1/1 | +1 |
+| AZ900-T004 | 4/4 | Describe Azure architecture and services | Thay Resource Groups bằng Management Groups để áp Policy/RBAC | A (Management Groups) | A | 1/1 | +1 |
+
+Tổng lượt: 4/4, signed tutor +4 (Architecture +3, Governance +1). Các câu 3 và 4 cùng khái niệm AZ900-012 nhưng khác câu hỏi. Không tự động chia sẻ tài nguyên giữa subscriptions. Các bản ghi T tách riêng khỏi H/R lịch sử để tránh nhầm actor.
