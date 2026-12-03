@@ -156,6 +156,8 @@ Add a concise uncertainty note only when needed to assess the lesson; keep sourc
 
 - When a key team member announces an impending resignation during a critical phase, prefer proactive collaboration with their line manager to plan transition and mitigate disruption over merely logging risk or notifying stakeholders, when these are the alternatives. Respect confidentiality and staffing authority; assess schedule impact, knowledge transfer and replacement options. Do not treat risk documentation as unnecessary or assume the resignation is already effective.
 
+- When effort estimates range from small tasks to very large tasks (e.g., 5–200 hour-equivalent points) and the goal is scheduling accuracy and manageability, prefer decomposing oversized tasks and re-estimating with the team before changing the estimation technique, unless evidence identifies the technique itself as the problem. Distinguish time-based units from relative story points; decomposition does not guarantee lower total effort or shorter duration.
+
 ## Answer format
 
 Use this structure, scaled to the question's complexity and translated into the user's preferred language:
