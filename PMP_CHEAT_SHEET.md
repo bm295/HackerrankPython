@@ -9,6 +9,7 @@ Tìm keyword và mục tiêu câu hỏi trong bảng, rồi đọc mục PMP tư
 | Lessons learned, busy team, multiple projects, project meetings, deliverable accepted | [PMP-035](#pmp-035) | Thu thập liên tục trong các cuộc họp phù hợp và cập nhật register, không chờ nghiệm thu. |
 | Sustainability, negative environmental impact, avoid, minimize, restore, offset | [PMP-037](#pmp-037) | Ưu tiên phòng tránh tác động ngay từ nguồn khi khả thi. |
 | International kick-off, stakeholder engagement, time zones, delegates, attendance | [PMP-038](#pmp-038) | Đảm bảo người cần thiết tham dự; cân nhắc lịch phù hợp múi giờ. |
+| Effort estimation, oversized tasks, 5–200 points, decomposition | [PMP-039](#pmp-039) | Phân rã task lớn và ước lượng lại trước khi đổi kỹ thuật. |
 | FIRST, NEXT; hành động đầu tiên hoặc tiếp theo | [PMP-001](#pmp-001) | Phân biệt bước cần làm ngay với giải pháp cuối cùng. |
 | Change request, scope creep, baseline, approval, backlog; fixed go-live date, additional scope, fully committed; cannot agree how to implement changes; fixed budget, regulated scope | [PMP-002](#pmp-002) | Xác định thẩm quyền và quy trình thay đổi; scope tăng nhưng giữ ngày giao cần phân tích tác động và phương án trước khi xin phê duyệt. |
 | New team member, mid-sprint, finish sooner, stakeholder adds resources | [PMP-036](#pmp-036) | Theo key câu này, gia nhập sau Sprint để tránh gián đoạn; không phải lệnh cấm tuyệt đối. |
@@ -598,3 +599,15 @@ Bổ sung cho PMP-006. Chọn công thức có giả định phù hợp với đ
 **Cách phân tích đáp án:** Trong bộ lựa chọn này, C — đảm bảo participants cần thiết hoặc delegates có thể tham dự — được đánh giá là tốt nhất vì gắn trực tiếp với participation. B — tìm lịch phù hợp múi giờ — là distractor mạnh, đồng thời là biện pháp thực tế để đạt được C. Kết hợp lịch phù hợp và xác nhận đại diện có thẩm quyền trong thực tế.
 
 **Bẫy:** Không suy ra B luôn sai: nếu câu hỏi hỏi cụ thể về scheduling accessibility, B có thể phù hợp hơn. Đây là đáp án suy luận, chưa có answer key độc lập.
+
+<a id="pmp-039"></a>
+
+## PMP-039 | Phân rã task lớn trước khi thay đổi kỹ thuật ước lượng
+
+**Dấu hiệu:** Nhóm dùng 1 point = 1 giờ, task dao động 5–200 points; mục tiêu tăng hiệu quả và độ chính xác lập lịch.
+
+**Liên hệ lý thuyết:** Decomposition chia công việc thành phần nhỏ dễ quản lý, làm rõ phạm vi, phụ thuộc và bất định; nhóm có thể ước lượng lại từng phần. Đơn vị giờ trong đề không đồng nghĩa với story points tương đối.
+
+**Cách phân tích đáp án:** A — chia task thành sub-tasks (người học xác nhận). B — đổi kỹ thuật ước lượng và D — hiệu chỉnh thang điểm chưa trực tiếp xử lý task quá lớn; C — cố định điểm cho mọi task không phản ánh effort khác nhau.
+
+**Bẫy:** Không coi decomposition là kỹ thuật nén tiến độ hay đảm bảo giảm tổng effort. Nếu có bằng chứng phương pháp ước lượng không phù hợp, vẫn có thể thay đổi phương pháp.
