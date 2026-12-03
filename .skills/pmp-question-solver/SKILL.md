@@ -160,6 +160,8 @@ Add a concise uncertainty note only when needed to assess the lesson; keep sourc
 
 - Confirmed practice-key exception: for the shared high-performing developer across waterfall and Scrum question, the supplied key is C (waterfall, predetermined phase-specific expertise), not B (immediate deliverables). When a question explicitly contrasts lifecycle scheduling constraints, consider fixed phase dependencies and timing of scarce expertise rather than assuming quick wins are decisive. This is a question-specific key, not a universal waterfall priority rule; actual allocation requires organizational priorities, dependencies, capacity and negotiation. The question lacks enough detail to establish a unique real-world allocation.
 
+- When numerous known issues have been discussed but remain unresolved, and the alternatives are more meetings, a dedicated team, or prioritization by impact, prefer prioritization by impact and urgency before allocating resources; then assign owners and track resolution. Do not delay urgent protective action.
+
 ## Answer format
 
 Use this structure, scaled to the question's complexity and translated into the user's preferred language:
