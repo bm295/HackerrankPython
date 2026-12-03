@@ -89,6 +89,9 @@ Khi nhiều thay đổi được nhận diện trong execution và nhóm chưa t
 
 ## PMP-003 | Nhận diện risk hay issue trước khi chọn cách xử lý
 
+**Ví dụ đã xác nhận — logistical challenges:** Nhiều vấn đề logistics đã được thảo luận nhưng ít vấn đề được giải quyết. Chọn C — ưu tiên theo tác động tiềm tàng đến sự kiện; sau đó phân công owner, xử lý và theo dõi. Tăng họp hoặc lập đội chuyên trách chưa chắc hiệu quả nếu chưa xác định ưu tiên. Không trì hoãn hành động khẩn cấp.
+
+
 **Rủi ro mới do đổi lịch:** Khi các hoạt động critical diễn ra đồng thời sau khi điều chỉnh lịch vì thiếu nhân sự, cùng nhóm xem xét rủi ro mới (A) trước khi chọn response (D). Đánh giá phụ thuộc, nguồn lực, xác suất và tác động; không mặc định phải quay lại lịch cũ hoặc dừng dự án. Đáp án A đã được người học xác nhận.
 
 **Dấu hiệu:** Chú ý sự kiện “có thể xảy ra” hay “đã xảy ra”. Domain liên quan: Business Environment, theo ECO tháng 7/2026.
