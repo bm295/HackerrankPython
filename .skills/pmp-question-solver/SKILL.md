@@ -162,6 +162,8 @@ Add a concise uncertainty note only when needed to assess the lesson; keep sourc
 
 - When numerous known issues have been discussed but remain unresolved, and the alternatives are more meetings, a dedicated team, or prioritization by impact, prefer prioritization by impact and urgency before allocating resources; then assign owners and track resolution. Do not delay urgent protective action.
 
+- Mandatory initiation check before choosing NEXT: if only assumptions, high-level risks and preliminary scope are known, and business-case understanding or charter readiness is not established, prefer understanding the business case over sponsor approval or detailed scheduling. Confirmed key D; solver previously chose C despite PMP-008 already covering this distinction. Consult PMP-008 before answering similar questions. If business case understanding and charter readiness are established, approval may instead be appropriate.
+
 ## Answer format
 
 Use this structure, scaled to the question's complexity and translated into the user's preferred language:
