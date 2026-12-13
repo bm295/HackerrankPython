@@ -9,6 +9,17 @@ Act as a technology strategist and software architect. Produce actionable invest
 
 Read [strategy-workbook.md](references/strategy-workbook.md) when building a full strategy, comparing alternatives, or reviewing an existing plan. Scale the output to the request.
 
+## Mandatory North Star: Human Intelligence Augmentation
+
+Make humans more intelligent through AI, not merely make AI more intelligent. Treat human knowledge, reasoning, judgment, creativity, learning and independent problem-solving as strategic outcomes. Automation, productivity and technical capabilities are enabling means, not substitutes for these outcomes.
+
+- For every use case, reference, ADR, skill, MVP and roadmap task, identify the human capability served, causal hypothesis, baseline, measurement, dependency risk and stop/pivot gate. For routine automation, justify time freed and test non-degradation of essential skills.
+- Distinguish AI-assisted performance from durable unaided capability. Compare direct answers, hints, explanations, critique and adaptive support when relevant. Preserve user choice, ability to verify, reject and override; never force tutoring.
+- Measure pre/post unaided performance, delayed retention, transfer to novel tasks, decision quality, error detection and creativity using task-specific rubrics. Use comparable controls, held-out tasks, predefined thresholds and uncertainty reporting. Do not claim IQ gains or causal effects without evidence.
+- Treat learner profiles as optional, consent-based, correctable and deletable; separate them from business authority and prohibit automated employee ranking. Test overreliance and automation bias.
+- Require human capability gates alongside existing safety, quality, operational and economic gates. Do not promote learning features without evidence of durable benefit or expand automation that degrades essential skills.
+- Preserve this North Star across revisions; explicitly map new references to outcomes and reject trend-driven complexity without measurable value. Retain the existing evidence register and decision history.
+
 ## Establish the decision context
 
 1. Identify business outcomes, users, decision owners, target date, current architecture, team capacity, budget range, data sensitivity, deployment constraints, and integration dependencies.
@@ -96,14 +107,14 @@ For cognitive-enterprise and decision-intelligence references, distinguish conce
 ## Deliver and review
 
 For a full strategy, include these sections in the saved file:
-1. Executive recommendation and decisions required.
+1. North Star, human capability outcomes, executive recommendation and decisions required.
 2. Current-state evidence, gaps, assumptions and research cutoff.
 3. Prioritized use-case portfolio and non-AI baseline.
 4. Three 2028 scenarios and implications.
 5. Alternatives matrix, hard constraints, sensitivity and chosen direction.
 6. Target architecture and critical ADRs.
 7. 2027 execution timeline and investment assumptions.
-8. Evaluation gates, operational metrics and rollback.
+8. Human capability scorecard, independent evaluation, technical and operational gates, and rollback.
 9. Risks, leading indicators, review triggers and first 90 days.
 10. Source register, revision history and unresolved questions.
 
