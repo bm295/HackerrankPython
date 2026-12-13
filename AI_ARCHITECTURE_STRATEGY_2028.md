@@ -18,6 +18,16 @@ Lấy lĩnh vực phát triển phần mềm làm môi trường ứng dụng v�
 
 Việc lựa chọn công nghệ, thiết kế kiến trúc và đầu tư phát triển phải dựa trên mức độ đóng góp vào các mục tiêu chiến lược, được kiểm chứng bằng kết quả thực tế trước khi mở rộng phạm vi ứng dụng.
 
+## Mục tiêu chiến lược 2028
+
+| Mục tiêu đến cuối 2028 | Kết quả cần chứng minh |
+| --- | --- |
+| O28-01 · Nâng cao kiến thức và khả năng học hỏi | Con người hiểu vấn đề sâu hơn, kiểm chứng được nguồn, ghi nhớ kiến thức và vận dụng vào tình huống mới. Đo bằng bài kiểm tra trước/sau, retention và transfer. |
+| O28-05 · Phát triển tư duy và khả năng giải quyết vấn đề độc lập | Con người phân tích vấn đề, phản biện giả định và giải quyết tác vụ mới với ít trợ giúp hơn. Đo chất lượng lập luận và kết quả thực hiện độc lập. |
+| O28-06 · Nâng cao chất lượng quyết định và sáng tạo | Con người tạo ra nhiều phương án phù hợp, cân nhắc trade-off, phát hiện đề xuất sai và giải thích quyết định. Đo bằng rubric độc lập, chất lượng quyết định và tính khả thi của phương án. |
+| O28-02 · Giải phóng thời gian và duy trì quyền chủ động | Tự động hóa công việc lặp lại để dành thời gian cho hoạt động có giá trị trí tuệ cao hơn. Đo thời gian tiết kiệm, chất lượng công việc và mức độ duy trì kỹ năng thiết yếu; con người có quyền kiểm tra, điều chỉnh hoặc từ chối AI. |
+
+Bốn mục tiêu trên là kết quả cần đạt đối với con người. RAG, agent, memory, quản trị, bảo mật, độ tin cậy, chi phí và mở rộng theo bằng chứng là năng lực hỗ trợ hoặc điều kiện bắt buộc, không phải mục tiêu chiến lược độc lập. Giữ các gate kỹ thuật và an toàn hiện có.
 
 ## Danh mục use case
 
