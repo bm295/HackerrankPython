@@ -8,7 +8,7 @@
 
 AI phải giúp con người phát triển kiến thức, tư duy, phán đoán, sáng tạo và khả năng giải quyết vấn đề độc lập. Năng suất và tự động hóa là phương tiện, không phải đích cuối. Không đồng nhất năng lực thực hiện khi có AI với năng lực duy trì khi không có AI.
 
-Ba cấp giá trị: automation (giải phóng thời gian), augmentation (nâng chất lượng thực hiện cùng AI), capability growth (năng lực bền vững và chuyển giao sang vấn đề mới). Không bắt buộc mọi tác vụ hành chính phải trở thành bài học; ở tác vụ cần học hoặc phán đoán, ưu tiên hỗ trợ vừa đủ, phản biện, giải thích bằng chứng và giảm dần trợ giúp. Người dùng được chọn chế độ, sửa hoặc từ chối đề xuất. Không dùng hồ sơ năng lực để xếp hạng nhân sự hoặc suy diễn IQ.
+Ba cấp giá trị: automation (giải phóng thời gian), augmentation (nâng chất lượng thực hiện cùng AI), capability growth (năng lực bền vững và chuyển giao sang vấn đề mới). AI nên tự động hóa những công việc đơn giản, lặp đi lặp lại để con người có thêm thời gian cho các công việc đòi hỏi tư duy và sáng tạo. Với những công việc cần học hỏi hoặc ra quyết định, AI nên giúp con người hiểu vấn đề, phân tích các lựa chọn và phát triển khả năng tự giải quyết, thay vì chỉ cung cấp đáp án. Con người luôn có quyền lựa chọn mức độ hỗ trợ, điều chỉnh hoặc từ chối đề xuất của AI. Dữ liệu về năng lực cá nhân chỉ nên được sử dụng để hỗ trợ sự phát triển, không dùng để xếp hạng nhân sự hay đánh giá chỉ số IQ.
 
 ## Phạm vi và quyết định cần chốt
 
