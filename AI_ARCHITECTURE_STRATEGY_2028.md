@@ -6,13 +6,13 @@
 
 > Make humans more intelligent through AI, not merely make AI more intelligent.
 
-Tôn chỉ do người dùng xác lập ngày 13/12/2026: AI phải giúp con người phát triển kiến thức, tư duy, phán đoán, sáng tạo và khả năng giải quyết vấn đề độc lập. Năng suất và tự động hóa là phương tiện, không phải đích cuối. Không đồng nhất năng lực thực hiện khi có AI với năng lực duy trì khi không có AI.
+AI phải giúp con người phát triển kiến thức, tư duy, phán đoán, sáng tạo và khả năng giải quyết vấn đề độc lập. Năng suất và tự động hóa là phương tiện, không phải đích cuối. Không đồng nhất năng lực thực hiện khi có AI với năng lực duy trì khi không có AI.
 
 Ba cấp giá trị: automation (giải phóng thời gian), augmentation (nâng chất lượng thực hiện cùng AI), capability growth (năng lực bền vững và chuyển giao sang vấn đề mới). Không bắt buộc mọi tác vụ hành chính phải trở thành bài học; ở tác vụ cần học hoặc phán đoán, ưu tiên hỗ trợ vừa đủ, phản biện, giải thích bằng chứng và giảm dần trợ giúp. Người dùng được chọn chế độ, sửa hoặc từ chối đề xuất. Không dùng hồ sơ năng lực để xếp hạng nhân sự hoặc suy diễn IQ.
 
 ## Phạm vi và quyết định cần chốt
 
-Xây dựng năng lực AI cho một đội phát triển phần mềm, bắt đầu bằng trợ lý tra cứu tài liệu nội bộ có trích dẫn. Ưu tiên đo cả hiệu quả tác vụ và năng lực con người trên một quy trình cụ thể trước khi đầu tư nền tảng dùng chung. Repo này lưu chiến lược và phương pháp. Phạm vi sản phẩm triển khai, chủ sở hữu nghiệp vụ, ngân sách, dữ liệu, lưu lượng và năng lực đội ngũ cần được xác nhận trong R27-01. Các vai trò, ngưỡng và lịch dưới đây là đề xuất.
+Xây dựng năng lực AI cho một đội phát triển phần mềm, bắt đầu bằng trợ lý tra cứu tài liệu nội bộ có trích dẫn. Ưu tiên đo cả hiệu quả tác vụ và năng lực con người trên một quy trình cụ thể trước khi đầu tư nền tảng dùng chung. Phạm vi sản phẩm triển khai, chủ sở hữu nghiệp vụ, ngân sách, dữ liệu, lưu lượng và năng lực đội ngũ cần được xác nhận trong R27-01. Các vai trò, ngưỡng và lịch dưới đây là đề xuất.
 
 | Mục tiêu đến cuối 2028 | Kết quả cần chứng minh |
 | --- | --- |
@@ -203,6 +203,6 @@ Mọi reference mới phải trả lời: năng lực nào của con người đ
 | 0.4 | 11/11/2026 | S06 | Bổ sung rà soát 7 năng lực và catalog có điều kiện; cập nhật ADR-02–03, đưa quyền/trace/evaluation vào R27-04, hoàn thiện R27-05–08 và gate hồi quy/rollback liên kết R27-11. Cập nhật skill và workbook cùng đợt; giữ nguyên hướng pilot và trạng thái Đề xuất. |
 | 0.5 | 12/11/2026 | S07 | Mở rộng ADR-04 và R27-09 với đối chứng memory, kiểm chứng nguồn, ghi đồng thời, rollback và TCO bảo trì. Cập nhật skill và context reference cùng đợt; giữ pilot RAG, lịch và trạng thái Đề xuất. |
 | 0.6 | 19/11/2026 | S08 | Bổ sung O28-04, ADR-06, R27-14 và gate phê duyệt/audit; giữ nguyên pilot RAG, các nhiệm vụ trước và trạng thái đề xuất. |
-| 0.7 | 13/12/2026 | Tôn chỉ do người dùng xác lập | Định hướng lại toàn bộ chiến lược theo Human Intelligence Augmentation; thêm O28-05–06, ADR-07, R27-15–18, scorecard và gate năng lực; giữ nguồn S01–S08 và các gate kỹ thuật. Không có nguồn nghiên cứu mới được xác minh trong lần sửa này. |
+| 0.7 | 13/12/2026 | Human Intelligence Augmentation | Định hướng lại toàn bộ chiến lược theo Human Intelligence Augmentation; thêm O28-05–06, ADR-07, R27-15–18, scorecard và gate năng lực; giữ nguồn S01–S08 và các gate kỹ thuật. |
 
 Khi có reference mới, cập nhật các ADR, nhiệm vụ và gate chịu ảnh hưởng theo [quy trình duy trì chiến lược](.skills/ai-architecture-strategy-2028/SKILL.md#maintain-the-strategy-file). Rà soát lại các giả định và quyết định đầu tư vào cuối mỗi quý.
