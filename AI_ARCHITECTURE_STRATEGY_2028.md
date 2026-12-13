@@ -1,10 +1,18 @@
 # Chiến lược kiến trúc AI 2028
 
-**Bản đề xuất 0.6 · Cập nhật 19/11/2026 · Nguồn kiểm tra đến 19/11/2026**
+**Bản đề xuất 0.7 · Cập nhật 13/12/2026 · Nguồn kiểm tra đến 19/11/2026**
+
+## North Star — Human Intelligence Augmentation
+
+> Make humans more intelligent through AI, not merely make AI more intelligent.
+
+Tôn chỉ do người dùng xác lập ngày 13/12/2026: AI phải giúp con người phát triển kiến thức, tư duy, phán đoán, sáng tạo và khả năng giải quyết vấn đề độc lập. Năng suất và tự động hóa là phương tiện, không phải đích cuối. Không đồng nhất năng lực thực hiện khi có AI với năng lực duy trì khi không có AI.
+
+Ba cấp giá trị: automation (giải phóng thời gian), augmentation (nâng chất lượng thực hiện cùng AI), capability growth (năng lực bền vững và chuyển giao sang vấn đề mới). Không bắt buộc mọi tác vụ hành chính phải trở thành bài học; ở tác vụ cần học hoặc phán đoán, ưu tiên hỗ trợ vừa đủ, phản biện, giải thích bằng chứng và giảm dần trợ giúp. Người dùng được chọn chế độ, sửa hoặc từ chối đề xuất. Không dùng hồ sơ năng lực để xếp hạng nhân sự hoặc suy diễn IQ.
 
 ## Phạm vi và quyết định cần chốt
 
-Xây dựng năng lực AI cho một đội phát triển phần mềm, bắt đầu bằng trợ lý tra cứu tài liệu nội bộ có trích dẫn. Ưu tiên đo hiệu quả trên một quy trình cụ thể trước khi đầu tư nền tảng dùng chung. Repo này lưu chiến lược và phương pháp. Phạm vi sản phẩm triển khai, chủ sở hữu nghiệp vụ, ngân sách, dữ liệu, lưu lượng và năng lực đội ngũ cần được xác nhận trong R27-01. Các vai trò, ngưỡng và lịch dưới đây là đề xuất.
+Xây dựng năng lực AI cho một đội phát triển phần mềm, bắt đầu bằng trợ lý tra cứu tài liệu nội bộ có trích dẫn. Ưu tiên đo cả hiệu quả tác vụ và năng lực con người trên một quy trình cụ thể trước khi đầu tư nền tảng dùng chung. Repo này lưu chiến lược và phương pháp. Phạm vi sản phẩm triển khai, chủ sở hữu nghiệp vụ, ngân sách, dữ liệu, lưu lượng và năng lực đội ngũ cần được xác nhận trong R27-01. Các vai trò, ngưỡng và lịch dưới đây là đề xuất.
 
 | Mục tiêu đến cuối 2028 | Kết quả cần chứng minh |
 | --- | --- |
@@ -12,6 +20,8 @@ Xây dựng năng lực AI cho một đội phát triển phần mềm, bắt đ
 | O28-02 · Vận hành có kiểm soát | Hệ thống đo được chất lượng, p95 và chi phí trên mỗi tác vụ thành công. Đội vận hành diễn tập ngắt AI, hoàn nguyên và xử lý sự cố phân quyền. |
 | O28-03 · Mở rộng theo bằng chứng | Có quyết định mở rộng, thu hẹp hoặc dừng dựa trên kết quả pilot. Workflow gọi công cụ chỉ được đầu tư khi có lợi ích tăng thêm và kiểm soát quyền ở tầng ứng dụng. |
 | O28-04 · Quyết định có quản trị | Đề xuất AI có bằng chứng nguồn, kiểm chính sách có phiên bản, người duyệt có danh tính và audit; hành động rủi ro không được tự thực thi. |
+| O28-05 · Phát triển năng lực bền vững | Đo kiến thức, reasoning, retention và transfer bằng bài tập độc lập trước/sau và kiểm tra trễ; so với nhóm hoặc điều kiện đối chứng. |
+| O28-06 · Phán đoán, sáng tạo và tự chủ | Người dùng kiểm chứng nguồn, phát hiện đề xuất sai, cân nhắc trade-off, tạo phương án và giải thích quyết định; không suy giảm năng lực độc lập. |
 
 ## Danh mục use case
 
@@ -21,6 +31,9 @@ Xây dựng năng lực AI cho một đội phát triển phần mềm, bắt đ
 | 2 | Đề xuất bước xử lý hoặc soạn nháp | Mẫu và checklist hiện hành. Đo thời gian hoàn thành, tỷ lệ phải sửa và lỗi nghiêm trọng. | Chỉ thử sau khi pilot chỉ đọc đạt gate. Người dùng duyệt trước khi tác động tới nghiệp vụ. |
 | 3 | Workflow AI gọi công cụ | Workflow cố định hoặc quy tắc nghiệp vụ. Đo thành công đầu cuối, chi phí và thao tác ngoài quyền. | Thử trong sandbox với công cụ chỉ đọc. Hành động ghi cần một quyết định riêng về quyền, phê duyệt, idempotency và phục hồi. |
 | 4 | Đề xuất bổ sung tồn kho có kiểm soát | Quy tắc tồn kho + người quản lý làm baseline. Đo decision correctness, policy violation, approval latency, audit completeness và cost per valid decision. | Thử sandbox sau gate an toàn, không tự tạo đơn mua. [S08] |
+| 5 | Trợ lý học và phản biện kỹ thuật | So với tra cứu trực tiếp và trợ lý trả lời ngay; đo bài tập độc lập, retention, transfer và chất lượng lập luận. | Thử chế độ gợi ý, giải thích và phản biện trên dữ liệu được phép; không ép học. |
+
+Ưu tiên danh mục theo giá trị năng lực con người, giá trị nghiệp vụ, tính khả thi và rủi ro. Use case 5 là nhánh thử nghiệm của pilot 1, không yêu cầu nền tảng mới. Use case 2–4 phải đo khả năng người dùng kiểm tra và bác bỏ đề xuất; automation thuần túy phải chứng minh giá trị thời gian và không làm suy giảm kỹ năng thiết yếu.
 
 ## Kịch bản 2028
 
@@ -31,6 +44,8 @@ Xây dựng năng lực AI cho một đội phát triển phần mềm, bắt đ
 | Hạn chế | Chi phí vượt trần, dữ liệu không được phép gửi tới môi trường inference, hoặc pilot chưa đạt chất lượng. | Thu hẹp tập dữ liệu, giữ phương án tìm kiếm và thử hosted khác hoặc self-hosted khi phù hợp với quyền và TCO. |
 
 Theo dõi các kịch bản bằng kết quả đo trên dữ liệu của đội. Việc quản lý vòng đời context có thể trở nên quan trọng hơn khi workflow nhiều bước được dùng rộng rãi. Đây là giả thuyết cần kiểm tra bằng R27-09, dựa trên góc nhìn thiết kế của S01.
+
+Trong cả ba kịch bản, giữ North Star: khi model tốt hơn, thử giảm mức trợ giúp thay vì tăng tự động hóa mặc định; khi nguồn lực hạn chế, giữ tra cứu, checklist và bài tập phản biện đơn giản. Không mở rộng chỉ vì model mạnh hơn hoặc rẻ hơn nếu năng lực người dùng suy giảm.
 
 ## Kiến trúc đích và ADR đề xuất
 
@@ -50,6 +65,12 @@ Luồng đọc đi từ ứng dụng qua xác thực và phân quyền, rồi tr
 
 Chỉ đầu tư sau khi R27-14 so sánh với baseline quy tắc + người duyệt, đạt gate quyền và audit, chứng minh cải thiện chất lượng hoặc thời gian với chi phí chấp nhận được. S08 là kiến trúc khái niệm, không phải benchmark thực tế.
 
+### ADR-07 · Human capability augmentation
+
+So sánh trả lời trực tiếp, gợi ý từng bước, phản biện và hỗ trợ thích ứng trên cùng mục tiêu. Bắt đầu với lựa chọn chế độ do người dùng điều khiển và rubric minh bạch; chỉ thêm hồ sơ năng lực khi có nhu cầu và đồng ý rõ ràng. Không suy diễn năng lực từ số lần gọi AI. Tách dữ liệu học tập khỏi dữ liệu nghiệp vụ, giới hạn quyền, retention, sửa/xóa và mục đích sử dụng. Không dùng kết quả để đánh giá nhân sự tự động.
+
+Luồng logic: mục tiêu người dùng → tự chọn chế độ → retrieval/evidence → hỗ trợ hoặc phản biện → người dùng kiểm chứng/quyết định → phản hồi tự nguyện → đánh giá độc lập. Đánh giá không được tiết lộ đáp án tập giữ riêng cho model hoặc memory. R27-15–17 kiểm chứng trước khi mở rộng; nếu không có lợi ích bền vững, giữ chế độ trực tiếp và điều chỉnh thiết kế.
+
 ### Rà soát năng lực theo 7 lớp
 
 Đây là các ranh giới trách nhiệm đề xuất, có thể cùng nằm trong một ứng dụng. Chưa có bằng chứng triển khai trong repo chiến lược. Không yêu cầu 7 dịch vụ hoặc đầu tư nền tảng dùng chung trước khi pilot chứng minh nhu cầu. [S06]
@@ -65,6 +86,8 @@ Chỉ đầu tư sau khi R27-14 so sánh với baseline quy tắc + người duy
 | Agentic Operations | Nhận cấu hình phát hành và bộ đánh giá có phiên bản; trả báo cáo gate và quyết định đề xuất. | QA Lead | Regression từ MVP; giám sát chất lượng khi pilot R27-08. |
 
 Nếu R27-10 chứng minh cần nhiều agent được sở hữu hoặc tái sử dụng độc lập, lập catalog cấu hình ghi owner, capability, phiên bản, tool/quyền, contract và trạng thái vòng đời. Chỉ xét registry/discovery riêng khi catalog đơn giản không đáp ứng nhu cầu; ghi quyết định và TCO trong ADR-03. Đây là điều kiện mở lại, chưa phải nhiệm vụ xây registry. [S06]
+
+Ánh xạ North Star vào bảy lớp hiện hữu: Data & Knowledge quản lý bằng chứng và dữ liệu học có đồng ý; Model & Inference hỗ trợ giải thích và phản biện; Orchestration điều chỉnh mức hỗ trợ theo lựa chọn người dùng; Security bảo vệ hồ sơ năng lực; Application cho phép tự giải, kiểm chứng, sửa và từ chối; Observability đo kết quả độc lập và chi phí; Agentic Operations kiểm hồi quy năng lực con người cùng chất lượng hệ thống. Đây là trách nhiệm logic, không phải bảy dịch vụ mới.
 
 ## Timeline thực thi năm 2027
 
@@ -86,8 +109,12 @@ Mỗi nhiệm vụ ở trạng thái **Đề xuất**. Mốc tháng là cửa s�
 | R27-14 | Q4 · Tháng 11, tùy chọn | O28-04, ADR-06 | Tech Lead + Security Lead | R27-08, R27-10 | Sandbox so sánh quyết định theo quy tắc + người duyệt với đề xuất AI có policy gate. Kiểm quyền trước hành động, idempotency, policy version, provenance và audit. Đo decision correctness, policy violation, approval latency, audit completeness và cost per valid decision; chặn triển khai nếu có vi phạm quyền. FnBAz PR #7 là proof of concept chưa đạt production gate. [S08] |
 | R27-11 | Q4 · Tháng 11 | O28-02, ADR-02 | Platform Lead | R27-08 | Kiểm thử tải và chuyển adapter hoặc hoàn nguyên về tìm kiếm. Cập nhật chi phí theo dữ liệu pilot và ghi kết quả diễn tập. |
 | R27-12 | Q4 · Tháng 12 | O28-01, O28-02, O28-03 | Product Owner | R27-09, R27-10, R27-11 | Hồ sơ quyết định đầu tư 2028, gồm kết quả đã đo, các lựa chọn giữ/mở rộng/dừng, chủ sở hữu và điều kiện giải ngân. Ghi rõ các thử nghiệm đã hoãn. Nếu R27-13 có kết quả, đính kèm quyết định về coding agent riêng. |
+| R27-15 | Q1 · Tháng 2–3 | O28-05, O28-06, ADR-07 | QA Lead + Product Owner | R27-01 | Chốt rubric, đồng ý tham gia, bài trước/sau/trễ, đối chứng, cỡ mẫu và ngưỡng cải thiện tối thiểu trước thử nghiệm; đo baseline độc lập. |
+| R27-16 | Q2 · Tháng 5–6 | O28-05, ADR-07 | AI Engineer + QA Lead | R27-04, R27-15 | MVP chế độ trả lời/gợi ý/phản biện; kiểm quyền và quyền chọn chế độ; thử trên tập phát triển, không dùng đáp án giữ riêng. Chỉ pilot sau R27-06–07. |
+| R27-17 | Q3 · Tháng 8–9 | O28-05, O28-06 | QA Lead + Product Owner | R27-08, R27-16 | Đối chứng hiệu quả cùng AI, bài độc lập và bài transfer/retention sau 2–4 tuần; báo cáo sai số, bỏ cuộc, thời gian và chi phí; quyết định giữ, sửa hoặc dừng. |
+| R27-18 | Q4 · Tháng 12 | O28-05, O28-06 | Product Owner | R27-17, R27-12 | Hồ sơ đầu tư 2028 tích hợp kết quả năng lực, an toàn và kinh tế; không mở rộng tính năng học nếu chưa qua gate. |
 
-**90 ngày đầu kể từ 19/11/2026.** Chọn ứng viên use case, xác định ai có thể cấp quyền đọc tài liệu và đối chiếu năng lực đội trong tháng 11–12. Dùng tháng 1 để chốt R27-01, sau đó bắt đầu thu thập bộ đánh giá nếu đã có quyền và người phụ trách.
+**90 ngày đầu kể từ 13/12/2026.** Trong tháng 12, chọn ứng viên use case, xác định quyền đọc tài liệu và đối chiếu năng lực đội. Dùng tháng 1 để chốt R27-01, sau đó bắt đầu thu thập bộ đánh giá nếu đã có quyền và người phụ trách.
 
 ### Cách đo thử nghiệm memory R27-09
 
@@ -110,7 +137,27 @@ Mỗi nhiệm vụ ở trạng thái **Đề xuất**. Mốc tháng là cửa s�
 - Với nhiều agent, phân quyền theo vai trò và cô lập nhánh hoặc vùng chỉnh sửa. Ghi lại nhiệm vụ, trạng thái bàn giao, phiên bản thay đổi và kết quả kiểm tra để truy vết từng PR. [S04]
 - Đo thời gian từ lúc nhận tác vụ đến lúc PR được duyệt, thời gian review của con người, số vòng làm lại, xung đột tích hợp và chi phí mỗi PR được duyệt. Chốt mức cải thiện tối thiểu và trần chi phí trước khi chạy. Chỉ xét mở pilot nếu giảm thời gian đầu cuối đủ mức đã chốt, công review và lỗi tích hợp không tăng, chi phí trong trần và không quan sát thấy vi phạm quyền nghiêm trọng. Nếu mẫu quá ít để kết luận, tiếp tục dùng baseline.
 
+### Đo tác động lên con người trong mọi thử nghiệm
+
+R27-09 kiểm tra memory có giúp ghi nhớ và transfer hay chỉ giúp AI nhớ thay; R27-10 đo khả năng hiểu và kiểm tra workflow; R27-13 bổ sung bài review/debug độc lập và giải thích trade-off của kỹ sư; R27-14 đo phát hiện đề xuất sai, chất lượng lý do và automation bias. Không mở rộng nếu kỹ năng thiết yếu suy giảm vượt ngưỡng đã chốt. Các gate an toàn hiện hữu vẫn bắt buộc.
+
 ## Gate, chi phí và quyết định dừng
+
+### Human capability scorecard
+
+| KPI | Phương pháp đo đề xuất |
+| --- | --- |
+| Human Capability Gain | Chênh lệch điểm rubric trước/sau không AI, trừ chênh lệch đối chứng khi khả thi. |
+| Knowledge Retention | Điểm bài tương đương không AI sau 2–4 tuần. |
+| Independent Problem Solving | Tỷ lệ giải đúng tác vụ mới không AI và chất lượng giải thích. |
+| Decision Quality | Điểm quyết định theo rubric độc lập; tỷ lệ phát hiện đề xuất sai. |
+| Knowledge Transfer | Điểm giải quyết tình huống mới chưa xuất hiện trong huấn luyện. |
+| Creativity | Độ đa dạng, tính phù hợp và khả thi của phương án theo rubric người chấm. |
+| AI Dependency | Mức thay đổi hiệu suất độc lập và mức trợ giúp cần thiết trên tác vụ tương đương; không dùng số lượt AI đơn thuần. |
+
+QA chốt ngưỡng, cỡ mẫu và thời điểm đo trước thử nghiệm; dùng bài tương đương, phân nhóm theo baseline, đối chứng ngẫu nhiên khi khả thi, chấm mù khi phù hợp, báo cáo độ bất định và tỷ lệ bỏ cuộc. Không tuyên bố tăng IQ hoặc quan hệ nhân quả nếu thiết kế không hỗ trợ. Chỉ mở rộng tính năng phát triển năng lực khi đạt mức cải thiện độc lập đã chốt, không suy giảm kỹ năng thiết yếu, và đạt gate an toàn/chi phí. Nếu thiếu bằng chứng, tiếp tục thử có giới hạn hoặc dừng. Với automation thuần túy, đo giá trị thời gian và kiểm tra không suy giảm kỹ năng thiết yếu thay vì yêu cầu tăng điểm học tập.
+
+### Gate hệ thống
 
 | Gate | Cách kiểm chứng và hành động khi không đạt |
 | --- | --- |
@@ -125,6 +172,15 @@ Mỗi nhiệm vụ ở trạng thái **Đề xuất**. Mốc tháng là cửa s�
 Nếu thử memory, cộng chi phí tạo/hợp nhất/kiểm chứng, lưu trữ và bảo trì vào TCO; báo cáo chi phí phân bổ theo số lần tái sử dụng, không chỉ token tại thời điểm trả lời. [S07]
 
 TCO tháng = inference + truy xuất + lưu trữ + chi phí tích hợp phân bổ + đánh giá + vận hành + rà soát của con người. Chi phí mỗi tác vụ thành công = tổng chi phí phân bổ, gồm retry và fallback, chia cho số tác vụ hoàn thành đạt chuẩn. Ước tính công sức theo vai trò sau R27-01 và chi phí theo ba mức tải sau R27-03. Ưu tiên cấp ngân sách theo gate từng quý. Hiện chưa có số liệu sử dụng hoặc báo giá để xác lập TCO.
+
+## Định hướng triển khai 2028
+
+- Q1: củng cố pilot đã qua gate; ưu tiên tra cứu có bằng chứng và chế độ phản biện.
+- Q2: mở rộng theo nhóm người dùng nếu có bằng chứng retention/transfer và hiệu quả nghiệp vụ.
+- Q3: thử hỗ trợ thích ứng hoặc governed agents nếu có nhu cầu đã đo, quyền và ngân sách được duyệt.
+- Q4: đánh giá năng lực độc lập, chất lượng quyết định, TCO và an toàn; quyết định tiếp tục, thu hẹp hoặc dừng. Không mặc định phải triển khai mọi công nghệ.
+
+Mọi reference mới phải trả lời: năng lực nào của con người được cải thiện, cơ chế nào tạo giá trị, baseline nào, cách đo độc lập nào, nguy cơ phụ thuộc nào và gate nào. Ưu tiên giải pháp đơn giản nhất đạt mục tiêu. Các mốc và KPI mới là đề xuất, chưa có kết quả thực nghiệm.
 
 ## Nguồn và lịch sử cập nhật
 
@@ -147,5 +203,6 @@ TCO tháng = inference + truy xuất + lưu trữ + chi phí tích hợp phân b
 | 0.4 | 11/11/2026 | S06 | Bổ sung rà soát 7 năng lực và catalog có điều kiện; cập nhật ADR-02–03, đưa quyền/trace/evaluation vào R27-04, hoàn thiện R27-05–08 và gate hồi quy/rollback liên kết R27-11. Cập nhật skill và workbook cùng đợt; giữ nguyên hướng pilot và trạng thái Đề xuất. |
 | 0.5 | 12/11/2026 | S07 | Mở rộng ADR-04 và R27-09 với đối chứng memory, kiểm chứng nguồn, ghi đồng thời, rollback và TCO bảo trì. Cập nhật skill và context reference cùng đợt; giữ pilot RAG, lịch và trạng thái Đề xuất. |
 | 0.6 | 19/11/2026 | S08 | Bổ sung O28-04, ADR-06, R27-14 và gate phê duyệt/audit; giữ nguyên pilot RAG, các nhiệm vụ trước và trạng thái đề xuất. |
+| 0.7 | 13/12/2026 | Tôn chỉ do người dùng xác lập | Định hướng lại toàn bộ chiến lược theo Human Intelligence Augmentation; thêm O28-05–06, ADR-07, R27-15–18, scorecard và gate năng lực; giữ nguồn S01–S08 và các gate kỹ thuật. Không có nguồn nghiên cứu mới được xác minh trong lần sửa này. |
 
 Khi có reference mới, cập nhật các ADR, nhiệm vụ và gate chịu ảnh hưởng theo [quy trình duy trì chiến lược](.skills/ai-architecture-strategy-2028/SKILL.md#maintain-the-strategy-file). Rà soát lại các giả định và quyết định đầu tư vào cuối mỗi quý.
