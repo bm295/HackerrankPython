@@ -10,18 +10,14 @@ AI phải giúp con người phát triển kiến thức, tư duy, phán đoán,
 
 Ba cấp giá trị: automation (giải phóng thời gian), augmentation (nâng chất lượng thực hiện cùng AI), capability growth (năng lực bền vững và chuyển giao sang vấn đề mới). AI nên tự động hóa những công việc đơn giản, lặp đi lặp lại để con người có thêm thời gian cho các công việc đòi hỏi tư duy và sáng tạo. Với những công việc cần học hỏi hoặc ra quyết định, AI nên giúp con người hiểu vấn đề, phân tích các lựa chọn và phát triển khả năng tự giải quyết, thay vì chỉ cung cấp đáp án. Con người luôn có quyền lựa chọn mức độ hỗ trợ, điều chỉnh hoặc từ chối đề xuất của AI. Dữ liệu về năng lực cá nhân chỉ nên được sử dụng để hỗ trợ sự phát triển, không dùng để xếp hạng nhân sự hay đánh giá chỉ số IQ.
 
-## Phạm vi và quyết định cần chốt
+## Định hướng và phạm vi chiến lược
 
-Xây dựng năng lực AI cho một đội phát triển phần mềm, bắt đầu bằng trợ lý tra cứu tài liệu nội bộ có trích dẫn. Ưu tiên đo cả hiệu quả tác vụ và năng lực con người trên một quy trình cụ thể trước khi đầu tư nền tảng dùng chung. Phạm vi sản phẩm triển khai, chủ sở hữu nghiệp vụ, ngân sách, dữ liệu, lưu lượng và năng lực đội ngũ cần được xác nhận trong R27-01. Các vai trò, ngưỡng và lịch dưới đây là đề xuất.
+Xây dựng và ứng dụng AI nhằm nâng cao năng lực trí tuệ của con người, tập trung vào khả năng học hỏi, tư duy, sáng tạo, ra quyết định và giải quyết vấn đề độc lập.
 
-| Mục tiêu đến cuối 2028 | Kết quả cần chứng minh |
-| --- | --- |
-| O28-01 · Nâng cao kiến thức và khả năng học hỏi | Con người hiểu vấn đề sâu hơn, kiểm chứng được nguồn, ghi nhớ kiến thức và vận dụng vào tình huống mới. Đo bằng bài kiểm tra trước/sau, retention và transfer. |
-| O28-05 · Phát triển tư duy và khả năng giải quyết vấn đề độc lập | Con người phân tích vấn đề, phản biện giả định và giải quyết tác vụ mới với ít trợ giúp hơn. Đo chất lượng lập luận và kết quả thực hiện độc lập. |
-| O28-06 · Nâng cao chất lượng quyết định và sáng tạo | Con người tạo ra nhiều phương án phù hợp, cân nhắc trade-off, phát hiện đề xuất sai và giải thích quyết định. Đo bằng rubric độc lập, chất lượng quyết định và tính khả thi của phương án. |
-| O28-02 · Giải phóng thời gian và duy trì quyền chủ động | Tự động hóa công việc lặp lại để dành thời gian cho hoạt động có giá trị trí tuệ cao hơn. Đo thời gian tiết kiệm, chất lượng công việc và mức độ duy trì kỹ năng thiết yếu; con người có quyền kiểm tra, điều chỉnh hoặc từ chối AI. |
+Lấy lĩnh vực phát triển phần mềm làm môi trường ứng dụng và kiểm chứng ban đầu. Ưu tiên những giải pháp AI mang lại giá trị thực tế, giúp con người phát triển năng lực lâu dài, đồng thời nâng cao hiệu quả công việc.
 
-Bốn mục tiêu trên là kết quả cần đạt đối với con người. RAG, agent, memory, quản trị, bảo mật, độ tin cậy, chi phí và mở rộng theo bằng chứng là năng lực hỗ trợ hoặc điều kiện bắt buộc, không phải mục tiêu chiến lược độc lập. Giữ các gate kỹ thuật và an toàn hiện có.
+Việc lựa chọn công nghệ, thiết kế kiến trúc và đầu tư phát triển phải dựa trên mức độ đóng góp vào các mục tiêu chiến lược, được kiểm chứng bằng kết quả thực tế trước khi mở rộng phạm vi ứng dụng.
+
 
 ## Danh mục use case
 
