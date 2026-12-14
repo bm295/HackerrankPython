@@ -31,15 +31,15 @@ Bốn mục tiêu hướng đến sự phát triển năng lực trí tuệ, hi�
 
 ## Danh mục use case
 
-| Ưu tiên | Use case | Baseline và chỉ số | Điều kiện đầu tư |
-| --- | --- | --- | --- |
-| 1 | Hỏi đáp tài liệu nội bộ chỉ đọc | Tìm kiếm từ khóa hoặc tra cứu thủ công. So sánh tỷ lệ hoàn thành, thời gian, độ đúng của trích dẫn và chi phí mỗi tác vụ thành công. | Chủ sở hữu dữ liệu phê duyệt tập tài liệu và quyền truy cập. Cho phép từ chối trả lời và chuyển về tìm kiếm thủ công. |
-| 2 | Đề xuất bước xử lý hoặc soạn nháp | Mẫu và checklist hiện hành. Đo thời gian hoàn thành, tỷ lệ phải sửa và lỗi nghiêm trọng. | Chỉ thử sau khi pilot chỉ đọc đạt gate. Người dùng duyệt trước khi tác động tới nghiệp vụ. |
-| 3 | Workflow AI gọi công cụ | Workflow cố định hoặc quy tắc nghiệp vụ. Đo thành công đầu cuối, chi phí và thao tác ngoài quyền. | Thử trong sandbox với công cụ chỉ đọc. Hành động ghi cần một quyết định riêng về quyền, phê duyệt, idempotency và phục hồi. |
-| 4 | Đề xuất bổ sung tồn kho có kiểm soát | Quy tắc tồn kho + người quản lý làm baseline. Đo decision correctness, policy violation, approval latency, audit completeness và cost per valid decision. | Thử sandbox sau gate an toàn, không tự tạo đơn mua. [S08] |
-| 5 | Trợ lý học và phản biện kỹ thuật | So với tra cứu trực tiếp và trợ lý trả lời ngay; đo bài tập độc lập, retention, transfer và chất lượng lập luận. | Thử chế độ gợi ý, giải thích và phản biện trên dữ liệu được phép; không ép học. |
+| Ưu tiên | Use case | Mục tiêu | Ứng dụng ban đầu trong phát triển phần mềm | Kết quả cần chứng minh |
+| --- | --- | --- | --- | --- |
+| 1 | Học hỏi và phát triển kiến thức | O28-01 | Tra cứu tài liệu có trích dẫn, giải thích kiến thức kỹ thuật, đặt câu hỏi và luyện tập theo nhu cầu. | Hiểu đúng, ghi nhớ và vận dụng kiến thức vào tình huống mới; so sánh với tra cứu thủ công và trả lời trực tiếp. |
+| 2 | Phát triển tư duy và giải quyết vấn đề | O28-02 | Phân tích lỗi, phân rã bài toán, phản biện giả định và gợi ý từng bước khi cần. | Chất lượng lập luận và khả năng tự giải quyết bài toán mới được cải thiện; đo bằng bài độc lập trước/sau và kiểm tra trễ. |
+| 3 | Hỗ trợ phân tích và ra quyết định | O28-03 | So sánh phương án kiến trúc, đánh giá rủi ro, kiểm chứng bằng chứng và giải thích trade-off. Thử nghiệm bổ sung tồn kho có kiểm soát là ví dụ mở rộng. [S08] | Quyết định chính xác hơn, phát hiện đề xuất sai, giải thích được lựa chọn; người có thẩm quyền phê duyệt hành động nghiệp vụ. |
+| 4 | Hỗ trợ sáng tạo và đổi mới | O28-03 | Khám phá phương án thiết kế, đề xuất ý tưởng sản phẩm và xây dựng nguyên mẫu để kiểm chứng giả thuyết. | Tăng chất lượng, tính đa dạng và tính khả thi của phương án; con người lựa chọn và phát triển ý tưởng. |
+| 5 | Tự động hóa công việc lặp lại | O28-04 | Soạn nháp tài liệu, tổng hợp báo cáo và thực hiện workflow có giới hạn quyền. | Tiết kiệm thời gian so với quy trình hiện tại, duy trì chất lượng và kỹ năng thiết yếu; con người kiểm tra, điều chỉnh hoặc từ chối kết quả. |
 
-Ưu tiên danh mục theo giá trị năng lực con người, giá trị nghiệp vụ, tính khả thi và rủi ro. Use case 5 là nhánh thử nghiệm của pilot 1, không yêu cầu nền tảng mới. Use case 2–4 phải đo khả năng người dùng kiểm tra và bác bỏ đề xuất; automation thuần túy phải chứng minh giá trị thời gian và không làm suy giảm kỹ năng thiết yếu.
+Triển khai ban đầu kết hợp use case 1 và 2 trên cùng pilot tra cứu tài liệu có trích dẫn và hỗ trợ học tập. Chủ sở hữu dữ liệu phê duyệt tài liệu và quyền truy cập; duy trì phương án tra cứu thủ công và quyền lựa chọn mức hỗ trợ. Đánh giá năng lực độc lập, hiệu quả tác vụ, chi phí và an toàn trước khi mở rộng. Use case 3–5 được thử nghiệm theo nhu cầu và bằng chứng từ pilot; workflow gọi công cụ bắt đầu trong sandbox chỉ đọc, hành động ghi cần quyết định riêng về quyền, phê duyệt, idempotency và phục hồi.
 
 ## Kịch bản 2028
 
