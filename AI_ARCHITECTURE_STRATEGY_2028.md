@@ -43,15 +43,15 @@ Triển khai ban đầu kết hợp use case 1 và 2 trên cùng pilot tra cứu
 
 ## Kịch bản 2028
 
-| Kịch bản | Giả định và tín hiệu theo dõi | Quyết định nếu xảy ra |
+Các kịch bản được xây dựng dựa trên sự phát triển của công nghệ AI, khả năng ứng dụng thực tế và mức độ cải thiện năng lực trí tuệ của con người.
+
+| Kịch bản | Giả định | Định hướng hành động |
 | --- | --- | --- |
-| Cơ sở | Chất lượng model tiến bộ dần. Bộ đánh giá nội bộ cho thấy tra cứu có trích dẫn tạo giá trị ổn định. | Chuẩn hóa ingestion, đánh giá và đường lui. Mở rộng từng nhóm người dùng khi qua gate. |
-| Tăng tốc | Chi phí trên mỗi tác vụ thành công giảm hoặc model xử lý tác vụ nhiều bước tốt hơn trên cùng bộ đánh giá, qua hai vòng đo. | Thử workflow giới hạn theo ADR-03. Giữ xác thực, phân quyền và phê duyệt ở backend. |
-| Hạn chế | Chi phí vượt trần, dữ liệu không được phép gửi tới môi trường inference, hoặc pilot chưa đạt chất lượng. | Thu hẹp tập dữ liệu, giữ phương án tìm kiếm và thử hosted khác hoặc self-hosted khi phù hợp với quyền và TCO. |
+| **Cơ sở** | Công nghệ AI tiếp tục phát triển. Con người cải thiện khả năng học hỏi, tư duy và hiệu quả công việc khi sử dụng AI. | Chuẩn hóa và mở rộng các giải pháp đã chứng minh được hiệu quả. Tập trung phát triển năng lực lâu dài và khả năng giải quyết vấn đề độc lập. |
+| **Tăng tốc** | AI có bước tiến lớn về khả năng suy luận, hiểu ngữ cảnh và thực hiện nhiệm vụ. Con người có thể giải quyết những vấn đề phức tạp hơn với sự hỗ trợ của AI. | Mở rộng ứng dụng vào phân tích, ra quyết định, sáng tạo và đổi mới. Khai thác năng lực AI để nâng cao giới hạn trí tuệ và khả năng giải quyết vấn đề của con người. |
+| **Hạn chế** | Công nghệ, chi phí, dữ liệu hoặc khả năng ứng dụng chưa đáp ứng kỳ vọng. Việc sử dụng AI có nguy cơ làm gia tăng sự phụ thuộc hoặc suy giảm kỹ năng. | Tập trung vào những ứng dụng có giá trị đã được chứng minh. Điều chỉnh mức độ hỗ trợ của AI để duy trì và phát triển năng lực độc lập của con người. |
 
-Theo dõi các kịch bản bằng kết quả đo trên dữ liệu của đội. Việc quản lý vòng đời context có thể trở nên quan trọng hơn khi workflow nhiều bước được dùng rộng rãi. Đây là giả thuyết cần kiểm tra bằng R27-09, dựa trên góc nhìn thiết kế của S01.
-
-Trong cả ba kịch bản, giữ North Star: khi model tốt hơn, thử giảm mức trợ giúp thay vì tăng tự động hóa mặc định; khi nguồn lực hạn chế, giữ tra cứu, checklist và bài tập phản biện đơn giản. Không mở rộng chỉ vì model mạnh hơn hoặc rẻ hơn nếu năng lực người dùng suy giảm.
+Trong mọi kịch bản, sự phát triển năng lực trí tuệ của con người là tiêu chí trung tâm để lựa chọn công nghệ, thiết kế giải pháp và quyết định đầu tư.
 
 ## Kiến trúc đích và ADR đề xuất
 
