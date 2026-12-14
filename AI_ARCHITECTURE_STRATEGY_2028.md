@@ -246,35 +246,66 @@ TCO tháng = inference + truy xuất + lưu trữ + chi phí tích hợp phân b
 
 ## Định hướng triển khai 2028
 
-- Q1: củng cố pilot đã qua gate; ưu tiên tra cứu có bằng chứng và chế độ phản biện.
-- Q2: mở rộng theo nhóm người dùng nếu có bằng chứng retention/transfer và hiệu quả nghiệp vụ.
-- Q3: thử hỗ trợ thích ứng hoặc governed agents nếu có nhu cầu đã đo, quyền và ngân sách được duyệt.
-- Q4: đánh giá năng lực độc lập, chất lượng quyết định, TCO và an toàn; quyết định tiếp tục, thu hẹp hoặc dừng. Không mặc định phải triển khai mọi công nghệ.
+| Quý | Giai đoạn | Định hướng |
+| --- | --- | --- |
+| Q1 | Consolidation — Hoàn thiện năng lực | Hoàn thiện và chuẩn hóa các giải pháp đã chứng minh giá trị trong năm 2027; khắc phục hạn chế về chất lượng, trải nghiệm, an toàn và hiệu quả. |
+| Q2 | Expansion — Mở rộng ứng dụng | Mở rộng hỗ trợ học hỏi, tư duy, ra quyết định, sáng tạo và hiệu quả công việc sang các nhóm người dùng và tình huống thực tế phù hợp. |
+| Q3 | Adaptation — Phát triển khả năng thích ứng | Điều chỉnh mức hỗ trợ theo mục tiêu, nhu cầu và năng lực từng người, với sự đồng ý và quyền lựa chọn; duy trì năng lực độc lập và quyền chủ động. |
+| Q4 | Impact Assessment — Đánh giá tác động | Đánh giá cả bốn mục tiêu, tác động lâu dài, hiệu quả đầu tư, TCO và tính bền vững; quyết định định hướng giai đoạn tiếp theo. |
 
-Mọi reference mới phải trả lời: năng lực nào của con người được cải thiện, cơ chế nào tạo giá trị, baseline nào, cách đo độc lập nào, nguy cơ phụ thuộc nào và gate nào. Ưu tiên giải pháp đơn giản nhất đạt mục tiêu. Các mốc và KPI mới là đề xuất, chưa có kết quả thực nghiệm.
+Chuyển giai đoạn theo kết quả kiểm chứng, gate năng lực, an toàn và chi phí. Không mặc định mở rộng hoặc triển khai mọi công nghệ. Năm 2027 xây dựng và kiểm chứng năng lực; năm 2028 mở rộng và nâng cao tác động.
 
-## Nguồn và lịch sử cập nhật
+## Nguồn tham khảo
 
-| ID | Nguồn | Công bố / kiểm tra | Phạm vi sử dụng |
-| --- | --- | --- | --- |
-| S01 | [Adi Polak, Systemic Approach to Memory, Knowledge, and Context in Agentic AI Architectures](https://www.infoq.com/articles/agentic-ai-context-memory-knowledge/) | 02/11/2026 / 09/11/2026 | Góc nhìn về context, memory và knowledge. Dùng để thiết kế ADR-02.1 và R27-05.1. Bài viết đưa ra quan điểm thiết kế và thiếu benchmark cho workload này. |
-| S02 | [Anthropic, Building effective AI agents](https://www.anthropic.com/research/building-effective-agents) | 19/12/2024 / 09/11/2026 | Các mẫu workflow và agent, cùng lý do bắt đầu từ cấu trúc đơn giản. Dùng cho ADR-03.1 và R27-10.1. Phạm vi sử dụng là mẫu thiết kế, vì công cụ cụ thể đã thay đổi từ thời điểm bài đăng. |
-| S03 | [NIST AI 600-1, Generative AI Profile](https://doi.org/10.6028/NIST.AI.600-1) | 26/07/2024 / 09/11/2026 | Hướng dẫn tự nguyện về quản lý rủi ro AI tạo sinh. Dùng để định hướng đánh giá trước triển khai và giám sát ở R27-03.2 và R27-03.3. Các gate trong file là đề xuất cho kế hoạch này. |
-| S04 | [Denis Shokhirev, Why one agent is no longer enough](https://gerdennisai.com/blog/multi-agent-cli-orchestration-without-chaos) | 09/11/2026 / 09/11/2026 | Kinh nghiệm triển khai tách vai trò, cô lập vùng sửa và lưu trạng thái điều phối. Dùng để thiết kế ADR-05.3 và R27-10.2. Bài viết chưa đưa ra benchmark đối chứng cho hiệu quả multi-agent. |
-| S05 | [Rafał Gancarz, Agentic AI Architecture: Current Challenges and Future Opportunities](https://www.infoq.com/articles/agentic-ai-architecture-challenges-opportunities/) | 09/11/2026 / 10/11/2026 | Phân tích ranh giới nghiệp vụ, điều phối theo loại tác vụ, quyền theo tác vụ và truy vết theo bước. Dùng cho ADR-03.1 và R27-10.1. Bài viết tổng hợp góc nhìn và nghiên cứu bên ngoài. Hiệu quả trên workload này cần đo trong pilot. |
-| S06 | [AWS, Pluggable Agentic AI Framework: A seven-layer composable enterprise agentic AI reference architecture](https://aws.amazon.com/blogs/machine-learning/pluggable-agentic-ai-framework-a-seven-layer-composable-enterprise-agentic-ai-reference-architecture-on-amazon-bedrock-agentcore/) | 09/11/2026 / 11/11/2026 | Kiến trúc tham chiếu của nhà cung cấp: contract phân lớp, cấu hình inference, observability và continuous evaluation. Dùng cho rà soát 7 năng lực, ADR-05.2–03, R27-04.1 và R27-06.1, R27-11.1 và gate phát hành. Chưa có benchmark cho workload này; không coi dịch vụ AWS, registry, multi-agent hoặc đánh giá mọi session là bắt buộc. Các gate và cách lấy mẫu là đề xuất của chiến lược. |
-| S07 | [Lance Martin, The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) | 06/11/2026 / 12/11/2026 | Thử nghiệm của Anthropic về phân tầng memory và hợp nhất/kiểm chứng ngoài phiên. Dùng cho ADR-02.1, R27-05.1 và gate/TCO memory. Hiệu quả phụ thuộc tác vụ/model; không suy rộng benchmark thành ROI của đội, không coi wiki hoặc dreaming là bắt buộc. |
-| S08 | [Agrawal & Tambe, A reference architecture for governed cognitive enterprises combining knowledge memory and decision intelligence with agentic AI under continuous assurance](https://link.springer.com/article/10.1007/s44163-026-02719-6) | 19/11/2026 / 19/11/2026 | GCEA: knowledge memory, decision intelligence, governed agentic action và assurance. Dùng cho O28-03, O28-04, ADR-04.1, R27-07.1; kiến trúc khái niệm chưa xác minh hiệu quả trên workload này. |
+| Nhóm nghiên cứu | Phạm vi | Ưu tiên bổ sung |
+| --- | --- | --- |
+| Human Intelligence Augmentation | Phát triển năng lực trí tuệ con người | Rất cao |
+| Learning & Cognitive Science | Học hỏi, ghi nhớ, tư duy và giải quyết vấn đề | Rất cao |
+| Human–AI Collaboration | Cộng tác, quyền chủ động và nguy cơ phụ thuộc | Cao |
+| Decision & Creative Intelligence | Phán đoán, quyết định và sáng tạo | Cao |
+| AI Architecture & Engineering | Model, RAG, memory, agent và orchestration | Cao |
+| AI Governance & Safety | An toàn, quyền riêng tư và quản trị | Cao |
+
+Các nguồn hiện có chủ yếu cung cấp nền tảng kỹ thuật và quản trị; cần bổ sung bằng chứng thực nghiệm trực tiếp về năng lực con người, đặc biệt ở bốn nhóm đầu.
+
+| ID | Nhóm | Nguồn | Công bố / kiểm tra | Phạm vi sử dụng |
+| --- | --- | --- | --- | --- |
+| S01 | AI Architecture & Engineering | [Adi Polak, Systemic Approach to Memory, Knowledge, and Context in Agentic AI Architectures](https://www.infoq.com/articles/agentic-ai-context-memory-knowledge/) | 02/11/2026 / 09/11/2026 | Góc nhìn về context, memory và knowledge. Dùng để thiết kế ADR-02.1 và R27-05.1. Bài viết đưa ra quan điểm thiết kế và thiếu benchmark cho workload này. |
+| S02 | AI Architecture & Engineering | [Anthropic, Building effective AI agents](https://www.anthropic.com/research/building-effective-agents) | 19/12/2024 / 09/11/2026 | Các mẫu workflow và agent, cùng lý do bắt đầu từ cấu trúc đơn giản. Dùng cho ADR-03.1 và R27-10.1. Phạm vi sử dụng là mẫu thiết kế, vì công cụ cụ thể đã thay đổi từ thời điểm bài đăng. |
+| S03 | AI Governance & Safety | [NIST AI 600-1, Generative AI Profile](https://doi.org/10.6028/NIST.AI.600-1) | 26/07/2024 / 09/11/2026 | Hướng dẫn tự nguyện về quản lý rủi ro AI tạo sinh. Dùng để định hướng đánh giá trước triển khai và giám sát ở R27-03.2 và R27-03.3. Các gate trong file là đề xuất cho kế hoạch này. |
+| S04 | AI Architecture & Engineering | [Denis Shokhirev, Why one agent is no longer enough](https://gerdennisai.com/blog/multi-agent-cli-orchestration-without-chaos) | 09/11/2026 / 09/11/2026 | Kinh nghiệm triển khai tách vai trò, cô lập vùng sửa và lưu trạng thái điều phối. Dùng để thiết kế ADR-05.3 và R27-10.2. Bài viết chưa đưa ra benchmark đối chứng cho hiệu quả multi-agent. |
+| S05 | AI Architecture & Engineering | [Rafał Gancarz, Agentic AI Architecture: Current Challenges and Future Opportunities](https://www.infoq.com/articles/agentic-ai-architecture-challenges-opportunities/) | 09/11/2026 / 10/11/2026 | Phân tích ranh giới nghiệp vụ, điều phối theo loại tác vụ, quyền theo tác vụ và truy vết theo bước. Dùng cho ADR-03.1 và R27-10.1. Bài viết tổng hợp góc nhìn và nghiên cứu bên ngoài. Hiệu quả trên workload này cần đo trong pilot. |
+| S06 | AI Architecture & Engineering | [AWS, Pluggable Agentic AI Framework: A seven-layer composable enterprise agentic AI reference architecture](https://aws.amazon.com/blogs/machine-learning/pluggable-agentic-ai-framework-a-seven-layer-composable-enterprise-agentic-ai-reference-architecture-on-amazon-bedrock-agentcore/) | 09/11/2026 / 11/11/2026 | Kiến trúc tham chiếu của nhà cung cấp: contract phân lớp, cấu hình inference, observability và continuous evaluation. Dùng cho rà soát 7 năng lực, ADR-05.2, ADR-05.3, R27-04.1 và R27-06.1, R27-11.1 và gate phát hành. Chưa có benchmark cho workload này; không coi dịch vụ AWS, registry, multi-agent hoặc đánh giá mọi session là bắt buộc. Các gate và cách lấy mẫu là đề xuất của chiến lược. |
+| S07 | AI Architecture & Engineering | [Lance Martin, The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) | 06/11/2026 / 12/11/2026 | Thử nghiệm của Anthropic về phân tầng memory và hợp nhất/kiểm chứng ngoài phiên. Dùng cho ADR-02.1, R27-05.1 và gate/TCO memory. Hiệu quả phụ thuộc tác vụ/model; không suy rộng benchmark thành ROI của đội, không coi wiki hoặc dreaming là bắt buộc. |
+| S08 | Decision & Creative Intelligence; AI Governance & Safety | [Agrawal & Tambe, A reference architecture for governed cognitive enterprises combining knowledge memory and decision intelligence with agentic AI under continuous assurance](https://link.springer.com/article/10.1007/s44163-026-02719-6) | 19/11/2026 / 19/11/2026 | GCEA: knowledge memory, decision intelligence, governed agentic action và assurance. Dùng cho O28-03, O28-04, ADR-04.1, R27-07.1; kiến trúc khái niệm chưa xác minh hiệu quả trên workload này. |
+
+## Nguyên tắc duy trì chiến lược
+
+Mỗi nguồn mới được đánh giá theo sáu câu hỏi:
+
+- Năng lực nào của con người được cải thiện?
+- Cơ chế nào tạo ra sự cải thiện?
+- Bằng chứng thực nghiệm có đủ thuyết phục, có baseline và phép đo độc lập phù hợp không?
+- Có nguy cơ phụ thuộc AI hoặc suy giảm kỹ năng không?
+- Ảnh hưởng đến mục tiêu, kiến trúc, roadmap và gate nào?
+- Có cần điều chỉnh quyết định đầu tư không?
+
+Ưu tiên giải pháp đơn giản nhất đạt mục tiêu. Phân biệt giả thuyết, bằng chứng bên ngoài và kết quả kiểm chứng nội bộ. Cập nhật các ADR, nhiệm vụ và gate chịu ảnh hưởng theo [quy trình duy trì chiến lược](.skills/ai-architecture-strategy-2028/SKILL.md#maintain-the-strategy-file). Rà soát giả định và quyết định đầu tư cuối mỗi quý.
+
+## Lịch sử cập nhật
+
+Mã ADR và nhiệm vụ trong lịch sử phản ánh phiên bản tại thời điểm thay đổi, không phải mã hiện hành.
 
 | Phiên bản | Ngày | Nguồn | Thay đổi |
 | --- | --- | --- | --- |
 | 0.1 | 09/11/2026 | S01–S03 | Tạo chiến lược, ADR đề xuất và 12 nhiệm vụ năm 2027. Chờ xác nhận bối cảnh triển khai và đo baseline. |
-| 0.2 | 09/11/2026 | S04 | Bổ sung ADR-05.3 và thử nghiệm coding agent tùy chọn R27-10.2, tách khỏi pilot tra cứu tài liệu và workflow gọi công cụ của sản phẩm. |
-| 0.3 | 10/11/2026 | S05 | Cập nhật ADR-03.1 và R27-10.1 với thử nghiệm điều phối theo phụ thuộc, phân quyền theo phạm vi và gate truy vết cho workflow trong sản phẩm. |
-| 0.4 | 11/11/2026 | S06 | Bổ sung rà soát 7 năng lực và catalog có điều kiện; cập nhật ADR-05.2–03, đưa quyền/trace/evaluation vào R27-04.1, hoàn thiện R27-03.1 và R27-06.1 và gate hồi quy/rollback liên kết R27-11.1. Cập nhật skill và workbook cùng đợt; giữ nguyên hướng pilot và trạng thái Đề xuất. |
-| 0.5 | 12/11/2026 | S07 | Mở rộng ADR-02.1 và R27-05.1 với đối chứng memory, kiểm chứng nguồn, ghi đồng thời, rollback và TCO bảo trì. Cập nhật skill và context reference cùng đợt; giữ pilot RAG, lịch và trạng thái Đề xuất. |
-| 0.6 | 19/11/2026 | S08 | Bổ sung O28-04, ADR-06, R27-07.1 và gate phê duyệt/audit; giữ nguyên pilot RAG, các nhiệm vụ trước và trạng thái đề xuất. |
-| 0.7 | 13/12/2026 | Human Intelligence Augmentation | Định hướng lại toàn bộ chiến lược theo Human Intelligence Augmentation; thêm O28-05–06, ADR-07, R27-02.3 và R27-12.2, scorecard và gate năng lực; giữ nguồn S01–S08 và các gate kỹ thuật. |
+| 0.2 | 09/11/2026 | S04 | Bổ sung ADR-05 và thử nghiệm coding agent tùy chọn R27-13, tách khỏi pilot tra cứu tài liệu và workflow gọi công cụ của sản phẩm. |
+| 0.3 | 10/11/2026 | S05 | Cập nhật ADR-03 và R27-10 với thử nghiệm điều phối theo phụ thuộc, phân quyền theo phạm vi và gate truy vết cho workflow trong sản phẩm. |
+| 0.4 | 11/11/2026 | S06 | Bổ sung rà soát 7 năng lực và catalog có điều kiện; cập nhật ADR-02–03, đưa quyền/trace/evaluation vào R27-04, hoàn thiện R27-05–08 và gate hồi quy/rollback liên kết R27-11. Cập nhật skill và workbook cùng đợt; giữ nguyên hướng pilot và trạng thái Đề xuất. |
+| 0.5 | 12/11/2026 | S07 | Mở rộng ADR-04 và R27-09 với đối chứng memory, kiểm chứng nguồn, ghi đồng thời, rollback và TCO bảo trì. Cập nhật skill và context reference cùng đợt; giữ pilot RAG, lịch và trạng thái Đề xuất. |
+| 0.6 | 19/11/2026 | S08 | Bổ sung O28-04, ADR-06, R27-14 và gate phê duyệt/audit; giữ nguyên pilot RAG, các nhiệm vụ trước và trạng thái đề xuất. |
+| 0.7 | 13/12/2026 | Human Intelligence Augmentation | Định hướng lại toàn bộ chiến lược theo Human Intelligence Augmentation; thêm O28-05–06, ADR-07, R27-15–18, scorecard và gate năng lực; giữ nguồn S01–S08 và các gate kỹ thuật. |
 | 0.8 | 13/12/2026 | Human Intelligence Augmentation | Tinh gọn sáu mục tiêu thành bốn kết quả hướng đến con người; chuyển vận hành, quản trị và mở rộng thành điều kiện hỗ trợ; cập nhật liên kết roadmap. |
+| 0.9 | 14/12/2026 | Human Intelligence Augmentation | Tái cấu trúc use case, kịch bản 2028, kiến trúc đích, ADR, timeline 2027 và định hướng triển khai 2028; phân loại nguồn và chuẩn hóa nguyên tắc duy trì chiến lược. |
 
-Khi có reference mới, cập nhật các ADR, nhiệm vụ và gate chịu ảnh hưởng theo [quy trình duy trì chiến lược](.skills/ai-architecture-strategy-2028/SKILL.md#maintain-the-strategy-file). Rà soát lại các giả định và quyết định đầu tư vào cuối mỗi quý.
+Phiên bản 1.0 được xác lập khi chiến lược được rà soát toàn diện và xác nhận làm baseline thực thi.
