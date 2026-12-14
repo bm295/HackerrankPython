@@ -1,6 +1,6 @@
 # Chiến lược kiến trúc AI 2028
 
-**Bản đề xuất 0.8 · Cập nhật 13/12/2026 · Nguồn kiểm tra đến 19/11/2026**
+**Bản đề xuất 0.9 · Cập nhật 14/12/2026 · Nguồn kiểm tra đến 19/11/2026**
 
 ## North Star — Human Intelligence Augmentation
 
