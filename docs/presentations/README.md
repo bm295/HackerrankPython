@@ -3,7 +3,7 @@
 Presentation tiếng Việt gồm 16 slide, tóm lược bản đề xuất 0.6 cập nhật ngày 19/11/2026.
 
 - [PowerPoint](AI_ARCHITECTURE_STRATEGY_2028.pptx)
-- [Chiến lược nguồn](../../AI_ARCHITECTURE_STRATEGY_2028.md)
+- [Chiến lược hiện hành](../../ai-strategy/AI_ARCHITECTURE_STRATEGY_2028.md)
 - Snapshot nguồn: `b525e994c35b6d2f5bab1eda3f2b1dd4894ad799`.
 
 Nhiệm vụ, vai trò, lịch và ngưỡng đều là đề xuất. Presentation không bổ sung dự báo hoặc kết quả triển khai ngoài bản nguồn. Nguồn snapshot được ghi trong speaker notes của từng slide.
