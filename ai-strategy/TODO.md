@@ -39,11 +39,13 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
   **Evidence 16/12:** [Learning Index](learning/INDEX.md) và [rubric baseline](learning/evidence/2026-12-baseline/rubric.md) chứa mục tiêu/câu hỏi hai trục, nơi lưu bài, mẫu ghi chú/evidence và tiêu chí 0–3. Cấu trúc và rubric do AI hỗ trợ thiết lập; chưa có bài làm, điểm baseline hoặc lời giải. T2612-17/18 vẫn chưa thực hiện.
 
-- [ ] **T2612-17 · 17/12 — Đo baseline sơ bộ về bản chất AI.**
+- [x] **T2612-17 · 17/12 — Đo baseline sơ bộ về bản chất AI.**
 
   Tự giải thích sự khác nhau giữa quy tắc viết tay và mô hình học từ dữ liệu, cách biết mô hình dự đoán tốt, và một tình huống mô hình có thể sai. Dùng ví dụ số hoặc code ngắn để bộc lộ cách hiểu; sau đó đối chiếu nguồn và phân tích cùng AI. Phụ thuộc: T2612-16. Liên kết: P28-01/04, PR27-01.
 
   **Đầu ra:** `learning/evidence/2026-12-baseline/ai.md`. **Hoàn thành khi:** có bài gốc trước trợ giúp, phần đối chiếu riêng và danh sách điểm cần học; phần chưa biết được ghi rõ, không sửa ngược bài gốc.
+
+  **Evidence 16/12 (thực hiện trước lịch 17/12):** [Baseline AI](learning/evidence/2026-12-baseline/ai.md) — nguyên văn bài tự làm theo từng câu, phần hỗ trợ và đối chiếu nguồn riêng; điểm độc lập ghi nhận 0/3, 1/3, 2/3 (tóm tắt 3/9); kết quả tốt nhất 2/3, 3/3, 2/3 (tóm tắt 7/9, có trợ giúp và không phải điểm tiến bộ). Đã nêu giới hạn đo và lỗ hổng cần củng cố; T2612-18 chưa thực hiện.
 
 - [ ] **T2612-18 · 18/12 — Đo baseline sơ bộ về thiết kế phần mềm.**
 
