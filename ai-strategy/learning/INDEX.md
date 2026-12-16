@@ -24,7 +24,7 @@ Câu hỏi trên là định hướng, chưa có lời giải. Baseline tháng 1
 | Nhóm | Nơi lưu / đầu ra | Trạng thái |
 | --- | --- | --- |
 | Tiêu chí baseline | [evidence/2026-12-baseline/rubric.md](evidence/2026-12-baseline/rubric.md) | Đã cấu hình |
-| Bài baseline AI | `evidence/2026-12-baseline/ai.md` | Dự kiến 17/12 |
+| Bài baseline AI | [evidence/2026-12-baseline/ai.md](evidence/2026-12-baseline/ai.md) | Có evidence 16/12 (trước lịch 17/12) |
 | Bài baseline phần mềm | `evidence/2026-12-baseline/software.md` | Dự kiến 18/12 |
 | Khái niệm | `concepts/` | Từ 19/12; liên kết bài kiểm tra/kết quả |
 | Nguồn | `sources/INDEX.md` | Ghi khi đọc: tác giả/đơn vị, URL, ngày đọc, phạm vi và giới hạn |
