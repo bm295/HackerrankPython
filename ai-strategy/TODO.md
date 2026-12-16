@@ -1,8 +1,8 @@
 # Roadmap và danh sách công việc AI
 
-**Cập nhật 15/12/2026 · Kế hoạch từ 16/12/2026**
+**Cập nhật 16/12/2026 · Kế hoạch từ 16/12/2026**
 
-Cơ sở: [Chiến lược AI đến 2028 — phiên bản 1.0.0](AI_ARCHITECTURE_STRATEGY_2028.md). Các task dưới đây là kế hoạch, chưa được thực hiện. Chỉ đánh dấu hoàn thành khi có đầu ra và evidence tương ứng.
+Cơ sở: [Chiến lược AI đến 2028 — phiên bản 1.0.0](AI_ARCHITECTURE_STRATEGY_2028.md). Các task dưới đây là kế hoạch; trạng thái hoàn thành được cập nhật khi có evidence. Chỉ đánh dấu hoàn thành khi có đầu ra và evidence tương ứng.
 
 ## 1. Roadmap tháng 12/2026
 
@@ -31,11 +31,13 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
 ## 3. Task từ 16/12 đến 31/12/2026
 
-- [ ] **T2612-16 · 16/12 — Khởi tạo chu kỳ học và cấu trúc tối thiểu.**
+- [x] **T2612-16 · 16/12 — Khởi tạo chu kỳ học và cấu trúc tối thiểu.**
 
   Tạo chỉ mục, nơi lưu evidence và mẫu ghi chú ngắn; xác định câu hỏi học của hai trục và rubric baseline, chưa chuẩn bị lời giải. Phụ thuộc: không có. Liên kết: PA-02/05, PR27-01.
 
   **Đầu ra:** `learning/INDEX.md` và `learning/evidence/2026-12-baseline/rubric.md`. **Hoàn thành khi:** tìm được mục tiêu, nơi lưu bài và tiêu chí đánh giá từ chỉ mục; cấu trúc dùng lại được cho task kế tiếp.
+
+  **Evidence 16/12:** [Learning Index](learning/INDEX.md) và [rubric baseline](learning/evidence/2026-12-baseline/rubric.md) chứa mục tiêu/câu hỏi hai trục, nơi lưu bài, mẫu ghi chú/evidence và tiêu chí 0–3. Cấu trúc và rubric do AI hỗ trợ thiết lập; chưa có bài làm, điểm baseline hoặc lời giải. T2612-17/18 vẫn chưa thực hiện.
 
 - [ ] **T2612-17 · 17/12 — Đo baseline sơ bộ về bản chất AI.**
 
