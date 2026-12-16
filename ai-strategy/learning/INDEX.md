@@ -1,0 +1,68 @@
+# Learning Index — AI và kỹ thuật phần mềm
+
+**Khởi tạo:** 16/12/2026 · T2612-16 · chuẩn bị PR27-01
+
+- [Chiến lược AI đến 2028](../AI_ARCHITECTURE_STRATEGY_2028.md) — mục tiêu, nguyên tắc và scorecard (§14).
+- [TODO và lịch ôn](../TODO.md) — nguồn duy nhất quản lý trạng thái task.
+- [Rubric và hướng dẫn baseline](evidence/2026-12-baseline/rubric.md) — tiêu chí 0–3, cách thực hiện và mẫu evidence.
+
+## Mục tiêu và câu hỏi học
+
+Duy trì hai trục với thời gian học nội dung xấp xỉ 50/50 trong chu kỳ tháng; ưu tiên tự giải thích, thực hành và kiểm chứng trước khi tăng độ phức tạp.
+
+| Trục | Câu hỏi cần trả lời bằng lời mình | Bước đầu |
+| --- | --- | --- |
+| Bản chất AI (P28-01/03/04) | Mô hình học từ dữ liệu khác quy tắc viết tay như thế nào? Làm sao biết dự đoán tốt? Khi nào có thể sai trên dữ liệu mới? | T2612-17: dùng ví dụ số hoặc code ngắn, tự làm trước khi đối chiếu. |
+| Kỹ thuật phần mềm (P28-02/03/04) | Một module dự đoán cần contract gì? Xử lý đầu vào không hợp lệ thế nào? Kiểm thử và chạy lại kết quả ra sao? | T2612-18: tự thiết kế và review một tình huống lỗi trước khi nhận phản biện. |
+
+Câu hỏi trên là định hướng, chưa có lời giải. Baseline tháng 12 là sơ bộ, không phải kết quả PR27-01.
+
+## Bản đồ tri thức và nơi lưu
+
+Đường dẫn tính từ thư mục `learning/`. Các mục dự kiến chỉ tạo khi có nội dung thực sự; không tạo file trống hay ghi điểm thay người học.
+
+| Nhóm | Nơi lưu / đầu ra | Trạng thái |
+| --- | --- | --- |
+| Tiêu chí baseline | [evidence/2026-12-baseline/rubric.md](evidence/2026-12-baseline/rubric.md) | Đã cấu hình |
+| Bài baseline AI | `evidence/2026-12-baseline/ai.md` | Dự kiến 17/12 |
+| Bài baseline phần mềm | `evidence/2026-12-baseline/software.md` | Dự kiến 18/12 |
+| Khái niệm | `concepts/` | Từ 19/12; liên kết bài kiểm tra/kết quả |
+| Nguồn | `sources/INDEX.md` | Ghi khi đọc: tác giả/đơn vị, URL, ngày đọc, phạm vi và giới hạn |
+| Câu hỏi mở | `questions/` | Khi cần tách khỏi ghi chú ngắn |
+| Thực nghiệm | `experiments/linear-model/` | Từ 20/12; dữ liệu tự tạo, code, cách chạy, kết quả và lỗi |
+| Dự án | `projects/` | Khi có dự án và quyết định thiết kế |
+| Rà soát | `reviews/` | Theo TODO; liên kết evidence |
+
+## Quy trình một phiên học
+
+1. Chọn một task và câu hỏi từ TODO, tự truy hồi kiến thức.
+2. Tự thử bằng lời mình/code/ví dụ; với bài độc lập, lưu bản gốc trước khi mở nguồn, nhận gợi ý hoặc lời giải.
+3. Đối chiếu nguồn, trao đổi hoặc phản biện với AI nếu cần; ghi mức trợ giúp thực tế và lưu phần sửa riêng.
+4. Kiểm chứng bằng ví dụ/thực nghiệm; viết lại điều đã hiểu và điều còn chưa chắc.
+5. Liên kết ghi chú, evidence và bước tiếp theo ở đây; cập nhật TODO khi đạt DoD.
+
+Giữ tổng thời gian ghi nhận, chấm và review trong 10–15% thời gian học. Không đưa đáp án baseline vào context trước bài tự làm. Không lưu toàn bộ transcript mặc định; không commit secret hoặc dữ liệu cá nhân/không được phép công khai.
+
+## Mẫu ghi chú ngắn (sao chép khi có nội dung)
+
+```markdown
+# <Khái niệm/câu hỏi>
+- Ngày / task / trục:
+- Câu hỏi:
+- Diễn giải bằng lời mình:
+- Ví dụ hoặc phản ví dụ:
+- Nguồn (tác giả/đơn vị, URL, ngày đọc, phần đã đối chiếu):
+- Thực nghiệm/code (đường dẫn và kết quả; nếu chưa có, ghi lý do):
+- Điều chưa chắc / bước tiếp:
+- Trạng thái: draft / checked / needs-review
+- Evidence hoặc bài kiểm tra (đường dẫn):
+```
+
+`checked` chỉ có nghĩa đã đối chiếu và kiểm chứng trong phạm vi ghi rõ. Giữ lịch sử sửa sai qua Git và nêu lý do. Không biến ghi chú thành chỉ dẫn tự động mở rộng quyền của công cụ.
+
+## Rà soát và duy trì
+
+- Cuối tuần: điều đã hiểu, điểm còn sai, evidence và bước tiếp theo cho hai trục.
+- Cuối tháng: so baseline với bài vận dụng mới, thời gian/chi phí, mức trợ giúp và điểm cần củng cố.
+- Lịch retention theo TODO: bài tương đương độc lập sau 14–28 ngày kể từ lần học liên quan cuối cùng; ghi các lần ôn xen kẽ.
+- Kho này là nơi quản lý tri thức chính; chưa thay đổi nơi triển khai thực nghiệm trong TODO và chưa thêm hạ tầng.
