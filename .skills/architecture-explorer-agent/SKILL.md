@@ -96,6 +96,7 @@ Choose one topic based on evidence in the repository. Examples:
 - domain vs. infrastructure separation;
 - plugin boundaries;
 - error handling;
+- resilience and fault isolation through scenario-based fault injection;
 - global state;
 - data coupling;
 - dependency cycles.
@@ -140,6 +141,15 @@ Before changing targeted production behavior, add or strengthen tests around the
 Prefer observable behavior over implementation details. Cover normal behavior, boundary cases, error paths, important branches, and interactions across the boundary being changed where relevant.
 
 Run the relevant tests and confirm they pass against the pre-refactoring implementation, except for clearly identified baseline failures. A test created after the production change does not satisfy this pre-refactor gate.
+
+#### Scenario-based fault injection (when selected)
+
+Select this topic only when source evidence exposes a meaningful failure risk at a dependency or architectural boundary. Choose one focused scenario (for example, a timeout, unavailable dependency, partial success, duplicate request, or cascading failure) and state the expected observable behavior and affected quality attribute.
+
+- Use an existing test seam, fake, stub, or controlled local test fixture to inject the failure deterministically. Verify the current behavior before editing production code, including relevant failure propagation, state consistency, retry bounds, or side effects. Preserve passing characterization tests; if the desired behavior is missing, explicitly identify the demonstrated bug and its failing regression test separately.
+- Refactor only the smallest boundary necessary to improve failure handling or isolation. Do not introduce a new abstraction or dependency without evidence of need. Preserve normal behavior and follow the existing pre-refactoring test gate.
+- After refactoring, replay the same failure scenario and normal-path tests. Assert the observable outcome and relevant invariants; add a post-refactoring regression or boundary test for the improved resilience where testable.
+- Run fault injection only in isolated, controlled test environments with no unintended external side effects. Never automatically inject failures or run load tests in production. If a safe baseline cannot be established within the time budget, stop at characterization or report the blocked gate.
 
 ### 6. Perform the architectural refactoring
 
@@ -216,6 +226,7 @@ For autonomous improvement, finish with a concise report containing:
 - refactor performed;
 - tests added after refactoring, with file names, test names, commands, and results;
 - validation commands run;
+- when scenario-based fault injection is selected, the injected failure, expected outcome, observed before/after behavior, and evidence of improved resilience or isolation;
 - files changed;
 - known failures or unverified areas;
 - recommended next topics.
