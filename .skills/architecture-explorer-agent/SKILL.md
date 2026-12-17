@@ -57,8 +57,6 @@ Follow this cycle:
 9. Evaluate the result.
 10. Start another iteration only if time and risk allow.
 
-Each iteration must use a substantially different architectural concern from previous iterations.
-
 ### 1. Repository discovery
 
 Inspect enough of the repository to determine:
