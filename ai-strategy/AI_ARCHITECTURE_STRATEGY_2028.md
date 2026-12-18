@@ -10,7 +10,7 @@
 
 > Make humans more intelligent through AI, not merely make AI more intelligent.
 
-AI phải giúp con người phát triển kiến thức, tư duy, phán đoán, sáng tạo và khả năng giải quyết vấn đề độc lập. Năng suất và tự động hóa là phương tiện, không phải đích cuối. Không đồng nhất năng lực thực hiện khi có AI với năng lực duy trì khi không có AI.
+AI phải giúp con người phát triển kiến thức, tư duy, phán đoán, sáng tạo và khả năng giải quyết vấn đề độc lập. Năng suất và tự động hóa là phương tiện, không phải đích cuối. Năng lực thật nằm ở chỗ bạn tự làm được gì khi không có AI.
 
 ### 2. Định hướng và phạm vi
 
@@ -19,7 +19,7 @@ Phát triển kiến thức và năng lực tư duy trong AI và kỹ thuật ph
 | Trọng tâm chiến lược | Định hướng |
 | --- | --- |
 | Phạm vi chuyên môn | AI và kỹ thuật phần mềm |
-| Phát triển cân bằng | Hiểu cơ chế bên trong AI và thiết kế hệ thống phần mềm dùng AI có trọng số ngang nhau |
+| Phát triển cân bằng | Hiểu cơ chế bên trong AI và thiết kế hệ thống phần mềm dùng AI được ưu tiên ngang nhau |
 | Phương pháp học | Kết hợp lý thuyết, thực nghiệm, dự án và phản biện |
 | Tích lũy tri thức | Liên kết khái niệm, nguồn tham khảo, code và bài học thực nghiệm |
 | Kiểm chứng tiến bộ | Đo khả năng giải thích, ghi nhớ, chuyển giao và thực hiện độc lập |
@@ -269,14 +269,6 @@ Ngày **18/12/2026**, đọc S09 và đối chiếu với S01–S08: giữ PA-01
 | S09 | AI Architecture & Engineering; AI Governance & Safety | [Dominic Perry & Mohan Raj Murugesan, Engineering Trust into AI-Led Modernization: Evidence-Based Analysis, Explicit Standards and Bounded Agent Loops](https://www.infoq.com/articles/engineering-trust-ai-modernization/) | 14/12/2026 / 18/12/2026 | Đã đọc bài gốc: kinh nghiệm phân tích repo có dẫn chứng/unknown, chuẩn kiến trúc và ngoại lệ, ví dụ migration ORM dùng AST, kiểm thử/static checks, giới hạn lượt/thời gian sửa và hoàn nguyên khi thất bại. Hỗ trợ PA-07 và PR27-03/05/06/07/08, T2612-20/22/25/27/28/31. Đây là case study thực hành; chưa tái hiện, không có benchmark đối chứng về lợi ích học tập; pass gate không bảo đảm đúng mọi hành vi. |
 
 ### 18. Lịch sử cập nhật
-
-Quản lý phiên bản theo Semantic Versioning: `MAJOR.MINOR.PATCH`.
-
-- **MAJOR:** thay đổi mục tiêu, nguyên tắc hoặc kiến trúc làm kế hoạch thực thi hiện hành phải thiết kế lại.
-- **MINOR:** bổ sung hướng học, năng lực hoặc giai đoạn tương thích với định hướng hiện hành.
-- **PATCH:** sửa diễn đạt, liên kết, thông tin nguồn hoặc sai sót mà không đổi định hướng thực thi.
-
-Lịch sử bắt đầu từ phiên bản `1.0.0` ngày 15/12/2026. Cập nhật trạng thái task trong TODO không tự làm tăng phiên bản chiến lược.
 
 | Phiên bản | Ngày | Nguồn | Thay đổi |
 | --- | --- | --- | --- |
