@@ -65,6 +65,6 @@ Dùng cùng mẫu cho `ai.md` và `software.md`; có thể ghi ngắn hơn nếu
 - Bước học tiếp theo:
 ```
 
-## Trạng thái hiện tại
+## Trạng thái tại thời điểm thiết lập (16/12)
 
 Chỉ có cấu trúc và rubric do AI hỗ trợ thiết lập trong T2612-16. Chưa thực hiện T2612-17/18, chưa có bài gốc, kết quả thực nghiệm hay điểm người học.

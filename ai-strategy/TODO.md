@@ -1,6 +1,6 @@
 # Roadmap và danh sách công việc AI
 
-**Cập nhật 16/12/2026 · Kế hoạch từ 16/12/2026**
+**Cập nhật 18/12/2026 · Kế hoạch từ 16/12/2026**
 
 Cơ sở: [Chiến lược AI đến 2028 — phiên bản 1.0.0](AI_ARCHITECTURE_STRATEGY_2028.md). Các task dưới đây là kế hoạch; trạng thái hoàn thành được cập nhật khi có evidence. Chỉ đánh dấu hoàn thành khi có đầu ra và evidence tương ứng.
 
@@ -47,11 +47,13 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
   **Evidence 16/12 (thực hiện trước lịch 17/12):** [Baseline AI](learning/evidence/2026-12-baseline/ai.md) — nguyên văn bài tự làm theo từng câu, phần hỗ trợ và đối chiếu nguồn riêng; điểm độc lập ghi nhận 0/3, 1/3, 2/3 (tóm tắt 3/9); kết quả tốt nhất 2/3, 3/3, 2/3 (tóm tắt 7/9, có trợ giúp và không phải điểm tiến bộ). Đã nêu giới hạn đo và lỗ hổng cần củng cố; T2612-18 chưa thực hiện.
 
-- [ ] **T2612-18 · 18/12 — Đo baseline sơ bộ về thiết kế phần mềm.**
+- [x] **T2612-18 · 18/12 — Đo baseline sơ bộ về thiết kế phần mềm.**
 
   Tự thiết kế một hàm hoặc module nhận dữ liệu số và trả dự đoán: xác định contract, lỗi có thể xảy ra, cách kiểm thử và cách chạy lại. Tự review một trường hợp đầu vào không hợp lệ, rồi mới nhận phản biện từ AI. Phụ thuộc: T2612-16, T2612-17. Liên kết: P28-02/04, PR27-01.
 
   **Đầu ra:** `learning/evidence/2026-12-baseline/software.md`. **Hoàn thành khi:** có thiết kế gốc, ví dụ đầu vào/đầu ra, ca lỗi và điểm cần củng cố; đối chiếu hai baseline để chốt phạm vi học tháng này.
+
+  **Evidence (thực hiện 16/12, lưu 18/12):** [Baseline Software Engineering](learning/evidence/2026-12-baseline/software.md) — nguyên văn SW1–SW3 và self-review, phản biện riêng, điểm 2/3 mỗi tiêu chí (tóm tắt 6/9), giới hạn đánh giá và phạm vi học tiếp. Hai trục đã có baseline sơ bộ; chưa hoàn thành PR27-01.
 
 - [ ] **T2612-19 · 19/12 — Học mô hình tuyến tính và loss.**
 
@@ -130,6 +132,12 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
   Đối chiếu đầu ra hai trục, mức trợ giúp, chi phí và phần quản trị. Chọn điểm ưu tiên cho PR27-01, lập task đầu tháng 1 và chốt lịch kiểm tra retention theo lần học liên quan cuối cùng. Phụ thuộc: T2612-29, T2612-30. Liên kết: PA-03/05, PR27-01.
 
   **Đầu ra:** `learning/reviews/2026-12.md`, chỉ mục đã cập nhật và phần kế hoạch tháng 1 trong TODO. **Hoàn thành khi:** mọi nhận xét quan trọng có evidence, việc chưa xong có ngày mới, nội dung tháng 1 được ưu tiên và có lịch ôn trễ.
+
+### Học bổ sung 16–18/12
+
+- [x] **Coursera — Supervised Machine Learning: Regression and Classification (Andrew Ng)**: người học báo cáo hoàn thành, 9,31 giờ. [Evidence và nhận xét](learning/evidence/2026-12-18-andrew-ng.md). Không thay thế bài độc lập hoặc đầu ra của T2612-19–28.
+- [ ] Kiểm tra lại bằng câu hỏi mới, không gợi ý; ghi riêng kết quả sau học (chưa nâng điểm baseline).
+- Ưu tiên củng cố metric, chia tập, xử lý dữ liệu thiếu, model versioning và khả năng tái lập trong các task kế tiếp.
 
 ## 4. Tiêu chí kết thúc tháng
 
