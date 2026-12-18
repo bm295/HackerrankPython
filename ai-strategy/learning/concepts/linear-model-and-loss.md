@@ -1,8 +1,8 @@
-# T2612-19 — Linear Model và Loss (bản nháp)
+# T2612-19 — Linear Model và Loss (đã đạt bài thực hành)
 
 - Ngày kế hoạch: 19/12/2026; cập nhật tiến độ trước lịch: 18/12/2026 (GMT+7).
 - Trục: bản chất AI · PU-01, P28-01.
-- Trạng thái: draft / đang thực hiện, chưa đạt DoD.
+- Trạng thái: đã hoàn thành phần bài tập mô hình tuyến tính và Loss, còn chờ xác nhận đã đọc/đối chiếu nguồn và ghi điểm chưa chắc; chưa đóng task.
 - Thời lượng: chưa ghi nhận.
 - Nguồn dự kiến: [Google Machine Learning Crash Course](../sources/INDEX.md); chưa xác nhận người học đã đọc hoặc tự đối chiếu.
 
@@ -35,32 +35,42 @@ Mức trợ giúp: tự trả lời từng ý trước lời giải tương ứn
 
 **Điểm cuối: 4/4 (100%)**, chỉ trong phạm vi Linear Model mức cơ bản (2/10). Điểm ban đầu 3,75/4 được sửa thành 4/4: người học phản hồi câu c ban đầu không quy định giữ x = 10; lời giải tổng quát là đầy đủ và chính xác. Điều chỉnh là sửa cách chấm, không phải sửa bài làm. AI đã giải thích thêm nếu x = 10 thì dự đoán mới là 45 triệu, tăng 10 triệu.
 
-Không quy đổi điểm này sang rubric baseline 0–3; giữ nguyên các baseline trước đó. Chưa đủ bằng chứng về khả năng tính loss hoặc năng lực AI tổng thể.
+Không quy đổi điểm này sang rubric baseline 0–3; giữ nguyên các baseline trước đó. Phần Loss được đánh giá riêng bên dưới. Các bài kiểm tra này không đủ để kết luận năng lực AI tổng thể.
 
-## 3. Bước tiếp — Loss (chưa trả lời)
+## 3. Bài tự làm — Loss (đã chấm)
 
-Đề mới: ŷ = 2x + 1. Dữ liệu thực tế:
+Đề: mô hình ŷ = 2x + 1, dữ liệu (x,y) = (1,4), (2,5), (3,9), (4,10). Yêu cầu: a) dự đoán mỗi dòng, b) sai số tuyệt đối mỗi dòng, c) MAE, d) MSE, e) vì sao MSE nhạy hơn MAE với sai số lớn.
 
-| x | y |
-| ---: | ---: |
-| 1 | 4 |
-| 2 | 5 |
-| 3 | 9 |
-| 4 | 10 |
+**Bài làm nguyên văn trước phản hồi AI:**
 
-- [ ] a) Tính prediction từng dòng.
-- [ ] b) Tính sai số tuyệt đối từng dự đoán.
-- [ ] c) Tính MAE.
-- [ ] d) Tính MSE.
-- [ ] e) Giải thích vì sao MSE nhạy hơn MAE với sai số lớn.
+> A) 3 5 7 9
+> B) 1 0 2 1
+> C) 1
+> D) 1.5
+> E) MSE tính bình phương sai số nên với sai số càng lớn thì MSE càng khuếch đại mạnh hơn.
 
-Chưa có bài làm hoặc điểm Loss; không lưu lời giải trước khi người học tự trả lời.
+**Đối chiếu của AI (sau bài làm):**
+
+| x | Actual (y) | Prediction (ŷ) | Absolute error | Squared error |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 4 | 3 | 1 | 1 |
+| 2 | 5 | 5 | 0 | 0 |
+| 3 | 9 | 7 | 2 | 4 |
+| 4 | 10 | 9 | 1 | 1 |
+
+- MAE = (1 + 0 + 2 + 1)/4 = **1**.
+- MSE = (1 + 0 + 4 + 1)/4 = **1.5**.
+- Lập luận về MSE bình phương sai số nên nhấn mạnh sai số lớn hơn là chính xác trong phạm vi câu hỏi.
+
+**Kết quả:** a–e đều đúng, **5/5 (100%)**. Bài được trả lời nguyên bộ trước khi AI công bố lời giải cho phần Loss (mức trợ giúp: câu hỏi và dữ liệu do AI cung cấp, không có gợi ý/lời giải cho 5 ý trong lần trả lời); không suy rộng điểm sang rubric 0–3 hay bài kiểm tra retention.
+
+**Tổng hai bài:** Linear Model **4/4** + Loss **5/5** = **9/9** trong phạm vi bài luyện kiến thức cơ bản, không đồng nghĩa hoàn thành toàn bộ mục tiêu kỹ năng AI.
 
 ## 4. Tiêu chí hoàn thành
 
 - [x] Chọn nguồn nền tảng dự kiến, có đơn vị xuất bản rõ ràng.
 - [x] Tự xác định tham số, dự đoán và diễn giải ảnh hưởng của tham số trên ví dụ số.
-- [ ] Tự tính sai số/Loss và giải thích.
+- [x] Tự tính sai số/Loss và giải thích (5/5).
 - [ ] Xác nhận phần tài liệu đã đọc, đối chiếu và ghi điểm còn chưa chắc.
 
-T2612-19 vẫn chưa hoàn thành.
+Phần thực hành và phản biện đã đạt. T2612-19 vẫn để mở vì chưa xác nhận đã đọc, đối chiếu tài liệu nguồn và ghi điểm chưa chắc (nếu không còn điểm chưa chắc, cần ghi rõ).
