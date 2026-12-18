@@ -27,8 +27,8 @@ Câu hỏi trên là định hướng, chưa có lời giải. Baseline tháng 1
 | Bài baseline AI | [evidence/2026-12-baseline/ai.md](evidence/2026-12-baseline/ai.md) | Có evidence 16/12 (trước lịch 17/12) |
 | Bài baseline phần mềm | [evidence/2026-12-baseline/software.md](evidence/2026-12-baseline/software.md) | Có evidence 18/12 (làm trước lịch ngày 16/12) |
 | Học bổ sung Andrew Ng | [evidence/2026-12-18-andrew-ng.md](evidence/2026-12-18-andrew-ng.md) | Hoàn thành theo báo cáo · 9,31 giờ; chưa kiểm tra lại |
-| Khái niệm | `concepts/` | Từ 19/12; liên kết bài kiểm tra/kết quả |
-| Nguồn | `sources/INDEX.md` | Ghi khi đọc: tác giả/đơn vị, URL, ngày đọc, phạm vi và giới hạn |
+| Khái niệm | [Linear Model và Loss](concepts/linear-model-and-loss.md) | T2612-19: bản nháp; Linear Model 4/4, Loss chưa trả lời |
+| Nguồn | [sources/INDEX.md](sources/INDEX.md) | Đã ghi nguồn đề xuất T2612-19; chưa xác nhận ngày đọc/đối chiếu |
 | Câu hỏi mở | `questions/` | Khi cần tách khỏi ghi chú ngắn |
 | Thực nghiệm | `experiments/linear-model/` | Từ 20/12; dữ liệu tự tạo, code, cách chạy, kết quả và lỗi |
 | Dự án | `projects/` | Khi có dự án và quyết định thiết kế |
