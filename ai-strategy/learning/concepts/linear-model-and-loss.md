@@ -1,10 +1,10 @@
-# T2612-19 — Linear Model và Loss (đã đạt bài thực hành)
+# T2612-19 — Linear Model và Loss (hoàn thành)
 
 - Ngày kế hoạch: 19/12/2026; cập nhật tiến độ trước lịch: 18/12/2026 (GMT+7).
 - Trục: bản chất AI · PU-01, P28-01.
-- Trạng thái: đã hoàn thành phần bài tập mô hình tuyến tính và Loss, còn chờ xác nhận đã đọc/đối chiếu nguồn và ghi điểm chưa chắc; chưa đóng task.
+- Trạng thái: hoàn thành theo tiêu chí T2612-19; người học xác nhận đã đọc tài liệu và không còn điểm chưa chắc.
 - Thời lượng: chưa ghi nhận.
-- Nguồn dự kiến: [Google Machine Learning Crash Course](../sources/INDEX.md); chưa xác nhận người học đã đọc hoặc tự đối chiếu.
+- Nguồn đã đọc theo xác nhận người học: [Google Machine Learning Crash Course — Linear Regression](../sources/INDEX.md).
 
 ## 1. Bài tự làm — Linear Model
 
@@ -71,6 +71,6 @@ Không quy đổi điểm này sang rubric baseline 0–3; giữ nguyên các ba
 - [x] Chọn nguồn nền tảng dự kiến, có đơn vị xuất bản rõ ràng.
 - [x] Tự xác định tham số, dự đoán và diễn giải ảnh hưởng của tham số trên ví dụ số.
 - [x] Tự tính sai số/Loss và giải thích (5/5).
-- [ ] Xác nhận phần tài liệu đã đọc, đối chiếu và ghi điểm còn chưa chắc.
+- [x] Người học xác nhận hoàn thành tài liệu Linear Regression và không còn điểm chưa chắc trong phạm vi bài học.
 
-Phần thực hành và phản biện đã đạt. T2612-19 vẫn để mở vì chưa xác nhận đã đọc, đối chiếu tài liệu nguồn và ghi điểm chưa chắc (nếu không còn điểm chưa chắc, cần ghi rõ).
+T2612-19 hoàn thành trước lịch 19/12, ghi nhận ngày 18/12/2026. Người học xác nhận hoàn thành tài liệu Google Linear Regression và trả lời “Không” khi được hỏi còn điểm chưa hiểu rõ về Linear Regression và Loss. Đối chiếu bài tập với AI đã lưu ở trên; không suy diễn rằng từng tài liệu bổ sung đã được đọc. Giữ nguyên baseline.
