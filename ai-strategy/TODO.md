@@ -55,13 +55,13 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
   **Evidence (thực hiện 16/12, lưu 18/12):** [Baseline Software Engineering](learning/evidence/2026-12-baseline/software.md) — nguyên văn SW1–SW3 và self-review, phản biện riêng, điểm 2/3 mỗi tiêu chí (tóm tắt 6/9), giới hạn đánh giá và phạm vi học tiếp. Hai trục đã có baseline sơ bộ; chưa hoàn thành PR27-01.
 
-- [ ] **T2612-19 · 19/12 — Học mô hình tuyến tính và loss.**
+- [x] **T2612-19 · 19/12 — Học mô hình tuyến tính và loss.**
 
   Chọn một nguồn nền tảng có tác giả hoặc đơn vị xuất bản rõ; tự diễn giải tham số, dự đoán và loss bằng một ví dụ số, rồi dùng AI kiểm tra lập luận. Phụ thuộc: T2612-17. Liên kết: PU-01, P28-01.
 
   **Đầu ra:** `learning/concepts/linear-model-and-loss.md` và nguồn trong `learning/sources/INDEX.md`. **Hoàn thành khi:** tự tính được dự đoán và sai số cho ví dụ, giải thích vai trò tham số, ghi rõ điểm chưa chắc cùng nguồn đối chiếu.
 
-  **Tiến độ cập nhật (bài luyện cho mốc 19/12):** [Ghi chú và bài tự làm](learning/concepts/linear-model-and-loss.md) — Linear Model **4/4**, Loss **5/5**, tổng **9/9** trong phạm vi bài tập cơ bản; đã ghi nguyên văn câu trả lời, phép tính MAE = 1, MSE = 1, nhận xét về độ nhạy sai số và phản biện AI tách biệt. Điểm Linear Model đã được sửa hợp lý ở câu c, không thay đổi baseline cũ. [Nguồn học đề xuất](learning/sources/INDEX.md) là Google Machine Learning Crash Course, nhưng **chưa xác nhận người học đã đọc/đối chiếu** hay ghi điểm chưa chắc. Vì vậy task vẫn **[ ] chưa đóng**, chỉ hoàn thành phần thực hành.
+  **Evidence hoàn thành (18/12, trước lịch 19/12):** [Ghi chú và bài tự làm](learning/concepts/linear-model-and-loss.md) — Linear Model **4/4**, Loss **5/5**, tổng **9/9** trong phạm vi bài tập cơ bản; đã ghi nguyên văn câu trả lời, phép tính MAE = 1, MSE = 1, nhận xét về độ nhạy sai số và phản biện AI tách biệt. Điểm Linear Model đã được sửa hợp lý ở câu c, không thay đổi baseline cũ. [Nguồn học](learning/sources/INDEX.md): người học xác nhận hoàn thành Google Machine Learning Crash Course — Linear Regression và không còn điểm chưa hiểu rõ về Linear Regression và Loss. Đã đối chiếu bài tập với AI; đạt tiêu chí hoàn thành, đóng task. Không thay đổi baseline.
 
 - [ ] **T2612-20 · 20/12 — Học contract và thiết kế module thực nghiệm.**
 
