@@ -2,7 +2,7 @@
 
 **Cập nhật 18/12/2026 · Kế hoạch từ 16/12/2026**
 
-Cơ sở: [Chiến lược AI đến 2028 — phiên bản 1.0.0](AI_ARCHITECTURE_STRATEGY_2028.md). Các task dưới đây là kế hoạch; trạng thái hoàn thành được cập nhật khi có evidence. Chỉ đánh dấu hoàn thành khi có đầu ra và evidence tương ứng.
+Cơ sở: [Chiến lược AI đến 2028 — phiên bản 1.1.0](AI_ARCHITECTURE_STRATEGY_2028.md). Các task dưới đây là kế hoạch; trạng thái hoàn thành được cập nhật khi có evidence. Chỉ đánh dấu hoàn thành khi có đầu ra và evidence tương ứng.
 
 ## 1. Roadmap tháng 12/2026
 
@@ -18,7 +18,7 @@ Mục tiêu tháng: vận hành một chu kỳ học có AI hỗ trợ, từ bas
 | Thực nghiệm tích hợp | 24–28/12 | T2612-24 đến T2612-28 | Một mô hình nhỏ có baseline, contract, test, cách chạy và phân tích lỗi | PA-01/04; P28-01/02/04 |
 | Kiểm tra và chuyển tiếp | 29–31/12 | T2612-29 đến T2612-31 | Bài vận dụng mới, review tháng, lịch retention và kế hoạch tháng 1 | P28-03/04; PR27-01 |
 
-Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình tuyến tính nhỏ. Quy mô chỉ phục vụ hiểu nguyên lý; kết quả không đại diện cho hiệu quả trên dữ liệu thực tế. Không cần RAG, agent hoặc dịch vụ trả phí trong phạm vi tháng này.
+Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình tuyến tính nhỏ. Quy mô chỉ phục vụ hiểu nguyên lý; kết quả không đại diện cho hiệu quả trên dữ liệu thực tế. Không cần RAG, agent hoặc dịch vụ trả phí trong phạm vi tháng này. Từ 20/12 tích hợp PA-07 (nguồn S09 trong chiến lược) vào contract, kiểm thử và thực hành sửa lỗi thủ công; giữ một task chính/ngày, lịch và trọng số học hiện có. Không triển khai agent tháng 12.
 
 ## 2. Cách thực thi
 
@@ -65,9 +65,9 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
 - [ ] **T2612-20 · 20/12 — Học contract và thiết kế module thực nghiệm.**
 
-  Đọc một nguồn phù hợp về contract/kiểm thử; thiết kế các thao tác `fit` và `predict`, định nghĩa đầu vào, đầu ra, trường hợp không đủ dữ liệu và lỗi cần báo. So sánh tách module với viết tất cả trong một script. Phụ thuộc: T2612-18. Liên kết: PU-03, P28-02.
+  Đọc một nguồn phù hợp về contract/kiểm thử; thiết kế các thao tác `fit` và `predict`, định nghĩa đầu vào, đầu ra, trường hợp không đủ dữ liệu và lỗi cần báo. So sánh tách module với viết tất cả trong một script. Ghi các bất biến dữ liệu, trạng thái hợp lệ của `fit`/`predict` và ranh giới module; phân biệt quy tắc thiết kế, ngoại lệ có lý do và giả định chưa kiểm chứng. Tự thiết kế trước khi nhờ AI phản biện. Phụ thuộc: T2612-18. Liên kết: PU-03, P28-02/04, PA-07.
 
-  **Đầu ra:** `learning/experiments/linear-model/design.md` và nguồn tham khảo. **Hoàn thành khi:** có ví dụ contract hợp lệ/không hợp lệ và lý do chọn cách tổ chức code.
+  **Đầu ra:** `learning/experiments/linear-model/design.md` và nguồn tham khảo. **Hoàn thành khi:** có ví dụ contract hợp lệ/không hợp lệ, lý do chọn cách tổ chức code và ít nhất một bất biến/quy tắc có thể kiểm tra; chỉ rõ cách kiểm chứng.
 
 - [ ] **T2612-21 · 21/12 — Thiết kế dữ liệu, baseline và cách đo.**
 
@@ -77,9 +77,9 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
 - [ ] **T2612-22 · 22/12 — Thiết kế kiểm thử trước khi triển khai.**
 
-  Viết các ca kiểm thử quan trọng cho contract: kết quả trên ví dụ nhỏ đã biết, dữ liệu rỗng, kích thước không khớp và cấu hình sai. Xác định sai số số học được chấp nhận và hành vi lỗi mong đợi. Phụ thuộc: T2612-20, T2612-21. Liên kết: PU-03, P28-02/04.
+  Viết các ca kiểm thử quan trọng cho contract: kết quả trên ví dụ nhỏ đã biết, dữ liệu rỗng, kích thước không khớp và cấu hình sai. Xác định sai số số học được chấp nhận và hành vi lỗi mong đợi. Tự xác định expected result từ contract hoặc phép tính độc lập, không lấy output hiện tại hay một câu trả lời khác của AI làm oracle. Gắn mỗi test với quy tắc/bất biến liên quan. Phụ thuộc: T2612-20, T2612-21. Liên kết: PU-03, P28-02/04, PA-07.
 
-  **Đầu ra:** `learning/experiments/linear-model/test-plan.md`. **Hoàn thành khi:** từng ca kiểm thử gắn với rủi ro cụ thể và có kết quả mong đợi độc lập với code sắp viết.
+  **Đầu ra:** `learning/experiments/linear-model/test-plan.md`. **Hoàn thành khi:** từng ca kiểm thử gắn với rủi ro cụ thể và có kết quả mong đợi độc lập với code sắp viết, kèm lý do hoặc phép tính cho ít nhất một ca số học và một ca lỗi.
 
 - [ ] **T2612-23 · 23/12 — Kết nối hai trục và rà soát tuần.**
 
@@ -95,9 +95,9 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
 - [ ] **T2612-25 · 25/12 — Hoàn thiện contract và kiểm thử thực thi.**
 
-  Áp dụng thiết kế `fit`/`predict`, kiểm tra đầu vào và triển khai các ca kiểm thử đã xác định. Sửa lỗi có bằng chứng; cập nhật thiết kế nếu phát hiện giả định không phù hợp. Phụ thuộc: T2612-22, T2612-24. Liên kết: PU-03, P28-02/04.
+  Áp dụng thiết kế `fit`/`predict`, kiểm tra đầu vào và triển khai các ca kiểm thử đã xác định. Sửa lỗi có bằng chứng; cập nhật thiết kế nếu phát hiện giả định không phù hợp. Chạy toàn bộ test contract sau mỗi thay đổi; dùng một ca biến thể lỗi nhỏ để kiểm tra gate thật sự bắt được vi phạm, không nới expected result chỉ để pass. Ghi nguồn/đường dẫn hoặc symbol cho nhận định về code; đối chiếu diff nếu AI gợi ý. Phụ thuộc: T2612-22, T2612-24. Liên kết: PU-03, P28-02/04, PA-07.
 
-  **Đầu ra:** code module và kiểm thử có thể chạy lại. **Hoàn thành khi:** các ca hợp lệ và ca lỗi cho kết quả mong đợi; giải thích được test bắt lỗi gì và vì sao cần nó.
+  **Đầu ra:** code module và kiểm thử có thể chạy lại. **Hoàn thành khi:** các ca hợp lệ và ca lỗi cho kết quả mong đợi; giải thích được test bắt lỗi gì và vì sao cần nó; có evidence test bắt lỗi đã chọn và chạy hồi quy trở lại pass trên bản đúng.
 
 - [ ] **T2612-26 · 26/12 — Thử một thay đổi và giải thích tác động.**
 
@@ -107,15 +107,15 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
 - [ ] **T2612-27 · 27/12 — Review thiết kế và debug độc lập.**
 
-  Tự rà soát một lỗi hoặc giả định trong pipeline, dùng test tái hiện rồi sửa; sau đó mới nhờ AI phản biện. Nếu chưa tìm thấy lỗi thật, dùng một biến thể có lỗi được gắn nhãn bài tập và giữ riêng bản chạy đúng. Phụ thuộc: T2612-25. Liên kết: PU-03, P28-02/04.
+  Tự rà soát một lỗi hoặc giả định trong pipeline, dùng test tái hiện rồi sửa; sau đó mới nhờ AI phản biện. Nếu chưa tìm thấy lỗi thật, dùng một biến thể có lỗi được gắn nhãn bài tập và giữ riêng bản chạy đúng. Sau phần debug độc lập, mô phỏng một vòng sửa có AI hỗ trợ trên bản sao hoặc nhánh thử nghiệm: lưu checkpoint có test pass, chốt giới hạn lượt sửa (ví dụ tối đa 2 lần) và thời gian trong buổi học, chạy gate sau mỗi lần; dừng sớm nếu lỗi lặp lại, vượt phạm vi hoặc hết ngân sách. Thử tình huống gate thất bại, chỉ hoàn nguyên thay đổi của thực nghiệm, chạy lại test trên bản tốt và ghi vấn đề cần review; không dùng agent tự trị hay rollback phá hủy thay đổi khác. Phụ thuộc: T2612-25. Liên kết: PU-03, P28-02/04, PA-07.
 
-  **Đầu ra:** `learning/experiments/linear-model/error-analysis.md` và test tái hiện. **Hoàn thành khi:** chỉ ra nguyên nhân, sửa được lỗi và kiểm chứng lại; evidence tách rõ phần tự làm với trợ giúp.
+  **Đầu ra:** `learning/experiments/linear-model/error-analysis.md` và test tái hiện. **Hoàn thành khi:** chỉ ra nguyên nhân, sửa được lỗi và kiểm chứng lại; evidence tách rõ phần tự làm với trợ giúp; ghi số lượt/thời gian, lỗi, quyết định dừng và kết quả kiểm tra bản khôi phục. Đây là mô phỏng kiểm soát thay đổi, không phải benchmark agent.
 
 - [ ] **T2612-28 · 28/12 — Chạy kiểm tra cuối và đóng gói thực nghiệm.**
 
-  Chốt cấu hình trước khi mở test, chạy mô hình và baseline trên cùng tập test; ghi cả kết quả không tốt. Hoàn thiện README về cách chạy, dữ liệu, cấu hình, metric và giới hạn; thử chạy lại từ hướng dẫn. Phụ thuộc: T2612-25, T2612-26, T2612-27. Liên kết: PA-01/04, P28-01/02.
+  Chốt cấu hình trước khi mở test, chạy mô hình và baseline trên cùng tập test; ghi cả kết quả không tốt. Hoàn thiện README về cách chạy, dữ liệu, cấu hình, metric và giới hạn; thử chạy lại từ hướng dẫn. Lưu commit/checkpoint tốt, phiên bản runtime/phụ thuộc, seed hoặc cách sinh dữ liệu, cấu hình đã chốt và lệnh chạy test; kiểm tra rằng phiên bản phục hồi được và không có dữ liệu nhạy cảm. Phụ thuộc: T2612-25, T2612-26, T2612-27. Liên kết: PA-01/04/07, P28-01/02.
 
-  **Đầu ra:** `learning/experiments/linear-model/README.md` và báo cáo kết quả. **Hoàn thành khi:** tái tạo được kết quả, giải thích được sai số và test không bị dùng để chọn cấu hình; nếu tiếp tục chỉnh sửa, ghi nhận cần bộ đánh giá mới.
+  **Đầu ra:** `learning/experiments/linear-model/README.md` và báo cáo kết quả. **Hoàn thành khi:** tái tạo được kết quả theo sai số cho phép từ phiên bản xác định, chạy được test hồi quy, giải thích được sai số và test không bị dùng để chọn cấu hình; nếu tiếp tục chỉnh sửa, ghi nhận cần bộ đánh giá mới.
 
 - [ ] **T2612-29 · 29/12 — Kiểm tra sớm khả năng vận dụng kiến thức AI.**
 
@@ -131,9 +131,9 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
 - [ ] **T2612-31 · 31/12 — Tổng kết tháng và lập kế hoạch tháng 1.**
 
-  Đối chiếu đầu ra hai trục, mức trợ giúp, chi phí và phần quản trị. Chọn điểm ưu tiên cho PR27-01, lập task đầu tháng 1 và chốt lịch kiểm tra retention theo lần học liên quan cuối cùng. Phụ thuộc: T2612-29, T2612-30. Liên kết: PA-03/05, PR27-01.
+  Đối chiếu đầu ra hai trục, mức trợ giúp, chi phí và phần quản trị. Chọn điểm ưu tiên cho PR27-01, lập task đầu tháng 1 và chốt lịch kiểm tra retention theo lần học liên quan cuối cùng. Rà soát PA-07: chọn một quyết định thiết kế có reference code/commit hoặc kết quả test, một giả định/nhận định còn `unknown` (nếu có) và bài học từ vòng sửa/hoàn nguyên; đối chiếu khả năng tự kiểm chứng với mức trợ giúp, thời gian thực tế. Chọn một điểm củng cố ở PR27-03, không mở rộng agent nếu chưa đủ nền tảng. Phụ thuộc: T2612-29, T2612-30. Liên kết: PA-03/05/07, PR27-01.
 
-  **Đầu ra:** `learning/reviews/2026-12.md`, chỉ mục đã cập nhật và phần kế hoạch tháng 1 trong TODO. **Hoàn thành khi:** mọi nhận xét quan trọng có evidence, việc chưa xong có ngày mới, nội dung tháng 1 được ưu tiên và có lịch ôn trễ.
+  **Đầu ra:** `learning/reviews/2026-12.md`, chỉ mục đã cập nhật và phần kế hoạch tháng 1 trong TODO. **Hoàn thành khi:** mọi nhận xét quan trọng có evidence, việc chưa xong có ngày mới, nội dung tháng 1 được ưu tiên và có lịch ôn trễ; có nhận xét dựa trên evidence về quyết định, test và lỗi, không mặc định AI giúp tăng năng lực.
 
 ### Học bổ sung 16–18/12
 
@@ -145,7 +145,7 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
 - [ ] Có baseline sơ bộ cho cả hai trục, lưu riêng bài gốc và phần sửa sau trợ giúp.
 - [ ] Có ghi chú AI và thiết kế phần mềm kèm nguồn, ví dụ và câu hỏi còn mở.
-- [ ] Có một thực nghiệm chạy lại được, so baseline, có test, kết quả và phân tích giới hạn.
+- [ ] Có một thực nghiệm chạy lại được, so baseline, có test, kết quả và phân tích giới hạn; lưu checkpoint, xác minh ít nhất một ca lỗi bằng test và kiểm chứng hoàn nguyên theo PA-07.
 - [ ] Có bài vận dụng độc lập mỗi trục; không gộp kết quả có trợ giúp với kết quả độc lập.
 - [ ] Có review tháng, ưu tiên PR27-01 và lịch retention sau 2–4 tuần.
 
@@ -160,3 +160,14 @@ Nếu chưa đạt, thu nhỏ hoặc chuyển tiếp phần còn thiếu với l
 | Retention trục phần mềm | 15/01/2027, điều chỉnh theo lần học liên quan cuối cùng | Tự giải thích thiết kế và debug trên bài mới, cùng nguyên tắc 14–28 ngày |
 
 Mốc retention là đề xuất. Nếu nội dung được học hoặc ôn lại làm thay đổi khoảng trễ, cập nhật lịch và ghi rõ điều kiện đo. Kết quả ôn trong tháng 12 không thay thế các bài kiểm tra này.
+
+## 6. Hướng bổ sung vào lộ trình 2027 (PA-07)
+
+Đây là các nội dung đề xuất lồng vào ID hiện có của chiến lược 1.1.0, không phải task mới đã cam kết. Chốt task chi tiết theo evidence của PR27-01 và khối lượng từng quý; người học là owner, ưu tiên tài nguyên sẵn có.
+
+| Thời gian / ID | Năng lực ưu tiên | Đầu ra và điều kiện kiểm chứng |
+| --- | --- | --- |
+| Q1 · PR27-03 | Verification foundations: contract, kiểm thử, quy tắc kiến trúc/ngoại lệ, static analysis nếu phù hợp | Module nhỏ, rule/test độc lập bắt được vi phạm; tự giải thích và debug lỗi mới. |
+| Q2 · PR27-05 | AI-assisted development evaluation | Bài tương đương tự làm và có AI hỗ trợ; cùng gate, ghi lỗi, review, rework, chi phí và năng lực độc lập. |
+| Cuối Q3 · PR27-06 (tùy chọn) | Bounded coding-agent experiment hoặc mô phỏng điều phối | Chỉ sau gate PR27-03/05 và nếu không ảnh hưởng retrieval/context: workflow đối chứng, giới hạn phạm vi/lượt/thời gian, dừng lỗi lặp, gate và rollback; không mở rộng nếu không đủ evidence/lợi ích. |
+| Q4 · PR27-07 và PR27-08 | Trustworthy AI architecture portfolio | Báo cáo quyết định, code/test, kiểm chứng quyền/fallback/hồi quy nếu có, bài độc lập, lỗi và giới hạn; giữ nhánh agent tùy chọn. |
