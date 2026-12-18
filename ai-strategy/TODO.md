@@ -61,7 +61,7 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
   **Đầu ra:** `learning/concepts/linear-model-and-loss.md` và nguồn trong `learning/sources/INDEX.md`. **Hoàn thành khi:** tự tính được dự đoán và sai số cho ví dụ, giải thích vai trò tham số, ghi rõ điểm chưa chắc cùng nguồn đối chiếu.
 
-  **Tiến độ tạm thời (18/12, thực hiện trước lịch 19/12):** [Ghi chú và bài tự làm Linear Model](learning/concepts/linear-model-and-loss.md) — kết quả 4/4 (100%) sau khi điều chỉnh cách chấm câu c do đề ban đầu không quy định x = 10; giữ nguyên bài làm gốc và tách phản biện AI. Điểm chỉ phản ánh bài Linear Model cơ bản, không thay đổi baseline. Đã ghi [nguồn học đề xuất](learning/sources/INDEX.md) (Google Machine Learning Crash Course); chưa xác nhận đọc/đối chiếu. Còn bài Loss (prediction, sai số tuyệt đối, MAE, MSE và giải thích độ nhạy), chưa có câu trả lời hoặc điểm. Giữ task ở trạng thái chưa hoàn thành.
+  **Tiến độ cập nhật (bài luyện cho mốc 19/12):** [Ghi chú và bài tự làm](learning/concepts/linear-model-and-loss.md) — Linear Model **4/4**, Loss **5/5**, tổng **9/9** trong phạm vi bài tập cơ bản; đã ghi nguyên văn câu trả lời, phép tính MAE = 1, MSE = 1, nhận xét về độ nhạy sai số và phản biện AI tách biệt. Điểm Linear Model đã được sửa hợp lý ở câu c, không thay đổi baseline cũ. [Nguồn học đề xuất](learning/sources/INDEX.md) là Google Machine Learning Crash Course, nhưng **chưa xác nhận người học đã đọc/đối chiếu** hay ghi điểm chưa chắc. Vì vậy task vẫn **[ ] chưa đóng**, chỉ hoàn thành phần thực hành.
 
 - [ ] **T2612-20 · 20/12 — Học contract và thiết kế module thực nghiệm.**
 
