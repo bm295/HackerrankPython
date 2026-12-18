@@ -61,6 +61,8 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
   **Đầu ra:** `learning/concepts/linear-model-and-loss.md` và nguồn trong `learning/sources/INDEX.md`. **Hoàn thành khi:** tự tính được dự đoán và sai số cho ví dụ, giải thích vai trò tham số, ghi rõ điểm chưa chắc cùng nguồn đối chiếu.
 
+  **Tiến độ tạm thời (18/12, thực hiện trước lịch 19/12):** [Ghi chú và bài tự làm Linear Model](learning/concepts/linear-model-and-loss.md) — kết quả 4/4 (100%) sau khi điều chỉnh cách chấm câu c do đề ban đầu không quy định x = 10; giữ nguyên bài làm gốc và tách phản biện AI. Điểm chỉ phản ánh bài Linear Model cơ bản, không thay đổi baseline. Đã ghi [nguồn học đề xuất](learning/sources/INDEX.md) (Google Machine Learning Crash Course); chưa xác nhận đọc/đối chiếu. Còn bài Loss (prediction, sai số tuyệt đối, MAE, MSE và giải thích độ nhạy), chưa có câu trả lời hoặc điểm. Giữ task ở trạng thái chưa hoàn thành.
+
 - [ ] **T2612-20 · 20/12 — Học contract và thiết kế module thực nghiệm.**
 
   Đọc một nguồn phù hợp về contract/kiểm thử; thiết kế các thao tác `fit` và `predict`, định nghĩa đầu vào, đầu ra, trường hợp không đủ dữ liệu và lỗi cần báo. So sánh tách module với viết tất cả trong một script. Phụ thuộc: T2612-18. Liên kết: PU-03, P28-02.
