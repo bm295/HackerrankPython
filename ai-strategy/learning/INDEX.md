@@ -28,6 +28,7 @@ Câu hỏi trên là định hướng, chưa có lời giải. Baseline tháng 1
 | Bài baseline phần mềm | [evidence/2026-12-baseline/software.md](evidence/2026-12-baseline/software.md) | Có evidence 18/12 (làm trước lịch ngày 16/12) |
 | Học bổ sung Andrew Ng | [evidence/2026-12-18-andrew-ng.md](evidence/2026-12-18-andrew-ng.md) | Hoàn thành theo báo cáo · 9,31 giờ; chưa kiểm tra lại |
 | Khái niệm | [Linear Model và Loss](concepts/linear-model-and-loss.md) | T2612-19: hoàn thành; Linear Model 4/4 + Loss 5/5 (9/9 bài luyện) |
+| Bài luyện đánh giá mô hình | [T2612-21 — Data, Baseline và Evaluation](evidence/2026-12-19-t2612-21.md) | Evidence 19/12 (trước lịch 21/12): 9,75/10; chưa hoàn thành thiết kế thực nghiệm |
 | Nguồn | [sources/INDEX.md](sources/INDEX.md) | T2612-19: người học xác nhận hoàn thành Google Linear Regression ngày 18/12/2026 |
 | Câu hỏi mở | `questions/` | Khi cần tách khỏi ghi chú ngắn |
 | Thực nghiệm | `experiments/linear-model/` | Từ 20/12; dữ liệu tự tạo, code, cách chạy, kết quả và lỗi |

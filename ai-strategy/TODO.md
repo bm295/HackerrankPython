@@ -75,6 +75,8 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
   **Đầu ra:** `learning/experiments/linear-model/evaluation-plan.md` và dữ liệu/cách sinh. **Hoàn thành khi:** giải thích được từng tập dùng để làm gì, cách tránh leakage và phép so sánh công bằng giữa mô hình với baseline.
 
+  **Evidence một phần (19/12/2026, trước lịch 21/12):** [Bài kiểm tra tự luận T2612-21](learning/evidence/2026-12-19-t2612-21.md) — 6/6 câu, **9,75/10 (97,5%)** sau trao đổi/chấm lại (tổng các lần chấm đầu 9/10; Q1 được chấm khi chưa gõ hết). Đã giải thích chia tập, khả năng tái tạo, baseline, MSE (5 so với 0,75 trong ví dụ), leakage và đánh giá công bằng. Cần củng cố cách chọn hằng số baseline theo metric. Đây là bài luyện có phản hồi AI giữa các câu; chưa thay đổi baseline và chưa có evidence retention. **Còn thiếu:** dữ liệu/cách sinh có thể tái lập, phân chia tập thực nghiệm và `evaluation-plan.md`; chưa đóng task.
+
 - [ ] **T2612-22 · 22/12 — Thiết kế kiểm thử trước khi triển khai.**
 
   Viết các ca kiểm thử quan trọng cho contract: kết quả trên ví dụ nhỏ đã biết, dữ liệu rỗng, kích thước không khớp và cấu hình sai. Xác định sai số số học được chấp nhận và hành vi lỗi mong đợi. Tự xác định expected result từ contract hoặc phép tính độc lập, không lấy output hiện tại hay một câu trả lời khác của AI làm oracle. Gắn mỗi test với quy tắc/bất biến liên quan. Phụ thuộc: T2612-20, T2612-21. Liên kết: PU-03, P28-02/04, PA-07.
