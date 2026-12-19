@@ -1,6 +1,6 @@
 # Chiến lược AI cá nhân đến 2028
 
-**Phiên bản 1.1.0 · Cập nhật 18/12/2026**
+**Phiên bản 1.1.1 · Cập nhật 19/12/2026**
 
 [Roadmap và danh sách công việc](TODO.md)
 
@@ -29,12 +29,12 @@ Chiến lược kết hợp công cụ AI, kho tri thức, môi trường thực
 
 ### 3. Nguyên tắc
 
-- Kiến thức phải có nguồn, diễn đạt lại bằng lời mình và được kiểm tra khi có thể; nội dung AI tạo là bản nháp.
-- Giữ quyền chọn đáp án trực tiếp, gợi ý, giải thích hoặc phản biện. Bài đánh giá độc lập là hoạt động riêng.
-- Nối lý thuyết với code và thiết kế; chạy được cần đi cùng giải thích đúng và hiểu giới hạn.
-- Ưu tiên cách đơn giản, dễ sửa và xuất dữ liệu; thêm công nghệ khi có câu hỏi học hoặc nhu cầu rõ.
-- Dùng evidence điều chỉnh cách học, không lấy số giờ, số ghi chú hay lượt dùng AI làm thành tích.
-- Khi AI phân tích hoặc sửa code, tự xác định ý định kiến trúc và điều kiện chấp nhận trước; kiểm chứng bằng evidence từ repo và công cụ độc lập với model. Không suy ra tính đúng tuyệt đối chỉ từ test pass. [S09; PA-07]
+- **Human Intelligence First:** Ưu tiên phát triển năng lực tư duy và giải quyết vấn đề của con người hơn mức độ tự động hóa.
+- **Independent Thinking:** Duy trì khả năng suy nghĩ, phán đoán và ra quyết định độc lập khi sử dụng AI.
+- **Evidence over Assumption:** Kiến thức, nhận định và quyết định phải có căn cứ; phân biệt sự thật, giả định và điều chưa được kiểm chứng.
+- **Learning through Practice:** Kết nối lý thuyết với thực nghiệm, thiết kế và giải quyết vấn đề thực tế.
+- **Simplicity First:** Chỉ bổ sung công nghệ và độ phức tạp khi có nhu cầu hoặc giá trị rõ ràng.
+- **Outcome over Activity:** Đánh giá sự tiến bộ bằng năng lực thực tế thay vì thời gian học, số lượng sản phẩm hay mức độ sử dụng AI.
 
 ## II. Kết quả mong muốn và cách kiểm chứng
 
@@ -122,7 +122,7 @@ Các quyết định dưới đây định hướng lựa chọn công cụ, cá
 Giả thuyết học tập liên kết P28-02/04 và PU-03: tập diễn đạt quy tắc kiến trúc thành điều kiện kiểm tra, truy nguồn nhận định và thực hành phục hồi lỗi sẽ cải thiện phán đoán kỹ thuật độc lập. Đây là đề xuất, chưa phải lợi ích học tập đã được chứng minh. S09 cung cấp kinh nghiệm kỹ thuật, không cung cấp kết quả đánh giá người học.
 
 - **Evidence:** với mỗi nhận định quan trọng về repo, ghi phiên bản/commit, đường dẫn và dòng hoặc symbol liên quan, cách kiểm tra và giới hạn; nếu chưa đủ bằng chứng, ghi `unknown` thay vì suy diễn. Tách quan sát thực tế, quy tắc mong muốn và giả định; ghi cả trường hợp bất thường chưa phân loại. Người học xác minh thay vì xem kết luận AI là căn cứ duy nhất.
-- **Architecture conformance:** viết contract, bất biến, ranh giới module và ngoại lệ có lý do trước khi sửa code. Ưu tiên test, linter, static analysis hoặc kiểm tra dependency nhỏ nếu phù hợp; không biến mọi pattern hiện có thành chuẩn. Ngoại lệ phải được người học xem xét; không tự xóa hoặc nới lỏng gate nhằm đạt kết quả pass.
+- **Architecture conformance:** người học tự xác định ý định kiến trúc và điều kiện chấp nhận trước khi AI phân tích hoặc sửa code; viết contract, bất biến, ranh giới module và ngoại lệ có lý do trước khi sửa code. Ưu tiên test, linter, static analysis hoặc kiểm tra dependency nhỏ nếu phù hợp; không biến mọi pattern hiện có thành chuẩn. Ngoại lệ phải được người học xem xét; không tự xóa hoặc nới lỏng gate nhằm đạt kết quả pass.
 - **Verification độc lập:** thiết kế expected result từ yêu cầu/tính tay/baseline độc lập trước implementation; chạy kiểm thử hồi quy bằng công cụ có thể tái lập. AI có thể gợi ý nhưng không tự phê duyệt; test pass chỉ chứng minh phạm vi đã kiểm tra, không thay thế review về ý nghĩa nghiệp vụ, giả định và rủi ro.
 - **Bounded repair:** chia công việc thành thay đổi nhỏ trong phạm vi được phép, lưu checkpoint sạch và chạy gate sau mỗi lần thử. Chốt ngân sách lượt thử và thời gian trước; dừng khi hết ngân sách, lỗi không tiến triển hoặc vượt phạm vi. Hoàn nguyên chỉ thay đổi của thực nghiệm, kiểm tra lại bản tốt và ghi lỗi cần người xử lý. Không dùng rollback kiểu phá hủy thay đổi khác; chưa áp dụng cho side effect bên ngoài. Tháng 12 chỉ thực hành thủ công trên dữ liệu/code nhỏ, không dựng agent.
 
@@ -147,6 +147,8 @@ Chỉ sử dụng dữ liệu công khai, tự tạo hoặc được phép xử 
 ### 10. Nhịp học và 90 ngày đầu
 
 Tổ chức học tập thành các chu kỳ ngắn, đều đặn và có kết quả kiểm chứng. Phân bổ nội dung cân bằng giữa hai trục theo tháng/quý; giới hạn một chủ đề chính mỗi trục và một dự án/thực nghiệm đang làm để duy trì chiều sâu.
+
+Người học giữ quyền chọn đáp án trực tiếp, gợi ý, giải thích hoặc phản biện; bài đánh giá độc lập là hoạt động riêng. Kiến thức cần có nguồn, được diễn đạt bằng lời mình và kiểm tra khi có thể; nội dung AI tạo là bản nháp. Code chạy được cần đi cùng giải thích đúng và hiểu giới hạn.
 
 Mỗi phiên gồm bốn bước: truy hồi kiến thức và chọn câu hỏi → học, giải thích và phản biện → thực hành kiểm chứng → tổng kết và xác định bước tiếp theo. Thời lượng được điều chỉnh theo độ khó và kết quả; tổng ghi nhận và đánh giá giới hạn trong 10–15% thời gian học.
 
@@ -274,5 +276,7 @@ Ngày **18/12/2026**, đọc S09 và đối chiếu với S01–S08: giữ PA-01
 | --- | --- | --- | --- |
 | 1.0.0 | 15/12/2026 | S01–S08 | Thiết lập chiến lược phát triển năng lực AI và kỹ thuật phần mềm đến 2028; cân bằng hai trục, kiến trúc Markdown + Git và quản trị bằng evidence. Tổ chức trong `ai-strategy/`, bổ sung roadmap tháng 12/2026 và task từ 16/12 trong TODO. |
 | 1.1.0 | 18/12/2026 | S09 | Mở rộng tương thích: thêm PA-07 về kiểm chứng độc lập, evidence kiến trúc và kiểm soát sửa code; củng cố PR27-03/05/06/07/08 và tiêu chí T2612-20/22/25/27/28/31; cập nhật skill cùng revision. Giữ North Star, hai trục 50/50, phạm vi học tháng 12 và các mốc/phụ thuộc đã có; nhánh agent Q3 là tùy chọn. |
+
+| 1.1.1 | 19/12/2026 | Rà soát cấu trúc nội bộ | Tinh gọn mục I thành sáu nguyên tắc cấp chiến lược; chuyển hướng dẫn học tập xuống mục 10 và kiểm chứng kiến trúc xuống mục 8.1. Giữ nguyên North Star, mục tiêu, roadmap, PA-07 và các gate. |
 
 Các hạng mục cần xác định khi bắt đầu thực thi: nơi sao lưu, tài liệu nền tảng và ngưỡng tiến bộ sau PR27-01.
