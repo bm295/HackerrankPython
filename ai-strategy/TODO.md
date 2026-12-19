@@ -1,6 +1,6 @@
 # Roadmap và danh sách công việc AI
 
-**Cập nhật 18/12/2026 · Kế hoạch từ 16/12/2026**
+**Cập nhật 19/12/2026 · Kế hoạch từ 16/12/2026**
 
 Cơ sở: [Chiến lược AI đến 2028 — phiên bản 1.1.0](AI_ARCHITECTURE_STRATEGY_2028.md). Các task dưới đây là kế hoạch; trạng thái hoàn thành được cập nhật khi có evidence. Chỉ đánh dấu hoàn thành khi có đầu ra và evidence tương ứng.
 
@@ -63,11 +63,11 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
   **Evidence hoàn thành (18/12, trước lịch 19/12):** [Ghi chú và bài tự làm](learning/concepts/linear-model-and-loss.md) — Linear Model **4/4**, Loss **5/5**, tổng **9/9** trong phạm vi bài tập cơ bản; đã ghi nguyên văn câu trả lời, phép tính MAE = 1, MSE = 1, nhận xét về độ nhạy sai số và phản biện AI tách biệt. Điểm Linear Model đã được sửa hợp lý ở câu c, không thay đổi baseline cũ. [Nguồn học](learning/sources/INDEX.md): người học xác nhận hoàn thành Google Machine Learning Crash Course — Linear Regression và không còn điểm chưa hiểu rõ về Linear Regression và Loss. Đã đối chiếu bài tập với AI; đạt tiêu chí hoàn thành, đóng task. Không thay đổi baseline.
 
-- [ ] **T2612-20 · 20/12 — Học contract và thiết kế module thực nghiệm.**
+- [x] **T2612-20 · 20/12 — Học contract và thiết kế module thực nghiệm.**
 
   Đọc một nguồn phù hợp về contract/kiểm thử; thiết kế các thao tác `fit` và `predict`, định nghĩa đầu vào, đầu ra, trường hợp không đủ dữ liệu và lỗi cần báo. So sánh tách module với viết tất cả trong một script. Ghi các bất biến dữ liệu, trạng thái hợp lệ của `fit`/`predict` và ranh giới module; phân biệt quy tắc thiết kế, ngoại lệ có lý do và giả định chưa kiểm chứng. Tự thiết kế trước khi nhờ AI phản biện. Phụ thuộc: T2612-18. Liên kết: PU-03, P28-02/04, PA-07.
 
-  **Đầu ra:** `learning/experiments/linear-model/design.md` và nguồn tham khảo. **Hoàn thành khi:** có ví dụ contract hợp lệ/không hợp lệ, lý do chọn cách tổ chức code và ít nhất một bất biến/quy tắc có thể kiểm tra; chỉ rõ cách kiểm chứng.
+  **Đầu ra:** `learning/experiments/linear-model/design.md` và nguồn tham khảo. **Hoàn thành khi:** có ví dụ contract hợp lệ/không hợp lệ, lý do chọn cách tổ chức code và ít nhất một bất biến/quy tắc có thể kiểm tra; chỉ rõ cách kiểm chứng. **Evidence (19/12/2026):** [design.md](learning/experiments/linear-model/design.md); 20/24 lần đầu, 24/24 sau đối thoại; người học xác nhận đã đọc [Design by Contract — Eiffel](https://www.eiffel.com/values/design-by-contract/).
 
 - [ ] **T2612-21 · 21/12 — Thiết kế dữ liệu, baseline và cách đo.**
 
