@@ -69,13 +69,13 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
   **Đầu ra:** `learning/experiments/linear-model/design.md` và nguồn tham khảo. **Hoàn thành khi:** có ví dụ contract hợp lệ/không hợp lệ, lý do chọn cách tổ chức code và ít nhất một bất biến/quy tắc có thể kiểm tra; chỉ rõ cách kiểm chứng. **Evidence (19/12/2026):** [design.md](learning/experiments/linear-model/design.md); 20/24 lần đầu, 24/24 sau đối thoại; người học xác nhận đã đọc [Design by Contract — Eiffel](https://www.eiffel.com/values/design-by-contract/).
 
-- [ ] **T2612-21 · 21/12 — Thiết kế dữ liệu, baseline và cách đo.**
+- [x] **T2612-21 · 21/12 — Thiết kế dữ liệu, baseline và cách đo.**
 
   Chuẩn bị bộ dữ liệu số tự tạo có cách sinh cố định; tách train, development và test. Chọn một metric, tính tay một ví dụ và định nghĩa baseline dự đoán hằng từ tập train. Giữ tập test cho lần kiểm tra cuối, không dùng để điều chỉnh mô hình. Phụ thuộc: T2612-19. Liên kết: PU-02, P28-01/03.
 
   **Đầu ra:** `learning/experiments/linear-model/evaluation-plan.md` và dữ liệu/cách sinh. **Hoàn thành khi:** giải thích được từng tập dùng để làm gì, cách tránh leakage và phép so sánh công bằng giữa mô hình với baseline.
 
-  **Evidence một phần (19/12/2026, trước lịch 21/12):** [Bài kiểm tra tự luận T2612-21](learning/evidence/2026-12-19-t2612-21.md) — 6/6 câu, **9,75/10 (97,5%)** sau trao đổi/chấm lại (tổng các lần chấm đầu 9/10; Q1 được chấm khi chưa gõ hết). Đã giải thích chia tập, khả năng tái tạo, baseline, MSE (5 so với 0,75 trong ví dụ), leakage và đánh giá công bằng. Cần củng cố cách chọn hằng số baseline theo metric. Đây là bài luyện có phản hồi AI giữa các câu; chưa thay đổi baseline và chưa có evidence retention. **Còn thiếu:** dữ liệu/cách sinh có thể tái lập, phân chia tập thực nghiệm và `evaluation-plan.md`; chưa đóng task.
+  **Evidence hoàn thành (19/12/2026, trước lịch 21/12):** [Bài tự luận và thiết kế T2612-21](learning/evidence/2026-12-19-t2612-21.md) — 9,75/10 phần kiến thức; **20/21 (95,24%)** tổng hợp sau phản hồi/chấm lại. Người học chốt 300 mẫu (seed 42, X uniform, noise normal mean 0/std 1,5), split 210/45/45, baseline mean(y_train), MSE và đánh giá giữ Test độc lập. AI hiện thực hóa [script sinh dữ liệu](learning/experiments/linear-model/generate_data.py), [evaluation-plan.md](learning/experiments/linear-model/evaluation-plan.md) và ba CSV. CPython 3.12.16: **3/3 checks PASS** về reproducibility, schema/count/ID disjointness/coverage và khớp snapshot. Chưa fit LR/CB, chưa tính MSE thực nghiệm, Test dành cho T2612-28. Đạt DoD, đóng task; không thay đổi baseline/retention. T2612-22 tiếp theo.
 
 - [ ] **T2612-22 · 22/12 — Thiết kế kiểm thử trước khi triển khai.**
 
