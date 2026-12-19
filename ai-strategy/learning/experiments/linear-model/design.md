@@ -3,7 +3,7 @@
 - Lịch: 20/12/2026; evidence ghi nhận 19/12/2026 (theo ngày phiên làm việc, thực hiện trước lịch).
 - Phụ thuộc: T2612-18 (đã hoàn thành). Liên kết: PU-03, P28-02/04, PA-07.
 - Phạm vi: bài thiết kế module Linear Regression, không phải code đã triển khai hay test đã chạy.
-- Trạng thái: đạt bài đánh giá sau đối thoại; **chờ xác nhận nguồn học về contract/kiểm thử** để đóng TODO.
+- Trạng thái: hoàn thành Definition of Done; người học xác nhận đã đọc nguồn Design by Contract ngày 19/12/2026.
 - Thời lượng học: chưa ghi nhận. Trợ giúp: AI ra đề, chấm từng câu, phản biện và gợi ý; người học tự trả lời từng câu, phản biện lại cách chấm và bổ sung sau phản hồi. Các câu sau diễn ra sau nhận xét của các câu trước, không phải bài đánh giá hoàn toàn không AI.
 
 ## 1. Đề bài và cách đánh giá
@@ -218,13 +218,14 @@ Ví dụ số và test oracle ở đây là minh họa do AI bổ sung, không p
 ## 6. Nguồn và điều kiện đóng task
 
 - [Chiến lược AI 2028 — PA-07 và S09](../../../AI_ARCHITECTURE_STRATEGY_2028.md): bối cảnh nội bộ cho rules/exception/evidence, kiểm chứng và phục hồi. S09 có trong chiến lược, chưa có xác nhận riêng người học đã đọc cho T2612-20.
-- [Chỉ mục nguồn học](../../sources/INDEX.md): khi kiểm tra chỉ có nguồn T2612-19; chưa có evidence nguồn contract/kiểm thử đã đọc. Cần người học xác nhận tên/link và nội dung đã học. Không ghi nhận là đã đọc chỉ vì được giới thiệu.
+- **Nguồn đã đọc (người học xác nhận ngày 19/12/2026):** Eiffel — [Design by Contract](https://www.eiffel.com/values/design-by-contract/). Liên hệ với bài đánh giá: precondition (Q2), postcondition (Q3), invariant (Q4), trách nhiệm caller/module và kiểm chứng contract (Q5/Q7). Đây là liên hệ do AI tổng hợp, không phải ghi chú đọc nguyên văn của người học.
+- [Chỉ mục nguồn học](../../sources/INDEX.md): lưu xác nhận nguồn.
 
 - [x] Có câu trả lời thiết kế gốc, phản biện/bổ sung tách riêng, mức trợ giúp và điểm.
 - [x] Có contract, state, invariant và lý do tổ chức code.
 - [x] Có ví dụ và phương pháp kiểm chứng (phân biệt phần người học và AI).
 - [x] Có rule/exception/unknown.
-- [ ] Xác nhận nguồn phù hợp về contract/kiểm thử đã đọc.
-- [ ] Đóng TODO khi đủ toàn bộ điều kiện.
+- [x] Xác nhận nguồn phù hợp về contract/kiểm thử đã đọc.
+- [x] Đóng TODO khi đủ toàn bộ điều kiện.
 
 Không yêu cầu code/test thực thi cho ngày 20/12; các mốc kế tiếp không thay đổi.
