@@ -93,11 +93,13 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
   **Evidence hoàn thành (19/12/2026, trước lịch 21/12):** [Bài tự luận và thiết kế T2612-21](learning/evidence/2026-12-19-t2612-21.md) — 9,75/10 phần kiến thức; **20/21 (95,24%)** tổng hợp sau phản hồi/chấm lại. Người học chốt 300 mẫu (seed 42, X uniform, noise normal mean 0/std 1,5), split 210/45/45, baseline mean(y_train), MSE và đánh giá giữ Test độc lập. AI hiện thực hóa [script sinh dữ liệu](learning/experiments/linear-model/generate_data.py), [evaluation-plan.md](learning/experiments/linear-model/evaluation-plan.md) và ba CSV. CPython 3.12.16: **3/3 checks PASS** về reproducibility, schema/count/ID disjointness/coverage và khớp snapshot. Chưa fit LR/CB, chưa tính MSE thực nghiệm, Test dành cho T2612-28. Đạt DoD, đóng task; không thay đổi baseline/retention. T2612-22 tiếp theo.
 
-- [ ] **T2612-22 · 22/12 — Thiết kế kiểm thử trước khi triển khai.**
+- [x] **T2612-22 · 22/12 — Thiết kế kiểm thử trước khi triển khai.**
 
   Viết các ca kiểm thử quan trọng cho contract: kết quả trên ví dụ nhỏ đã biết, dữ liệu rỗng, kích thước không khớp và cấu hình sai. Xác định sai số số học được chấp nhận và hành vi lỗi mong đợi. Tự xác định expected result từ contract hoặc phép tính độc lập, không lấy output hiện tại hay một câu trả lời khác của AI làm oracle. Gắn mỗi test với quy tắc/bất biến liên quan. Phụ thuộc: T2612-20, T2612-21. Liên kết: PU-03, P28-02/04, PA-07.
 
   **Đầu ra:** `learning/experiments/linear-model/test-plan.md`. **Hoàn thành khi:** từng ca kiểm thử gắn với rủi ro cụ thể và có kết quả mong đợi độc lập với code sắp viết, kèm lý do hoặc phép tính cho ít nhất một ca số học và một ca lỗi.
+
+  **Evidence hoàn thành (20/12/2026, trước lịch 22/12) — Learning Completed:** [Bài tự luận](learning/evidence/2026-12-20-t2612-22.md) — **23,5/24 (97,92%)**, chỉ tính câu trả lời hoàn chỉnh; 8 câu về independent oracle, numeric tolerance, validation, configuration, failure atomicity và risk-based testing. Hai ca bổ sung Numerical Testing (MAE=2, MSE=14/3) và Fault Injection (lỗi giữa compute, giữ state) đã review; không cộng điểm. [Test plan](learning/experiments/linear-model/test-plan.md) gồm TC01–TC08, expected độc lập, risk/contract, assertion, ưu tiên và giới hạn. Chưa thực thi test contract, chưa huấn luyện hoặc mở Test holdout; triển khai tại T2612-24/25. Không thay đổi baseline/retention. Practical Application: Optional / Not Started, không ảnh hưởng DoD. Bước kế tiếp T2612-23.
 
 - [ ] **T2612-23 · 23/12 — Kết nối hai trục và rà soát tuần.**
 
