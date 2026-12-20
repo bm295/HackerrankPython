@@ -59,6 +59,8 @@ Group by quarter and use monthly windows where useful. Schedule prerequisites be
 | Revision date | Source IDs | Decisions/tasks changed | Rationale and follow-up |
 | --- | --- | --- | --- |
 
+Keep only sources that support a live decision, claim, gate or planned task; prefer original evidence over duplicate reporting, remove inactive entries and dangling citations without recording removal rationales, and preserve stable retained IDs. Verify original sources when possible, record actual inspection scope, and preserve completed task evidence in history. Review unfinished daily TODO items against any changed decision; revise only affected tasks, keeping task IDs, statuses and historical results intact.
+
 ## Review prompts
 - What evidence would make the recommendation wrong?
 - Does the simplest non-AI baseline satisfy the outcome?
@@ -99,3 +101,17 @@ Use logical boundaries; combine deployment units where appropriate. Evaluate pla
 - Start sanitized correlation traces, authorization checks, latency/token/cost measurement and held-out evaluation in the first executable MVP.
 - For each model, prompt, retrieval or tool change, compare quality, authorization, latency and cost with the known-good release on representative tasks; block promotion on failed gates and rehearse configuration rollback.
 - Define privacy-aware production sampling, difficult-case coverage, evaluation cadence, owner, alert thresholds and response. Keep automated scores separate from human-verified correctness and business outcomes. Do not store sensitive payloads by default or require evaluation of every session without assessing cost and privacy.
+
+### Compatibility and controlled AI release transition
+
+| Item | Design and evidence to capture |
+| --- | --- |
+| Version identity | Immutable manifest and revision of state/schema, knowledge/index, tools, runtime/model, evaluation and configurations as applicable; map output to actual release. |
+| Baseline & version scope | Compare complete release changes between tasks versus stable session/workflow identity and bounded pinning where a stateful risk exists; specify checkpoint/resume, migration, compatibility and safe transition boundary. |
+| Authority | Live authorization, revocation, deletion and safety policy override pinned release; missing/revoked version or failed pin lookup leads to safe stop, verified fallback or suspension. |
+| Candidate comparison | Same permitted representative inputs and independent rubric; offline shadow must not produce external effects, live writes or user-visible output. Evaluate meaningful quality, contract/safety and latency/cost; do not tune against test holdout. |
+| Rollout | Predefine hard gates, cohort admission, metrics and halt conditions; compare against known-good before admitting new sessions. |
+| Recovery | Stop candidate admission, resolve in-flight sessions safely, validate restored state/config, account for irreversible effects through compensation/review; retire old version only once no active dependency remains and recovery criteria are met. |
+| Learning & proportionality | Record unaided prediction/explanation/debug of mixed-version failure and rollback; if evidence does not justify complexity or cost, keep manifest + independent runs. |
+
+For a personal learning plan, use a local model/configuration and a small synthetic failure case first; do not require production traffic, new infrastructure or agent adoption. For a migration article, distinguish the source's observed mechanism from the AI hypotheses proposed.
