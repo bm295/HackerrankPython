@@ -1,6 +1,6 @@
 # Roadmap và danh sách công việc AI
 
-**Cập nhật 19/12/2026 · Kế hoạch từ 16/12/2026**
+**Cập nhật 20/12/2026 · Kế hoạch từ 16/12/2026**
 
 Cơ sở: [Chiến lược AI đến 2028 — phiên bản 1.1.0](AI_ARCHITECTURE_STRATEGY_2028.md). Các task dưới đây là kế hoạch; trạng thái hoàn thành được cập nhật khi có evidence. Chỉ đánh dấu hoàn thành khi có đầu ra và evidence tương ứng.
 
@@ -28,6 +28,18 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 - Evidence tối thiểu: ngày thực hiện, task, bài làm/code/kết quả, mức trợ giúp và một nhận xét về điều hiểu hoặc chưa hiểu. Dùng rubric 0–3 trong chiến lược; chưa đặt điểm tiến bộ trước baseline.
 - Đường dẫn đầu ra bên dưới đều tính từ `ai-strategy/` và là **file dự kiến cần tạo khi thực hiện task**. Không tạo bản trống chỉ để đánh dấu hoàn thành.
 - TODO là nơi quản lý task và lịch ôn; `learning/INDEX.md` là bản đồ tri thức. Kết quả tháng 12 là chuẩn bị, chưa đồng nghĩa PR27-01 đã hoàn tất.
+
+### 2.1. Hai luồng thực thi: Independent Learning và AI-assisted Engineering
+
+| Luồng | Mục tiêu | Cách sử dụng AI | Evidence và tiêu chí hoàn thành |
+| --- | --- | --- | --- |
+| **Independent Learning** | Năng lực và khả năng giải thích/vận dụng độc lập của người học | Theo yêu cầu từng bài: tự làm trước khi nhận trợ giúp, lưu riêng phần có AI; đánh giá độc lập không dùng AI | Bài làm gốc, rubric, kết quả và mức trợ giúp. Trạng thái: **Learning Completed** khi đạt DoD học tập của task. |
+| **AI-assisted Engineering (Practical Application)** | Chuyển kiến thức thành giá trị kỹ thuật trong repo nghiệp vụ thật | AI được phép thiết kế, viết 100% code, refactor, viết test, chạy kiểm thử và tạo PR. Con người review giải pháp, evidence, rủi ro và quyết định merge. | Repo/PR, commit merge, kết quả test/CI và giới hạn còn lại. Trạng thái: **Practical Application Completed** khi thay đổi đã được kiểm chứng trong phạm vi thực hiện và PR đã merge; ghi rõ gate chưa xác minh hoặc ngoại lệ, không suy diễn CI pass từ merge. |
+
+- Checkbox task chính hiện tại chỉ phản ánh Learning Completed (DoD của task gốc). Practical Application là trạng thái riêng, không thay thế bài độc lập, không tự đóng task học tập; với task chưa có evidence repo thật, ghi nhận **chưa có evidence vận dụng** (hoặc **không áp dụng** nếu là task quản trị/học thuần túy). Không bắt buộc mở PR cho mọi task; ưu tiên bài toán nghiệp vụ có giá trị.
+- Khi áp dụng repo thật, xác định phạm vi, kiểm thử và quality gate phù hợp; lưu nguồn evidence kiểm chứng được, không bỏ qua rủi ro chỉ vì AI tạo code. Nếu chưa kiểm chứng toàn bộ gate, ghi rõ phần chưa đạt/chưa chạy và việc còn mở kể cả khi người học đã quyết định merge.
+- Không cộng điểm năng lực độc lập, baseline, tiến bộ hoặc retention từ code/test/PR do AI tạo hay kết quả CI. Điểm học tập và lịch đánh giá hiện có giữ nguyên; ghi mức trợ giúp của hai luồng riêng. AI-assisted Engineering không thay đổi các giới hạn bài độc lập, thực nghiệm PA-07 hoặc kế hoạch không triển khai agent tự trị tháng 12.
+- Từ T2612-21 trở đi, ghi evidence Practical Application riêng khi có, theo mẫu: task · repo · PR/commit · ngày merge · kết quả kiểm thử/CI và giới hạn · mức trợ giúp AI · trạng thái. Không tự đánh dấu hoàn thành khi chưa có bằng chứng.
 
 ## 3. Task từ 16/12 đến 31/12/2026
 
@@ -63,11 +75,15 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
   **Evidence hoàn thành (18/12, trước lịch 19/12):** [Ghi chú và bài tự làm](learning/concepts/linear-model-and-loss.md) — Linear Model **4/4**, Loss **5/5**, tổng **9/9** trong phạm vi bài tập cơ bản; đã ghi nguyên văn câu trả lời, phép tính MAE = 1, MSE = 1, nhận xét về độ nhạy sai số và phản biện AI tách biệt. Điểm Linear Model đã được sửa hợp lý ở câu c, không thay đổi baseline cũ. [Nguồn học](learning/sources/INDEX.md): người học xác nhận hoàn thành Google Machine Learning Crash Course — Linear Regression và không còn điểm chưa hiểu rõ về Linear Regression và Loss. Đã đối chiếu bài tập với AI; đạt tiêu chí hoàn thành, đóng task. Không thay đổi baseline.
 
+  **Practical Application Completed (20/12/2026) — bm295/BookStore:** [PR #14](https://github.com/bm295/BookStore/pull/14) đã merge vào `master` ([merge commit `0c33e9adfa5a`](https://github.com/bm295/BookStore/commit/0c33e9adfa5a1a4ff7c62e1caeb7ebec8d3269bd)). AI-assisted Engineering: hồi quy tuyến tính OLS dự báo lượng sách bán 30 ngày tiếp, API train/predict/evaluate và MAE/MSE; giữ nguyên chức năng phân loại và gợi ý giá. **Evidence kiểm thử:** theo PR, JDK 21 compile module lõi và smoke harness Java **5/5 nhóm PASS**; ví dụ dữ liệu giả lập độc lập: slope = 2, intercept = 1, dự đoán 7 và 11, thực tế 8 và 9, MAE = 1,5, MSE = 2,5. Thêm 6 unit test và 1 MockMvc API test nhưng chưa xác minh đã chạy `mvn test` trên Java 25/Maven; kiểm tra GitHub không thấy workflow/status CI cho head hoặc merge commit (20/12). **Giới hạn/gate còn mở:** chưa có bằng chứng full Maven suite pass; dữ liệu giả lập không chứng minh độ chính xác doanh số thực. Ghi nhận hoàn thành vận dụng theo PR đã merge và evidence hiện có, không coi toàn bộ gate đã đạt. Điểm Learning 9/9 và baseline giữ nguyên.
+
 - [x] **T2612-20 · 20/12 — Học contract và thiết kế module thực nghiệm.**
 
   Đọc một nguồn phù hợp về contract/kiểm thử; thiết kế các thao tác `fit` và `predict`, định nghĩa đầu vào, đầu ra, trường hợp không đủ dữ liệu và lỗi cần báo. So sánh tách module với viết tất cả trong một script. Ghi các bất biến dữ liệu, trạng thái hợp lệ của `fit`/`predict` và ranh giới module; phân biệt quy tắc thiết kế, ngoại lệ có lý do và giả định chưa kiểm chứng. Tự thiết kế trước khi nhờ AI phản biện. Phụ thuộc: T2612-18. Liên kết: PU-03, P28-02/04, PA-07.
 
   **Đầu ra:** `learning/experiments/linear-model/design.md` và nguồn tham khảo. **Hoàn thành khi:** có ví dụ contract hợp lệ/không hợp lệ, lý do chọn cách tổ chức code và ít nhất một bất biến/quy tắc có thể kiểm tra; chỉ rõ cách kiểm chứng. **Evidence (19/12/2026):** [design.md](learning/experiments/linear-model/design.md); 20/24 lần đầu, 24/24 sau đối thoại; người học xác nhận đã đọc [Design by Contract — Eiffel](https://www.eiffel.com/values/design-by-contract/).
+
+  **Practical Application Completed (20/12/2026) — bm295/InsuranceClaim:** [PR #29](https://github.com/bm295/InsuranceClaim/pull/29) đã merge vào `master` ([merge commit `fc982c301cf4`](https://github.com/bm295/InsuranceClaim/commit/fc982c301cf44c1e73fc5fd892b48c0351faea4a)). AI-assisted Engineering: Design by Contract cho luồng submit claim, precondition, policy invariant, kết quả bất biến, postcondition và failure atomicity của database; thêm 8 JUnit test, gồm SQLite fault injection khi ghi tài liệu. **Evidence kiểm thử:** smoke harness Java 21 **3/3 nhóm PASS** theo PR; [CI trên PR #15](https://github.com/bm295/InsuranceClaim/actions/runs/50577192827) và [CI sau merge #16](https://github.com/bm295/InsuranceClaim/actions/runs/50577405079) đều success. Log CI sau merge: `mvn --batch-mode verify`, **39/39 test PASS, 0 failure, 0 error, 0 skipped, BUILD SUCCESS**; coverage artifact đã upload. Rollback được kiểm chứng trong kịch bản SQLite đã test; không cam kết hoàn nguyên trạng thái đối tượng Claim trong bộ nhớ hoặc mọi lỗi rollback. Điểm Learning 20/24 lần đầu, 24/24 sau đối thoại và baseline giữ nguyên.
 
 - [x] **T2612-21 · 21/12 — Thiết kế dữ liệu, baseline và cách đo.**
 
