@@ -1,6 +1,6 @@
 # Chiến lược AI cá nhân đến 2028
 
-**Phiên bản 1.1.1 · Cập nhật 19/12/2026**
+**Phiên bản 1.2.0 · Cập nhật 20/12/2026**
 
 [Roadmap và danh sách công việc](TODO.md)
 
@@ -116,6 +116,7 @@ Các quyết định dưới đây định hướng lựa chọn công cụ, cá
 | PA-05 / Áp dụng về thời lượng | 10–15% thời gian cho evidence; phương pháp/ngưỡng cụ thể còn đề xuất | PR27-01: đo chi phí ghi nhận, đơn giản hóa nếu vượt khung |
 | PA-06 / Đề xuất | Workflow cố định trước agent; RAG/memory khi học chủ đề đó hoặc tìm kiếm có hạn chế đã ghi nhận [S02, S07] | PR27-06: so baseline đơn giản, quay lại nếu tốn bảo trì mà không có bài học/lợi ích |
 | PA-07 / Đề xuất | Trustworthy AI Engineering: người học xác định contract, quy tắc và ngoại lệ; dùng evidence và công cụ xác định (deterministic) để kiểm chứng gợi ý AI; giới hạn và hoàn nguyên thử nghiệm sửa code. Không bắt buộc tự động hóa agent. [S09] | T2612-20/22/25/27/28/31, PR27-03/05/06/07/08: tự phát hiện lỗi, giải thích bằng chứng, chạy gate và khôi phục bản tốt; thu nhỏ/dừng nếu không tăng khả năng kiểm chứng độc lập hoặc làm tăng lỗi, tải review hay chi phí ngoài giới hạn. |
+| PA-08 / Đề xuất | Continuous AI Evolution: quản lý phiên bản cấu hình AI, kiểm tra tương thích và chuyển đổi có kiểm soát. Ưu tiên manifest + test cục bộ; chỉ pin theo phiên/workflow có trạng thái khi đổi phiên bản giữa chừng gây rủi ro. [S10] | T2612-23/27/28/30/31, PR27-03/05/06/07/08: tự giải thích và kiểm chứng chuyển đổi, regression gate, khôi phục phiên bản phù hợp; giữ cách đơn giản nếu không có rủi ro hoặc giá trị học tập rõ. |
 
 ### 8.1. Năng lực kiểm chứng kiến trúc và code có AI hỗ trợ (PA-07)
 
@@ -128,17 +129,30 @@ Giả thuyết học tập liên kết P28-02/04 và PU-03: tập diễn đạt 
 
 **Baseline và gate:** so với tự làm/workflow không agent trên bài tương đương, cùng contract, tiêu chí test và điều kiện chạy; lưu bài độc lập trước trợ giúp. Đo độ đúng, lỗi/vi phạm được phát hiện, thời gian review/sửa, lượt thử, chi phí (nếu có) và khả năng giải thích/debug không AI. Chốt ngưỡng theo baseline PR27-01 trước thử nghiệm lớn; gate tối thiểu là không có vi phạm nghiêm trọng chưa xử lý, kiểm thử bắt được lỗi đã chọn và hoàn nguyên kiểm chứng được trong thử nghiệm thất bại. Nếu không đạt, giữ baseline đơn giản và điều chỉnh cách học. Giữ 50/50 hai trục và giới hạn evidence 10–15%; không tăng hạ tầng hay thời lượng chỉ vì nguồn mới.
 
+### 8.2. Continuous AI Evolution — chuyển đổi phiên bản AI có kiểm soát (PA-08)
+
+Giả thuyết liên kết P28-01/02/04, PU-02/03: thực hành thay đổi một hệ thống AI đang có trạng thái, kiểm soát tương thích và diễn giải sai khác sẽ củng cố khả năng hiểu mô hình, thiết kế, debug và phán đoán độc lập. Nguồn S10 là case study database migration của LinkedIn: định tuyến ổn định theo entity, kiểm tra đích trước chuyển đổi và tăng dần lưu lượng; cơ chế tra pin thất bại vẫn có đánh đổi giữa tính nhất quán và tính sẵn sàng. Áp dụng tương tự vào AI là giả thuyết thiết kế của chiến lược, không phải kết quả AI được bài báo kiểm chứng.
+
+- **Release manifest:** lưu định danh release bất biến, phiên bản model/artifact và cấu hình inference, prompt nếu có, retrieval/index/embedding và phiên bản tri thức, memory/state schema, tool/API contract, code/runtime và bộ đánh giá. Với thực nghiệm ML nhỏ, chỉ ghi các thành phần thực sự dùng (tham số/model artifact, schema, code, seed/dataset split, metric, dependencies); không lưu secret hoặc dữ liệu nhạy cảm trong manifest. Một kết quả phải truy được về manifest đã chạy; phiên bản đánh giá không được dùng để điều chỉnh bằng test holdout.
+- **AI Version Pinning & Compatibility:** so sánh chuyển đổi đơn giản giữa các phiên độc lập với pin theo session/workflow ID cho tác vụ nhiều bước, có checkpoint/resume. Giữ cùng một bộ phiên bản tương thích trong một đơn vị công việc; chỉ đổi ở ranh giới an toàn do người thiết kế xác định, hoặc migrate state có kiểm tra schema, tính nguyên vẹn và quyền. Không pin các quyền, yêu cầu xóa dữ liệu hay chính sách an toàn lỗi thời; kiểm tra quyền/chính sách hiện hành trước mỗi hành động. Khi mất pin hoặc thiếu release, dừng/khôi phục có xác minh hoặc degrade an toàn; không âm thầm trộn cấu hình, đặc biệt với hành động ghi.
+- **Shadow inference & progressive rollout:** dùng cùng bộ tác vụ đại diện, đầu vào/điều kiện và rubric độc lập để so bản đang dùng với ứng viên. Bản shadow chỉ tạo đề xuất, không gọi công cụ có side effect, sửa memory/knowledge production hay gửi kết quả cho người dùng; dùng dữ liệu được phép xử lý. Với đầu ra xác suất, so task success, groundedness (nếu có), vi phạm contract/quyền và sai khác có ý nghĩa theo rubric, không yêu cầu văn bản giống hệt. Chỉ sau gate đạt mới mô phỏng tăng cohort ở ranh giới phiên; dừng/giảm rollout nếu vi phạm gate. Chưa cần traffic thật, router riêng hoặc dịch vụ mới.
+- **Rollback & completion:** giữ bản tốt, checkpoint tương thích và khả năng replay; khi lỗi, dừng cấp phiên mới cho ứng viên, cho phiên cũ kết thúc nếu còn an toàn hoặc đình chỉ và migrate/khôi phục có kiểm chứng; không ép chuyển phiên đang chạy. Rollback cấu hình không tự hoàn nguyên side effect hay state đã migrate; dùng phân biệt version, compensation/idempotency hoặc review nếu cần. Kết thúc khi toàn bộ phiên đích đủ điều kiện đã chuyển, không còn phiên cần giữ bản cũ và gate vẫn đạt; chỉ loại bỏ bản cũ sau khi hết nhu cầu khôi phục.
+
+**Baseline và gate:** bắt đầu bằng manifest + đổi phiên bản giữa các lần chạy độc lập; chỉ thử pin nếu kịch bản nhiều bước có nguy cơ trộn release. Chốt trước rubric, ngưỡng và ngân sách theo PR27-01; so cùng tập tác vụ độc lập, không retune theo holdout, lưu sai khác, lỗi tương thích, số lần đánh giá, p95/chi phí nếu phù hợp. Gate cứng: không có chuyển đổi không tương thích/vi phạm quyền/side effect shadow trong các ca kiểm tra đã định; phát hiện được ít nhất một lỗi chuyển đổi chủ đích, rollback hoặc đình chỉ an toàn có evidence. Người học dự đoán và giải thích độc lập tại sao đổi phiên bản làm thay đổi kết quả, cách xử lý phiên dang dở và giới hạn rollback. Nếu chỉ tăng công bảo trì mà không đem lại bài học hoặc cải thiện kiểm chứng, quay về baseline. Tháng 12 chỉ thực hành versioning, tái lập và mô phỏng bằng code/bài tập nhỏ; giữ nhịp học, không thêm agent hay hạ tầng.
+
 ### 9. Ranh giới kỹ thuật
 
 | Năng lực | Thiết kế ban đầu |
 | --- | --- |
 | Dữ liệu/tri thức | File có nguồn, chỉ mục và tìm văn bản; chưa cần ingestion tự động |
-| Mô hình | Trợ lý AI hỗ trợ học tập và code; mô hình nhỏ phục vụ thực nghiệm nguyên lý |
+| Mô hình | Trợ lý AI hỗ trợ học tập và code; mô hình nhỏ phục vụ thực nghiệm nguyên lý; manifest để truy lại phiên bản kết quả (PA-08) |
 | Điều phối | Người học chọn nhiệm vụ, workflow rõ; chưa cần registry hay agent tự trị |
 | An toàn | Không commit secret; dữ liệu công khai/tự tạo; kiểm tra phạm vi trước ghi/xóa/chạy code; gate độc lập và người học duyệt ngoại lệ khi AI hỗ trợ sửa code (PA-07) |
 | Ứng dụng | Repo và môi trường chạy code; chưa cần giao diện riêng |
 | Quan sát | README ghi cấu hình, phụ thuộc, seed khi phù hợp, lỗi, kết quả và chi phí; chưa cần telemetry production |
-| Vận hành | Git để xem lại/hoàn nguyên; lưu checkpoint và kiểm tra lại bản tốt khi thử sửa lỗi; sao lưu ngoài máy là đề xuất còn cần chọn nơi lưu |
+| Vận hành | Git để xem lại/hoàn nguyên; lưu checkpoint và kiểm tra lại bản tốt khi thử sửa lỗi; mô phỏng chuyển phiên an toàn khi có trạng thái (PA-07/08); sao lưu ngoài máy là đề xuất còn cần chọn nơi lưu |
+
+Bảy nhóm trách nhiệm dùng để rà soát kiến trúc logic [S06], không phải bảy dịch vụ cần xây. An toàn, kiểm thử trước thay đổi và provenance tham khảo [S03] theo quy mô nhỏ.
 
 Chỉ sử dụng dữ liệu công khai, tự tạo hoặc được phép xử lý. Xóa dữ liệu nhạy cảm phải xét lịch sử Git và bản sao. Công cụ tự xây cần giới hạn thư mục, thời gian chạy và chi phí; người học kiểm soát các hành động có hậu quả bên ngoài.
 
@@ -164,12 +178,12 @@ Các nhiệm vụ dưới đây là **kế hoạch đề xuất**. Thời gian l
 | --- | --- | --- | --- | --- |
 | PR27-01 | Q1 · Tháng 1 | P28-01–04; PA-02/05 | — | Baseline hai trục, rubric, kho tối thiểu và kế hoạch quý; lưu bài chưa dùng AI, thời gian và trợ giúp thực tế |
 | PR27-02 | Q1 · Tháng 2–3 | P28-01/03; PA-04 | PR27-01 | Củng cố đại số tuyến tính, xác suất, đạo hàm/tối ưu theo baseline; mô hình ML nhỏ, giải thích chia tập, overfitting và leakage qua thực nghiệm |
-| PR27-03 | Q1 · Tháng 2–3 | P28-02/04; PA-01/07 | PR27-01 | Công cụ phần mềm nhỏ với contract đầu vào/đầu ra, test có ý nghĩa, đường lỗi, README; quy tắc kiến trúc/ngoại lệ đơn giản và kiểm tra contract, static analysis hoặc dependency nếu phù hợp; tự giải thích thiết kế và debug lỗi mới [S09] |
+| PR27-03 | Q1 · Tháng 2–3 | P28-02/04; PA-01/07/08 | PR27-01 | Công cụ phần mềm nhỏ với contract đầu vào/đầu ra, test có ý nghĩa, đường lỗi, README; quy tắc kiến trúc/ngoại lệ đơn giản và kiểm tra contract, static analysis hoặc dependency nếu phù hợp; tự giải thích thiết kế và debug lỗi mới [S09]; manifest và contract tương thích khi chuyển phiên bản nhỏ [S10] |
 | PR27-04 | Q2 · Tháng 4–6 | P28-01/03; PA-03 | PR27-02 | Neural network, embedding, attention/transformer quy mô nhỏ; dự đoán, thay một biến, phân tích sai khác |
-| PR27-05 | Q2 · Tháng 4–6 | P28-02/04; PA-04/07 | PR27-02, PR27-03 | Prototype ứng dụng mô hình có baseline, tập đánh giá riêng, lỗi/chi phí/trade-off; mock chỉ xác minh contract, không chứng minh chất lượng mô hình thật; so sánh tự làm với AI hỗ trợ trên bài tương đương, dùng cùng gate và ghi lỗi/công review/rework/chi phí, kiểm tra năng lực độc lập |
-| PR27-06 | Q3 · Tháng 7–9 | P28-01–04; PA-06/07 | PR27-04, PR27-05 | Retrieval/context/RAG trên dữ liệu nhỏ; so tìm file/từ khóa, phân biệt lỗi retrieval với generation [S01, S02]; nếu đủ điều kiện, thử bounded coding agent ở cuối Q3 theo phạm vi bên dưới [S09] |
-| PR27-07 | Q4 · Tháng 10–11 | P28-01–04; PA-01/06/07 | PR27-06 | Dự án tích hợp, báo cáo kiến trúc, đánh giá đầu ra/quyền/fallback/hồi quy; agent là nhánh tùy chọn có câu hỏi rõ; kiểm tra conformance, evidence và khả năng phục hồi lỗi nếu có tự động hóa |
-| PR27-08 | Q4 · Tháng 12 | P28-01–04; PA-03/05/07 | PR27-07 | Portfolio hai trục, retention/transfer, chi phí, hướng sâu 2028; tổng hợp quyết định kiến trúc, kiểm chứng, lỗi và khả năng tự review/debug; nêu rõ mục chưa đạt |
+| PR27-05 | Q2 · Tháng 4–6 | P28-02/04; PA-04/07/08 | PR27-02, PR27-03 | Prototype ứng dụng mô hình có baseline, tập đánh giá riêng, lỗi/chi phí/trade-off; mock chỉ xác minh contract, không chứng minh chất lượng mô hình thật; so sánh tự làm với AI hỗ trợ trên bài tương đương, dùng cùng gate và ghi lỗi/công review/rework/chi phí, kiểm tra năng lực độc lập; so hai release trên bộ đánh giá độc lập bằng shadow inference offline, ghi gate chất lượng, chi phí và quyết định giữ/đổi [S03, S10] |
+| PR27-06 | Q3 · Tháng 7–9 | P28-01–04; PA-06/07/08 | PR27-04, PR27-05 | Retrieval/context/RAG trên dữ liệu nhỏ; so tìm file/từ khóa, phân biệt lỗi retrieval với generation [S01, S02, S07]; mô phỏng pin theo phiên và kiểm tra compatibility khi đổi index/knowledge/state schema, quyền hiện hành luôn ưu tiên [S10]; nếu đủ điều kiện, thử bounded coding agent ở cuối Q3 theo phạm vi bên dưới [S09] |
+| PR27-07 | Q4 · Tháng 10–11 | P28-01–04; PA-01/06/07/08 | PR27-06 | Dự án tích hợp, báo cáo kiến trúc, đánh giá đầu ra/quyền/fallback/hồi quy; agent là nhánh tùy chọn có câu hỏi rõ; kiểm tra conformance, evidence và khả năng phục hồi lỗi nếu có tự động hóa; mô phỏng rollout nhỏ theo cohort, lỗi giữa phiên và rollback/đình chỉ an toàn; không bắt buộc deploy production [S03, S10] |
+| PR27-08 | Q4 · Tháng 12 | P28-01–04; PA-03/05/07/08 | PR27-07 | Portfolio hai trục, retention/transfer, chi phí, hướng sâu 2028; tổng hợp quyết định kiến trúc, kiểm chứng, lỗi và khả năng tự review/debug, giải thích lựa chọn chuyển phiên/rollback từ evidence PA-08; nêu rõ mục chưa đạt |
 
 **Nhánh tùy chọn cuối Q3/2027 (trong PR27-06, không phải phụ thuộc mới của PR27-07):** chỉ khi PR27-03/05 đã đạt gate và không làm chậm mục tiêu retrieval/context chính, thực nghiệm một coding agent hoặc mô phỏng điều phối trên một bài refactor nhỏ, cách ly. Người học làm owner; so với workflow cố định không agent. Chốt phạm vi quyền, rules/ngoại lệ, test/static check, checkpoint, giới hạn lượt sửa và thời gian, điều kiện dừng khi lỗi lặp, hand-off và rollback trước khi chạy. Đầu ra là log rút gọn, diff, kết quả gate và review tự làm. Chỉ mở rộng nếu đạt gate PA-07, có lợi ích hoặc bài học rõ từ so sánh; nếu không, bỏ nhánh và giữ kế hoạch chính. Không cần multi-agent hay hạ tầng mới.
 
@@ -183,7 +197,7 @@ Các mốc là **đề xuất**. Nội dung chuyên sâu được xác định s
 | --- | --- | --- | --- |
 | PR28-01 | Q1 | PR27-08 | Chọn chủ đề sâu cho mỗi trục, nêu câu hỏi và baseline trước công nghệ |
 | PR28-02 | Q2 | PR28-01 | Thực nghiệm sâu/tái hiện kết quả nhỏ từ nguồn gốc và thiết kế vận dụng; tách kết quả đo với suy luận |
-| PR28-03 | Q3 | PR28-02 | Bài toán mới có đánh đổi chất lượng/chi phí/độ tin cậy; RAG, agent, fine-tuning chỉ khi câu hỏi cần |
+| PR28-03 | Q3 | PR28-02 | Bài toán mới có đánh đổi chất lượng/chi phí/độ tin cậy và khả năng tiến hóa có kiểm soát; RAG, agent, fine-tuning chỉ khi câu hỏi cần |
 | PR28-04 | Q4 | PR28-03 | Evidence cuối kỳ, giải thích và debug/review độc lập; so baseline, nêu giới hạn và định hướng tiếp |
 
 ### 13. Kịch bản
@@ -206,7 +220,7 @@ Các mốc là **đề xuất**. Nội dung chuyên sâu được xác định s
 | Nhớ lâu hơn? | Bài tương đương không AI sau 2–4 tuần | Ghi lịch ôn trong TODO, không chỉ đọc lại |
 | Vận dụng được? | Bài mới đổi dữ liệu/bối cảnh; dự đoán trước khi chạy | Mỗi chủ đề lớn/quý, ghi mức trợ giúp |
 | Thiết kế tốt hơn? | So phương án, lý do, lỗi dự kiến và kiểm chứng | Review dự án/ADR đối chiếu thực nghiệm |
-| Có độc lập? | Tự code/debug/review, phát hiện đề xuất sai; giải thích và kiểm tra bằng chứng/quy tắc trước khi duyệt AI | Một bài mỗi chu kỳ; tách chưa AI, gợi ý và lời giải; với PA-07 lưu gate, lỗi phát hiện và mức trợ giúp |
+| Có độc lập? | Tự code/debug/review, phát hiện đề xuất sai; giải thích và kiểm tra bằng chứng/quy tắc trước khi duyệt AI | Một bài mỗi chu kỳ; tách chưa AI, gợi ý và lời giải; với PA-07/08 lưu gate, lỗi phát hiện, phiên bản, bằng chứng khôi phục và mức trợ giúp |
 | Có bền vững? | Thời gian, tiền, mệt mỏi và phần quản trị | Tổng hợp tuần/tháng, không theo dõi từng phút |
 
 Rubric dự thảo cho từng tiêu chí: **0** chưa làm/giải thích được; **1** làm một phần, còn sai trọng yếu; **2** đúng bài quen, giải thích lý do; **3** vận dụng bài mới, phân tích giới hạn/trade-off. Không cộng thành điểm trí tuệ; lưu evidence và mức trợ giúp cạnh điểm.
@@ -230,6 +244,7 @@ Tổng ghi nhận/chấm/rà soát trong 10–15% quỹ học. Nếu vượt, gi
 | Quá tải: nhiều buổi bỏ dở, quản trị vượt khung | Giảm dự án/phạm vi, giữ thời gian nghỉ |
 | Kho chỉ chép câu trả lời | Viết lại/kiểm tra, liên kết thực hành |
 | Hạ tầng tốn công hơn học | Quay về file và workflow đơn giản |
+| Thay phiên bản làm thay đổi hành vi, dữ liệu hoặc state giữa chừng | Xác minh manifest, test tương thích, dừng chuyển đổi và khôi phục/đình chỉ an toàn; chỉ pin khi giải quyết rủi ro đã xác định (PA-08) |
 | Chi phí tăng/lệ thuộc công cụ | Ghi chi phí thực tế, dùng phương án nhỏ hơn, đánh giá lợi ích trước khoản trả phí mới |
 
 Ngân sách theo dõi = chi phí công cụ + API + hạ tầng/lưu trữ + học liệu trả phí. Tận dụng tài nguyên sẵn có trước; khoản chi mới cần gắn với mục tiêu học tập, tiêu chí kiểm chứng và giới hạn sử dụng. Tính cả thời gian bảo trì công cụ tự xây vào chi phí cơ hội; không coi giờ tiết kiệm là tiền tiết kiệm tự động.
@@ -252,31 +267,25 @@ PR27-01 thiết lập baseline bằng bài đánh giá độc lập và thực n
 
 Chọn tài liệu toán, AI/ML và software engineering theo baseline: ưu tiên nguồn gốc, ví dụ chạy được và phù hợp mục tiêu từng giai đoạn. Trước chọn công cụ/model/API hoặc dựa vào thông tin theo phiên bản phải kiểm tra nguồn hiện hành.
 
-S01–S08 đã được truy cập và đối chiếu ngày **15/12/2026** về thông tin xuất bản, nội dung hỗ trợ quyết định và giới hạn áp dụng. S08 xác minh được metadata và abstract; truy cập nội dung sâu gặp lỗi, nên chỉ dùng kết luận nêu rõ trong abstract. Các nguồn này chủ yếu phục vụ kỹ thuật và kiến trúc, chưa chứng minh hiệu quả học tập cá nhân. Bảng dưới liên kết nguồn với các quyết định và nhiệm vụ trong chiến lược.
-
-Kết quả rà soát: giữ PA-02/06 và PR27-06, không thêm hạ tầng. S02 tiếp tục khuyến nghị giải pháp đơn giản và phân biệt workflow với agent, nhưng trang có lưu ý công cụ đã thay đổi từ bản gốc 2024. S07 nêu lợi ích memory phụ thuộc tác vụ/mô hình, cùng chi phí và lỗi bảo trì; không suy rộng sang công cụ khác hoặc khả năng ghi nhớ của người học. S06 là kiến trúc doanh nghiệp, không phải yêu cầu triển khai cho kho cá nhân. Chưa có nguồn trong S01–S09 xác nhận lợi ích bền vững cho phương pháp học đề xuất; PU-01–04 vẫn là giả thuyết cần evidence thực nghiệm.
-
-Ngày **18/12/2026**, đọc S09 và đối chiếu với S01–S08: giữ PA-01–06, PR27-01–08, thứ tự học nền tảng và các task đã hoàn thành. S09 bổ sung cách kiểm chứng code do AI hỗ trợ và cách giới hạn vòng sửa lỗi, nên đề xuất PA-07, tăng tiêu chí kiểm chứng cho các task sẵn có và bổ sung nhánh thử nghiệm tùy chọn vào 2027. Không coi báo cáo kinh nghiệm này là chứng minh hiệu quả/chi phí hoặc năng lực người học tăng.
+Các nguồn trong bảng được giữ vì hỗ trợ trực tiếp một quyết định, tiêu chí kiểm chứng hoặc nhiệm vụ hiện hành; không gom tài liệu chỉ vì cùng chủ đề. Các nguồn kỹ thuật không chứng minh hiệu quả học tập cá nhân; PU-01–04 và các giả thuyết PA-07/08 cần được đánh giá bằng evidence độc lập. Ngày 20/12/2026 đã rà soát lại các liên kết và nội dung liên quan; S01 và S09 đối chiếu lại tiêu đề, metadata và nội dung tóm tắt công khai (giữ ngày đọc trước đó trong bảng); S10 đã đọc nguồn gốc.
 
 | ID | Nhóm | Nguồn | Công bố / kiểm tra | Phạm vi sử dụng |
 | --- | --- | --- | --- | --- |
 | S01 | AI Architecture & Engineering | [Adi Polak, Systemic Approach to Memory, Knowledge, and Context in Agentic AI Architectures](https://www.infoq.com/articles/agentic-ai-context-memory-knowledge/) | 02/11/2026 / 15/12/2026 | Đã đối chiếu tác giả, ngày và nội dung phân biệt context/memory/knowledge. Hỗ trợ PA-02/06, PR27-06 như góc nhìn thiết kế; các nhận định về context là quan điểm tác giả, không phải bảo đảm hết hallucination hoặc bằng chứng học tập cá nhân. |
 | S02 | AI Architecture & Engineering | [Anthropic, Building effective AI agents](https://www.anthropic.com/research/building-effective-agents) | 19/12/2024 / 15/12/2026 | Đã đối chiếu ngày, phân biệt workflow/agent và khuyến nghị tăng độ phức tạp khi cần. Hỗ trợ PA-06, PR27-06/07. Trang cảnh báo công cụ đã thay đổi từ 2024; không dùng như tài liệu tính năng hiện hành hoặc bằng chứng năng lực người học tăng. |
 | S03 | AI Governance & Safety | [NIST AI 600-1, Generative AI Profile](https://doi.org/10.6028/NIST.AI.600-1) | 26/07/2024 / 15/12/2026 | Đối chiếu trang xuất bản NIST và PDF: tài liệu tự nguyện về rủi ro GenAI, provenance, kiểm thử và quản lý vòng đời. Tham khảo mục 9, 14–15 và PR27-05/07; không phải quy định bắt buộc hay scorecard học tập. [Trang xuất bản](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) xác nhận ngày 26/07/2024. |
-| S04 | AI Architecture & Engineering | [Denis Shokhirev, Why one agent is no longer enough](https://gerdennisai.com/blog/multi-agent-cli-orchestration-without-chaos) | 09/11/2026 / 15/12/2026 | Đã đối chiếu tác giả, ngày và nội dung tách vai trò, nhánh, phạm vi sửa và trạng thái bàn giao. Tham khảo tùy chọn khi PR27-07 nghiên cứu coding agent; đây là kinh nghiệm triển khai, không chứng minh nhiều agent tốt hơn cho người học và không yêu cầu triển khai multi-agent. |
-| S05 | AI Architecture & Engineering | [Rafał Gancarz, Agentic AI Architecture: Current Challenges and Future Opportunities](https://www.infoq.com/articles/agentic-ai-architecture-challenges-opportunities/) | 09/11/2026 / 15/12/2026 | Đã đối chiếu tác giả, ngày và nội dung điều phối theo tác vụ, quyền giới hạn, log/trace. Tham khảo mục 9 và PR27-06/07. Bài tổng hợp dẫn nghiên cứu khác; chưa kiểm chứng lại các nghiên cứu được dẫn hoặc dự báo ngành, không dùng dự báo như sự thật. |
 | S06 | AI Architecture & Engineering | [AWS, Pluggable Agentic AI Framework: A seven-layer composable enterprise agentic AI reference architecture](https://aws.amazon.com/blogs/machine-learning/pluggable-agentic-ai-framework-a-seven-layer-composable-enterprise-agentic-ai-reference-architecture-on-amazon-bedrock-agentcore/) | 09/11/2026 / 15/12/2026 | Đã đối chiếu ngày và bảy lớp: dữ liệu, mô hình, điều phối, an toàn, ứng dụng, quan sát, vận hành. Tham khảo mục 9 và PR27-05/07. Đây là kiến trúc nhà cung cấp cho production doanh nghiệp; registry, AWS, multi-agent và đánh giá mọi session không phải yêu cầu cho cá nhân; không xác minh tính năng/giá các sản phẩm được dẫn. |
 | S07 | AI Architecture & Engineering | [Lance Martin, The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) | 06/11/2026 / 15/12/2026 | Đã đối chiếu ngày, tác giả trong acknowledgments và thử nghiệm notes/wiki/dreaming. Hỗ trợ PA-02/06, PR27-06: memory có thể sai/cũ, wiki không luôn tốt hơn tìm kiếm, cần compute và kiểm chứng. Kết quả thuộc mô hình/tác vụ tác giả thử; chưa tái hiện, không suy rộng sang công cụ khác hoặc retention của người học. |
-| S08 | Decision & Creative Intelligence; AI Governance & Safety | [Agrawal & Tambe, A reference architecture for governed cognitive enterprises combining knowledge memory and decision intelligence with agentic AI under continuous assurance](https://link.springer.com/article/10.1007/s44163-026-02719-6) | 19/11/2026 / 15/12/2026 | Xác minh tên bài, tác giả, ngày và abstract trên Springer. Abstract mô tả GCEA là tổng hợp khái niệm, đánh giá theo tiêu chí chứ không benchmark thực nghiệm. Chỉ tham khảo human accountability cho PR27-07; truy cập sâu lỗi nên chưa kiểm tra toàn văn/artefact. Không dùng làm bằng chứng hiệu quả học tập hay yêu cầu kiến trúc cá nhân. |
 | S09 | AI Architecture & Engineering; AI Governance & Safety | [Dominic Perry & Mohan Raj Murugesan, Engineering Trust into AI-Led Modernization: Evidence-Based Analysis, Explicit Standards and Bounded Agent Loops](https://www.infoq.com/articles/engineering-trust-ai-modernization/) | 14/12/2026 / 18/12/2026 | Đã đọc bài gốc: kinh nghiệm phân tích repo có dẫn chứng/unknown, chuẩn kiến trúc và ngoại lệ, ví dụ migration ORM dùng AST, kiểm thử/static checks, giới hạn lượt/thời gian sửa và hoàn nguyên khi thất bại. Hỗ trợ PA-07 và PR27-03/05/06/07/08, T2612-20/22/25/27/28/31. Đây là case study thực hành; chưa tái hiện, không có benchmark đối chứng về lợi ích học tập; pass gate không bảo đảm đúng mọi hành vi. |
+| S10 | Software Architecture & AI Engineering | [Krithika Ramaswamy, The Database Pin: Zero-Downtime Database Migrations with Strong Read-After-Write Consistency](https://www.linkedin.com/blog/engineering/infrastructure/the-database-pin-zero-downtime-database-migrations-with-strong-read-after-write-consistency) | 26/11/2026 / 20/12/2026 | Nguồn gốc đã đọc: định tuyến theo entity, song song kiểm chứng đích, ramp/rollback và đánh đổi khi mất pin. Hỗ trợ PA-08, PR27-03/05/06/07/08 và T2612-23/27/28/30/31 theo phép vận dụng tương tự sang AI. Case study database, không chứng minh tính tương thích model, hiệu quả shadow inference hay năng lực học tập; không áp dụng fail-open mặc định cho tác vụ AI có hậu quả. |
 
 ### 18. Lịch sử cập nhật
 
 | Phiên bản | Ngày | Nguồn | Thay đổi |
 | --- | --- | --- | --- |
-| 1.0.0 | 15/12/2026 | S01–S08 | Thiết lập chiến lược phát triển năng lực AI và kỹ thuật phần mềm đến 2028; cân bằng hai trục, kiến trúc Markdown + Git và quản trị bằng evidence. Tổ chức trong `ai-strategy/`, bổ sung roadmap tháng 12/2026 và task từ 16/12 trong TODO. |
+| 1.0.0 | 15/12/2026 | Nguồn nền tảng | Thiết lập chiến lược phát triển năng lực AI và kỹ thuật phần mềm đến 2028; cân bằng hai trục, kiến trúc Markdown + Git và quản trị bằng evidence. Tổ chức trong `ai-strategy/`, bổ sung roadmap tháng 12/2026 và task từ 16/12 trong TODO. |
 | 1.1.0 | 18/12/2026 | S09 | Mở rộng tương thích: thêm PA-07 về kiểm chứng độc lập, evidence kiến trúc và kiểm soát sửa code; củng cố PR27-03/05/06/07/08 và tiêu chí T2612-20/22/25/27/28/31; cập nhật skill cùng revision. Giữ North Star, hai trục 50/50, phạm vi học tháng 12 và các mốc/phụ thuộc đã có; nhánh agent Q3 là tùy chọn. |
-
 | 1.1.1 | 19/12/2026 | Rà soát cấu trúc nội bộ | Tinh gọn mục I thành sáu nguyên tắc cấp chiến lược; chuyển hướng dẫn học tập xuống mục 10 và kiểm chứng kiến trúc xuống mục 8.1. Giữ nguyên North Star, mục tiêu, roadmap, PA-07 và các gate. |
+| 1.2.0 | 20/12/2026 | S10 | Bổ sung PA-08 về manifest, compatibility, pinning theo phiên, shadow inference, rollout và rollback có kiểm chứng; tích hợp vào PR27-03/05/06/07/08 và các task chưa hoàn thành T2612-23/27/28/30/31. Đồng bộ skill, TODO; giữ North Star, 50/50, các kết quả đã hoàn thành và thứ tự/phụ thuộc lộ trình. |
 
 Các hạng mục cần xác định khi bắt đầu thực thi: nơi sao lưu, tài liệu nền tảng và ngưỡng tiến bộ sau PR27-01.
