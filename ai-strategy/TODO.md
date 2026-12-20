@@ -18,7 +18,7 @@ Mục tiêu tháng: vận hành một chu kỳ học có AI hỗ trợ, từ bas
 | Thực nghiệm tích hợp | 24–28/12 | T2612-24 đến T2612-28 | Một mô hình nhỏ có baseline, contract, test, cách chạy và phân tích lỗi | PA-01/04; P28-01/02/04 |
 | Kiểm tra và chuyển tiếp | 29–31/12 | T2612-29 đến T2612-31 | Bài vận dụng mới, review tháng, lịch retention và kế hoạch tháng 1 | P28-03/04; PR27-01 |
 
-Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình tuyến tính nhỏ. Quy mô chỉ phục vụ hiểu nguyên lý; kết quả không đại diện cho hiệu quả trên dữ liệu thực tế. Không cần RAG, agent hoặc dịch vụ trả phí trong phạm vi tháng này. Từ 20/12 tích hợp PA-07 (S09) vào contract, kiểm thử và thực hành sửa lỗi thủ công; với PA-08 (S10), bổ sung versioning, khả năng tái lập và thiết kế chuyển đổi tương thích vào các task chưa hoàn thành. Giữ một task chính/ngày, lịch, trọng số học hiện có và toàn bộ evidence trước đó. Không triển khai agent tháng 12.
+Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình tuyến tính nhỏ. Quy mô chỉ phục vụ hiểu nguyên lý; kết quả không đại diện cho hiệu quả trên dữ liệu thực tế. Không cần RAG, agent hoặc dịch vụ trả phí trong phạm vi tháng này. Tháng 12 chỉ học contract, test, debug và tái lập cơ bản. Chuyển bounded repair, rollback, manifest và compatibility sang Q1/2027; pinning sang Q3. Không triển khai agent tháng 12.
 
 ## 2. Cách thực thi
 
@@ -103,9 +103,11 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
 - [ ] **T2612-23 · 23/12 — Kết nối hai trục và rà soát tuần.**
 
-  Tự giải thích metric và chia tập ảnh hưởng thế nào đến contract, test và cách diễn giải kết quả. Trong cùng ví dụ, chỉ ra kết quả dự đoán phụ thuộc vào phiên bản model/cấu hình và bộ dữ liệu nào; giải thích vì sao không trộn kết quả không cùng cấu hình. Chọn một hiểu nhầm quan trọng để kiểm chứng bằng ví dụ; rà soát ngắn khối lượng và mức trợ giúp. Phụ thuộc: T2612-19 đến T2612-22. Liên kết: PU-04, P28-03/04, PA-08.
+  Tự giải thích metric và chia tập ảnh hưởng thế nào đến contract và test. Chọn một hiểu nhầm để kiểm chứng; rà soát ngắn khối lượng.
 
-  **Đầu ra:** một ghi chú liên kết hai trục và `learning/reviews/2026-12-23.md`. **Hoàn thành khi:** có ví dụ nối nguyên lý với thiết kế, xác định được thông tin phiên bản tối thiểu để so sánh công bằng, một vấn đề ưu tiên và phạm vi thực nghiệm đã chốt cho giai đoạn tiếp theo.
+  **Đầu ra:** `learning/reviews/2026-12-23.md`. **Hoàn thành khi:** có một ví dụ nối hai trục và phạm vi thực nghiệm đã chốt.
+
+  Phụ thuộc: T2612-19 đến T2612-22. Liên kết: PU-04, P28-03/04, PA-08.
 
 - [ ] **T2612-24 · 24/12 — Triển khai mô hình nhỏ và baseline.**
 
@@ -127,15 +129,19 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
 - [ ] **T2612-27 · 27/12 — Review thiết kế và debug độc lập.**
 
-  Tự rà soát một lỗi hoặc giả định trong pipeline, dùng test tái hiện rồi sửa; sau đó mới nhờ AI phản biện. Nếu chưa tìm thấy lỗi thật, dùng một biến thể có lỗi được gắn nhãn bài tập và giữ riêng bản chạy đúng. Sau phần debug độc lập, mô phỏng một vòng sửa có AI hỗ trợ trên bản sao hoặc nhánh thử nghiệm: lưu checkpoint có test pass, chốt giới hạn lượt sửa (ví dụ tối đa 2 lần) và thời gian trong buổi học, chạy gate sau mỗi lần; dừng sớm nếu lỗi lặp lại, vượt phạm vi hoặc hết ngân sách. Thử tình huống gate thất bại, chỉ hoàn nguyên thay đổi của thực nghiệm, chạy lại test trên bản tốt, đối chiếu phiên bản code/cấu hình được phục hồi với checkpoint (không coi rollback code tự hoàn nguyên dữ liệu hoặc side effect) và ghi vấn đề cần review; không dùng agent tự trị hay rollback phá hủy thay đổi khác. Phụ thuộc: T2612-25. Liên kết: PU-03, P28-02/04, PA-07/08.
+  Tự tái hiện một lỗi nhỏ bằng test, sửa và chạy lại; sau đó mới nhờ AI phản biện. Nếu không có lỗi thật, dùng biến thể bài tập riêng.
 
-  **Đầu ra:** `learning/experiments/linear-model/error-analysis.md` và test tái hiện. **Hoàn thành khi:** chỉ ra nguyên nhân, sửa được lỗi và kiểm chứng lại; evidence tách rõ phần tự làm với trợ giúp; ghi số lượt/thời gian, lỗi, quyết định dừng và kết quả kiểm tra bản khôi phục kèm định danh phiên bản. Đây là mô phỏng kiểm soát thay đổi, không phải benchmark agent.
+  **Đầu ra:** `learning/experiments/linear-model/error-analysis.md` và test tái hiện. **Hoàn thành khi:** giải thích được nguyên nhân và test pass sau sửa; tách evidence tự làm và trợ giúp. Bounded repair/checkpoint/rollback chuyển sang Q1/2027.
+
+  Phụ thuộc: T2612-25. Liên kết: PU-03, P28-02/04, PA-07/08.
 
 - [ ] **T2612-28 · 28/12 — Chạy kiểm tra cuối và đóng gói thực nghiệm.**
 
-  Chốt cấu hình trước khi mở test, chạy mô hình và baseline trên cùng tập test; ghi cả kết quả không tốt. Hoàn thiện README về cách chạy, dữ liệu, cấu hình, metric và giới hạn; thử chạy lại từ hướng dẫn. Trong README hoặc manifest nhỏ, lưu release ID, commit/checkpoint tốt, model/tham số hoặc đường dẫn artifact (nếu có), schema đầu vào/đầu ra, phiên bản runtime/phụ thuộc, seed và định danh snapshot/split dữ liệu, cấu hình đã chốt, metric, bộ đánh giá và lệnh chạy test; kiểm tra bản đó phục hồi và truy được kết quả theo release ID, không có secret/dữ liệu nhạy cảm. Phụ thuộc: T2612-25, T2612-26, T2612-27. Liên kết: PA-01/04/07/08, P28-01/02.
+  Chốt cấu hình trước khi mở test; chạy mô hình và baseline trên cùng tập test, ghi kết quả và giới hạn. Viết README tối thiểu gồm lệnh chạy, seed, dữ liệu, cấu hình, metric và thử chạy lại.
 
-  **Đầu ra:** `learning/experiments/linear-model/README.md` và báo cáo kết quả. **Hoàn thành khi:** manifest xác định được phiên bản và tái tạo được kết quả theo sai số cho phép, chạy được test hồi quy, giải thích được sai số và test không bị dùng để chọn cấu hình; nếu tiếp tục chỉnh sửa, ghi nhận cần bộ đánh giá mới.
+  **Đầu ra:** README và báo cáo kết quả. **Hoàn thành khi:** chạy lại được, giải thích sai số và không dùng test để chọn cấu hình. Release manifest đầy đủ chuyển Q1/2027.
+
+  Phụ thuộc: T2612-25, T2612-26, T2612-27. Liên kết: PA-01/04/07/08, P28-01/02.
 
 - [ ] **T2612-29 · 29/12 — Kiểm tra sớm khả năng vận dụng kiến thức AI.**
 
@@ -145,15 +151,19 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
 - [ ] **T2612-30 · 30/12 — Kiểm tra sớm khả năng thiết kế và debug.**
 
-  Tự xử lý một yêu cầu mới về validation hoặc đường lỗi dưới dạng chuyển đổi contract/model v1 sang v2 (ví dụ v2 đổi schema hoặc quy tắc dự đoán). Tự nêu phương án và thêm test trước khi nhận trợ giúp: phiên/lần chạy đang dùng v1 không được âm thầm trộn v2; phiên mới chỉ dùng v2 nếu tương thích, nếu không thì từ chối hoặc giữ v1 an toàn. So với phương án đơn giản là đổi phiên bản giữa các lần chạy độc lập; giải thích khi nào pin theo workflow có ích. Mô phỏng cục bộ bằng module/test nhỏ, không dùng tập test holdout để chọn v2; không xây router/agent hoặc deploy. Lưu bản thay đổi và lý do lựa chọn. Phụ thuộc: T2612-28. Liên kết: P28-02/03/04, PA-08.
+  Tự xử lý một yêu cầu validation hoặc đường lỗi mới, nêu phương án và test trước khi nhận trợ giúp.
 
-  **Đầu ra:** `learning/evidence/2026-12-30-software-transfer.md` và thay đổi code/test liên quan. **Hoàn thành khi:** giải thích được tác động tới contract, ít nhất một test phát hiện trộn phiên bản không tương thích và test xác minh phiên bản an toàn/đường lỗi, tất cả test liên quan chạy được và evidence phản ánh đúng mức trợ giúp; chưa coi đây là kiểm tra retention.
+  **Đầu ra:** `learning/evidence/2026-12-30-software-transfer.md`. **Hoàn thành khi:** giải thích contract, có test ca lỗi và ghi mức trợ giúp. Compatibility/pinning chuyển Q1/Q3 2027.
+
+  Phụ thuộc: T2612-28. Liên kết: P28-02/03/04, PA-08.
 
 - [ ] **T2612-31 · 31/12 — Tổng kết tháng và lập kế hoạch tháng 1.**
 
-  Đối chiếu đầu ra hai trục, mức trợ giúp, chi phí và phần quản trị. Chọn điểm ưu tiên cho PR27-01, lập task đầu tháng 1 và chốt lịch kiểm tra retention theo lần học liên quan cuối cùng. Rà soát PA-07: chọn một quyết định thiết kế có reference code/commit hoặc kết quả test, một giả định/nhận định còn `unknown` (nếu có) và bài học từ vòng sửa/hoàn nguyên; đối chiếu khả năng tự kiểm chứng với mức trợ giúp, thời gian thực tế. Gộp rà soát PA-08 vào cùng evidence: kiểm tra manifest T2612-28 và kết quả T2612-30, tự nêu rủi ro khi đổi giữa phiên, điều kiện chọn giải pháp đơn giản hoặc pin và một điểm củng cố ở PR27-03; không mở rộng agent nếu chưa đủ nền tảng. Phụ thuộc: T2612-29, T2612-30. Liên kết: PA-03/05/07/08, PR27-01.
+  Tổng kết hai trục, evidence, thời gian và mức trợ giúp; chọn điểm ưu tiên tháng 1, chốt lịch retention và đối chiếu kế hoạch 2027.
 
-  **Đầu ra:** `learning/reviews/2026-12.md`, chỉ mục đã cập nhật và phần kế hoạch tháng 1 trong TODO. **Hoàn thành khi:** mọi nhận xét quan trọng có evidence, việc chưa xong có ngày mới, nội dung tháng 1 được ưu tiên và có lịch ôn trễ; có nhận xét dựa trên evidence về quyết định, test, lỗi và khả năng tái lập/chuyển phiên, không mặc định AI giúp tăng năng lực.
+  **Đầu ra:** `learning/reviews/2026-12.md` và chỉ mục cập nhật. **Hoàn thành khi:** có nhận xét có evidence, việc chưa xong có ngày mới và lịch ôn trễ.
+
+  Phụ thuộc: T2612-29, T2612-30. Liên kết: PA-03/05/07/08, PR27-01.
 
 ### Học bổ sung 16–18/12
 
@@ -165,13 +175,15 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
 - [ ] Có baseline sơ bộ cho cả hai trục, lưu riêng bài gốc và phần sửa sau trợ giúp.
 - [ ] Có ghi chú AI và thiết kế phần mềm kèm nguồn, ví dụ và câu hỏi còn mở.
-- [ ] Có một thực nghiệm chạy lại được, so baseline, có test, kết quả và phân tích giới hạn; lưu checkpoint và manifest phiên bản, xác minh ít nhất một ca lỗi bằng test và kiểm chứng hoàn nguyên theo PA-07/08.
-- [ ] Có bài vận dụng độc lập mỗi trục; với trục phần mềm, có mô phỏng chuyển phiên bản an toàn theo T2612-30; không gộp kết quả có trợ giúp với kết quả độc lập.
+- [ ] Có một thực nghiệm chạy lại được, so baseline, có test, kết quả và phân tích giới hạn; xác minh ít nhất một ca lỗi bằng test và chạy lại từ README.
+- [ ] Có bài vận dụng độc lập mỗi trục; không gộp kết quả có trợ giúp với kết quả độc lập.
 - [ ] Có review tháng, ưu tiên PR27-01 và lịch retention sau 2–4 tuần.
 
 Nếu chưa đạt, thu nhỏ hoặc chuyển tiếp phần còn thiếu với lý do cụ thể; không đánh dấu hoàn thành dựa trên việc đã dành thời gian.
 
 ## 5. Chuyển tiếp sang tháng 1/2027
+
+[Xem TODO đầy đủ từng ngày năm 2027](TODO_2027.md).
 
 | Nội dung | Mốc dự kiến | Cách kiểm chứng |
 | --- | --- | --- |
