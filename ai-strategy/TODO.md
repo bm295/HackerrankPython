@@ -117,6 +117,8 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
   **Đầu ra:** code trong `learning/experiments/linear-model/` và kết quả development. **Hoàn thành khi:** code chạy được, giải thích được cách tính tham số/dự đoán và so được hai phương án bằng cùng metric.
 
+  **Evidence tiến độ (21/12/2026, trước lịch 24/12) — Knowledge Completed / Coding Pending:** [Bài tự luận T2612-24](learning/evidence/2026-12-21-t2612-24.md) — 5 câu, độ khó 4/10, **14,25/15 (95%) lần đầu theo từng ý**, **14,75/15 (98,33%) sau phản hồi AI**. Có bài trả lời gốc và phần bổ sung câu 5b tách riêng; AI phản hồi xen kẽ nên không coi là phép đo độc lập toàn bài. Cần phân biệt generalization gap với kết luận overfitting, residual lớn với outlier. Người học sẽ bổ sung code sau; chưa có evidence fit LR/CB hoặc MSE Development. Giữ Test holdout đến T2612-28; chưa đạt DoD task chính, giữ checkbox mở; không thay đổi baseline/retention. Practical Application: Optional / Not Started.
+
 - [ ] **T2612-25 · 25/12 — Hoàn thiện contract và kiểm thử thực thi.**
 
   Áp dụng thiết kế `fit`/`predict`, kiểm tra đầu vào và triển khai các ca kiểm thử đã xác định. Sửa lỗi có bằng chứng; cập nhật thiết kế nếu phát hiện giả định không phù hợp. Chạy toàn bộ test contract sau mỗi thay đổi; dùng một ca biến thể lỗi nhỏ để kiểm tra gate thật sự bắt được vi phạm, không nới expected result chỉ để pass. Ghi nguồn/đường dẫn hoặc symbol cho nhận định về code; đối chiếu diff nếu AI gợi ý. Phụ thuộc: T2612-22, T2612-24. Liên kết: PU-03, P28-02/04, PA-07.
