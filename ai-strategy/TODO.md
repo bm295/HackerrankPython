@@ -1,6 +1,6 @@
 # Roadmap và danh sách công việc AI
 
-**Cập nhật 20/12/2026 · Kế hoạch từ 16/12/2026**
+**Cập nhật 21/12/2026 · Kế hoạch từ 16/12/2026**
 
 Cơ sở: [Chiến lược AI đến 2028 — phiên bản 1.2.0](AI_ARCHITECTURE_STRATEGY_2028.md). Các task dưới đây là kế hoạch; trạng thái hoàn thành được cập nhật khi có evidence. Chỉ đánh dấu hoàn thành khi có đầu ra và evidence tương ứng.
 
@@ -101,13 +101,15 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
   **Evidence hoàn thành (20/12/2026, trước lịch 22/12) — Learning Completed:** [Bài tự luận](learning/evidence/2026-12-20-t2612-22.md) — **23,5/24 (97,92%)**, chỉ tính câu trả lời hoàn chỉnh; 8 câu về independent oracle, numeric tolerance, validation, configuration, failure atomicity và risk-based testing. Hai ca bổ sung Numerical Testing (MAE=2, MSE=14/3) và Fault Injection (lỗi giữa compute, giữ state) đã review; không cộng điểm. [Test plan](learning/experiments/linear-model/test-plan.md) gồm TC01–TC08, expected độc lập, risk/contract, assertion, ưu tiên và giới hạn. Chưa thực thi test contract, chưa huấn luyện hoặc mở Test holdout; triển khai tại T2612-24/25. Không thay đổi baseline/retention. Practical Application: Optional / Not Started, không ảnh hưởng DoD. Bước kế tiếp T2612-23.
 
-- [ ] **T2612-23 · 23/12 — Kết nối hai trục và rà soát tuần.**
+- [x] **T2612-23 · 23/12 — Kết nối hai trục và rà soát tuần.**
 
   Tự giải thích metric và chia tập ảnh hưởng thế nào đến contract và test. Chọn một hiểu nhầm để kiểm chứng; rà soát ngắn khối lượng.
 
   **Đầu ra:** `learning/reviews/2026-12-23.md`. **Hoàn thành khi:** có một ví dụ nối hai trục và phạm vi thực nghiệm đã chốt.
 
   Phụ thuộc: T2612-19 đến T2612-22. Liên kết: PU-04, P28-03/04, PA-08.
+
+  **Evidence hoàn thành (21/12/2026, trước lịch 23/12) — Learning Completed:** [Rà soát tuần T2612-23](learning/reviews/2026-12-23.md) — bài ôn **5/5 (100%)**, độ khó 3/10, có lập luận cho từng câu về fit/predict, classification/regression, MAE/MSE, failure atomicity và model/config. Review tổng hợp ví dụ nối metric, split và contract/test từ evidence T2612-21/22; hiệu chỉnh hiểu nhầm regression phải dự đoán tương lai. Giữ phạm vi LR/CB, 300 mẫu, split 210/45/45, MSE, Test holdout đến T2612-28. Chưa thực thi training/test contract; không thay đổi baseline/retention. Practical Application: Optional / Not Started. Bước kế tiếp T2612-24.
 
 - [ ] **T2612-24 · 24/12 — Triển khai mô hình nhỏ và baseline.**
 

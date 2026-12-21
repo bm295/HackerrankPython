@@ -34,7 +34,7 @@ Câu hỏi trên là định hướng, chưa có lời giải. Baseline tháng 1
 | Câu hỏi mở | `questions/` | Khi cần tách khỏi ghi chú ngắn |
 | Thực nghiệm | [Evaluation Plan](experiments/linear-model/evaluation-plan.md) · [Generator](experiments/linear-model/generate_data.py) · [Kiểm tra dữ liệu](experiments/linear-model/test_data_generation.py) | T2612-21: 300 mẫu; 210/45/45; 3/3 checks pass. Chưa huấn luyện hoặc đánh giá mô hình |
 | Dự án | `projects/` | Khi có dự án và quyết định thiết kế |
-| Rà soát | `reviews/` | Theo TODO; liên kết evidence |
+| Rà soát | [T2612-23 — Kết nối hai trục và rà soát tuần](reviews/2026-12-23.md) | Hoàn thành 21/12 trước lịch 23/12: bài ôn 5/5 (100%), độ khó 3/10; phạm vi thực nghiệm giữ nguyên |
 
 ## Quy trình một phiên học
 
