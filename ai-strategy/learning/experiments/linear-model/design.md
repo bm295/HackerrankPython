@@ -217,7 +217,7 @@ Ví dụ số và test oracle ở đây là minh họa do AI bổ sung, không p
 
 ## 6. Nguồn và điều kiện đóng task
 
-- [Chiến lược AI 2028 — PA-07 và S09](../../../AI_ARCHITECTURE_STRATEGY_2028.md): bối cảnh nội bộ cho rules/exception/evidence, kiểm chứng và phục hồi. S09 có trong chiến lược, chưa có xác nhận riêng người học đã đọc cho T2612-20.
+- [Chiến lược AI 2028 — PA-07 và S06](../../../AI_ARCHITECTURE_STRATEGY_2028.md): bối cảnh nội bộ cho rules/exception/evidence, kiểm chứng và phục hồi. S06 có trong chiến lược, chưa có xác nhận riêng người học đã đọc cho T2612-20.
 - **Nguồn đã đọc (người học xác nhận ngày 19/12/2026):** Eiffel — [Design by Contract](https://www.eiffel.com/values/design-by-contract/). Liên hệ với bài đánh giá: precondition (Q2), postcondition (Q3), invariant (Q4), trách nhiệm caller/module và kiểm chứng contract (Q5/Q7). Đây là liên hệ do AI tổng hợp, không phải ghi chú đọc nguyên văn của người học.
 - [Chỉ mục nguồn học](../../sources/INDEX.md): lưu xác nhận nguồn.
 

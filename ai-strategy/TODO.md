@@ -15,10 +15,10 @@ Mục tiêu tháng: vận hành một chu kỳ học có AI hỗ trợ, từ bas
 | --- | --- | --- | --- | --- |
 | Khởi động và baseline | 16–18/12 | T2612-16 đến T2612-18 | Kho tối thiểu, bài làm độc lập và rubric sơ bộ cho hai trục | PA-02/05; chuẩn bị PR27-01 |
 | Học nền tảng gắn với thiết kế | 19–23/12 | T2612-19 đến T2612-23 | Ghi chú có nguồn, câu hỏi còn mở, thiết kế thực nghiệm và kiểm thử | PU-01/02/04; P28-01/02 |
-| Thực nghiệm tích hợp | 24–28/12 | T2612-24 đến T2612-28 | Một mô hình nhỏ có baseline, contract, test, cách chạy và phân tích lỗi | PA-01/04; P28-01/02/04 |
+| Thực nghiệm tích hợp | 24–28/12 | T2612-24 đến T2612-28 | Pilot West Bát Giới local có baseline, contract, test và phân tích lỗi | PA-01/04; P28-01/02/04 |
 | Kiểm tra và chuyển tiếp | 29–31/12 | T2612-29 đến T2612-31 | Bài vận dụng mới, review tháng, lịch retention và kế hoạch tháng 1 | P28-03/04; PR27-01 |
 
-Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình tuyến tính nhỏ. Quy mô chỉ phục vụ hiểu nguyên lý; kết quả không đại diện cho hiệu quả trên dữ liệu thực tế. Không cần RAG, agent hoặc dịch vụ trả phí trong phạm vi tháng này. Tháng 12 chỉ học contract, test, debug và tái lập cơ bản. Chuyển bounded repair, rollback, manifest và compatibility sang Q1/2027; pinning sang Q3. Không triển khai agent tháng 12.
+Theo quyết định 21/12, mọi code mới đặt trong childhoodgame. Từ 24/12, thực nghiệm coding chuyển sang West bot Bát Giới trong childhoodgame theo [kế hoạch AI local](BAJIE_LOCAL_AI_LEARNING.md). Vận dụng kiến thức mô hình tuyến tính, loss, chia tập, contract, test đã học vào dữ liệu gameplay. Tháng 12 tập trung thiết kế/pilot; Q1 xây vòng lặp Ollama tự sinh patch Rust, thử nghiệm và học từ kết quả. Mục tiêu đến full game và trình độ người chơi giỏi được đánh giá theo gate dự án.
 
 ## 2. Cách thực thi
 
@@ -26,7 +26,7 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 - Phân bổ nội dung hai trục xấp xỉ 50/50 trên cả chu kỳ. Ghi nhận, chấm và rà soát gói gọn trong 10–15% thời gian học; giảm biểu mẫu nếu vượt khung.
 - Với bài baseline hoặc bài độc lập, lưu bản tự làm trước khi nhận gợi ý; phần sửa sau AI lưu riêng. Không đưa đáp án đánh giá vào kho kiến thức trước khi làm bài.
 - Evidence tối thiểu: ngày thực hiện, task, bài làm/code/kết quả, mức trợ giúp và một nhận xét về điều hiểu hoặc chưa hiểu. Dùng rubric 0–3 trong chiến lược; chưa đặt điểm tiến bộ trước baseline.
-- Đường dẫn đầu ra bên dưới đều tính từ `ai-strategy/` và là **file dự kiến cần tạo khi thực hiện task**. Không tạo bản trống chỉ để đánh dấu hoàn thành.
+- Đường dẫn tài liệu đầu ra bên dưới tính từ `ai-strategy/`; từ 24/12 mọi code, test, dữ liệu thực nghiệm và báo cáo chạy đặt trong `D:/Code/childhoodgame`; các đầu ra là **file dự kiến cần tạo khi thực hiện task**. Không tạo bản trống chỉ để đánh dấu hoàn thành.
 - TODO là nơi quản lý task và lịch ôn; `learning/INDEX.md` là bản đồ tri thức. Kết quả tháng 12 là chuẩn bị, chưa đồng nghĩa PR27-01 đã hoàn tất.
 
 ### 2.1. Hai luồng thực thi: Independent Learning và AI-assisted Engineering
@@ -36,9 +36,9 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 | **Independent Learning** | Năng lực và khả năng giải thích/vận dụng độc lập của người học | Theo yêu cầu từng bài: tự làm trước khi nhận trợ giúp, lưu riêng phần có AI; đánh giá độc lập không dùng AI | Bài làm gốc, rubric, kết quả và mức trợ giúp. Trạng thái: **Learning Completed** khi đạt DoD học tập của task. |
 | **AI-assisted Engineering (Practical Application — Optional)** | Chuyển kiến thức thành giá trị kỹ thuật trong repo nghiệp vụ thật | AI được phép thiết kế, viết 100% code, refactor, viết test, chạy kiểm thử và tạo PR. Con người review giải pháp, evidence, rủi ro và quyết định merge. | Repo/PR, commit merge, kết quả test/CI và giới hạn còn lại. Trạng thái: **Practical Application Completed** khi thay đổi đã được kiểm chứng trong phạm vi thực hiện và PR đã merge; ghi rõ gate chưa xác minh hoặc ngoại lệ, không suy diễn CI pass từ merge. |
 
-- Checkbox task chính hiện tại chỉ phản ánh Learning Completed (DoD của task gốc). Practical Application là trạng thái riêng, không thay thế bài độc lập, không tự đóng task học tập; với task chưa có evidence repo thật, ghi nhận **chưa có evidence vận dụng** (hoặc **không áp dụng** nếu là task quản trị/học thuần túy). Practical Application trên repo thật là hoàn toàn tùy chọn cho mọi task, chỉ thực hiện khi người học chủ động lựa chọn và có thời gian hoặc hạn mức token AI dư dả. Không phải điều kiện hoàn thành Learning, không phải phụ thuộc của task tiếp theo, không tạo backlog bắt buộc và không trừ điểm nếu bỏ qua hoặc hoãn. Mặc định ưu tiên Independent Learning; chỉ triển khai repo thật khi người học yêu cầu. Ưu tiên bài toán nghiệp vụ có giá trị.
+- Checkbox task chính hiện tại chỉ phản ánh Learning Completed (DoD của task gốc). Dự án Bát Giới là bối cảnh coding của các task học từ 24/12; Practical Application là trạng thái riêng, không thay thế bài độc lập, không tự đóng task học tập; với task chưa có evidence repo thật, ghi nhận **chưa có evidence vận dụng** (hoặc **không áp dụng** nếu là task quản trị/học thuần túy). Practical Application trên repo thật là hoàn toàn tùy chọn cho mọi task, chỉ thực hiện khi người học chủ động lựa chọn và có thời gian hoặc hạn mức token AI dư dả. Không phải điều kiện hoàn thành Learning, không phải phụ thuộc của task tiếp theo, không tạo backlog bắt buộc và không trừ điểm nếu bỏ qua hoặc hoãn. Mặc định ưu tiên Independent Learning; chỉ triển khai repo thật khi người học yêu cầu. Từ quyết định ngày 21/12, childhoodgame là repo duy nhất cho mọi coding thực hành, kể cả bài học độc lập. Codex hỗ trợ xây công cụ khi được yêu cầu; vòng thu dữ liệu, train, sinh patch và thử gameplay của Bát Giới chỉ dùng local runner và Ollama. Evidence thực hành liên kết commit/run trong childhoodgame.
 - Khi áp dụng repo thật, xác định phạm vi, kiểm thử và quality gate phù hợp; lưu nguồn evidence kiểm chứng được, không bỏ qua rủi ro chỉ vì AI tạo code. Nếu chưa kiểm chứng toàn bộ gate, ghi rõ phần chưa đạt/chưa chạy và việc còn mở kể cả khi người học đã quyết định merge.
-- Không cộng điểm năng lực độc lập, baseline, tiến bộ hoặc retention từ code/test/PR do AI tạo hay kết quả CI. Điểm học tập và lịch đánh giá hiện có giữ nguyên; ghi mức trợ giúp của hai luồng riêng. AI-assisted Engineering không thay đổi các giới hạn bài độc lập, thực nghiệm PA-07 hoặc kế hoạch không triển khai agent tự trị tháng 12.
+- Không cộng điểm năng lực độc lập, baseline, tiến bộ hoặc retention từ code/test/PR do AI tạo hay kết quả CI. Điểm học tập và lịch đánh giá hiện có giữ nguyên; ghi mức trợ giúp của hai luồng riêng. AI-assisted Engineering không thay đổi các giới hạn bài độc lập, thực nghiệm PA-07 hoặc giới hạn pilot tháng 12.
 - Từ T2612-21 trở đi, chỉ ghi evidence Practical Application riêng khi tự nguyện thực hiện; nếu chưa thực hiện có thể ghi Optional / Not Started hoặc Deferred, không coi là thiếu DoD. Khi có evidence, ghi, theo mẫu: task · repo · PR/commit · ngày merge · kết quả kiểm thử/CI và giới hạn · mức trợ giúp AI · trạng thái. Không tự đánh dấu hoàn thành khi chưa có bằng chứng.
 
 ## 3. Task từ 16/12 đến 31/12/2026
@@ -111,51 +111,47 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
   **Evidence hoàn thành (21/12/2026, trước lịch 23/12) — Learning Completed:** [Rà soát tuần T2612-23](learning/reviews/2026-12-23.md) — bài ôn **5/5 (100%)**, độ khó 3/10, có lập luận cho từng câu về fit/predict, classification/regression, MAE/MSE, failure atomicity và model/config. Review tổng hợp ví dụ nối metric, split và contract/test từ evidence T2612-21/22; hiệu chỉnh hiểu nhầm regression phải dự đoán tương lai. Giữ phạm vi LR/CB, 300 mẫu, split 210/45/45, MSE, Test holdout đến T2612-28. Chưa thực thi training/test contract; không thay đổi baseline/retention. Practical Application: Optional / Not Started. Bước kế tiếp T2612-24.
 
-- [ ] **T2612-24 · 24/12 — Triển khai mô hình nhỏ và baseline.**
+- [ ] **T2612-24 · 24/12 — Baseline và mô hình hồi quy gameplay Bát Giới.**
 
-  Viết bản Python tối thiểu cho mô hình tuyến tính và baseline dự đoán hằng, ưu tiên tự viết trước khi nhờ AI review. Chạy trên train/development theo kế hoạch; chưa mở tập test. Phụ thuộc: T2612-23. Liên kết: PU-02, PA-04, P28-01.
+  Kiểm kê Rust stage 1, checkpoint và telemetry, chọn một encounter đã hỗ trợ. Thu hoặc tái sử dụng episode có nguồn rõ; chia train/development/test theo episode, xác định target HP loss (hoặc metric số phù hợp), fit hồi quy tuyến tính và baseline hằng bằng dữ liệu train. Đo MSE development, ghi giới hạn sample. Tự giải thích tham số, dự đoán và leakage trước AI review. Phụ thuộc: T2612-23. Liên kết: PU-02, PA-04, P28-01.
 
-  **Đầu ra:** code trong `learning/experiments/linear-model/` và kết quả development. **Hoàn thành khi:** code chạy được, giải thích được cách tính tham số/dự đoán và so được hai phương án bằng cùng metric.
+  **Đầu ra:** code/data và kết quả trong childhoodgame (`game_bot_agent/`, `analysis/`); liên kết evidence về ai-strategy. **Hoàn thành khi:** baseline gameplay lặp lại được, so sánh được LR và baseline hằng trên development, test tách riêng.
 
-  **Evidence tiến độ (21/12/2026, trước lịch 24/12) — Knowledge Completed / Coding Pending:** [Bài tự luận T2612-24](learning/evidence/2026-12-21-t2612-24.md) — 5 câu, độ khó 4/10, **14,25/15 (95%) lần đầu theo từng ý**, **14,75/15 (98,33%) sau phản hồi AI**. Có bài trả lời gốc và phần bổ sung câu 5b tách riêng; AI phản hồi xen kẽ nên không coi là phép đo độc lập toàn bài. Cần phân biệt generalization gap với kết luận overfitting, residual lớn với outlier. Người học sẽ bổ sung code sau; chưa có evidence fit LR/CB hoặc MSE Development. Giữ Test holdout đến T2612-28; chưa đạt DoD task chính, giữ checkbox mở; không thay đổi baseline/retention. Practical Application: Optional / Not Started.
+  **Evidence tiến độ (21/12/2026, trước lịch 24/12) — Knowledge Completed / Coding Pending:** [Bài tự luận T2612-24](learning/evidence/2026-12-21-t2612-24.md) — 5 câu, độ khó 4/10, **14,25/15 (95%) lần đầu theo từng ý**, **14,75/15 (98,33%) sau phản hồi AI**. Có bài trả lời gốc và phần bổ sung câu 5b tách riêng; AI phản hồi xen kẽ nên không coi là phép đo độc lập toàn bài. Cần phân biệt generalization gap với kết luận overfitting, residual lớn với outlier. Chưa có evidence fit LR/CB hoặc MSE Development trên bài cũ. Từ 24/12 coding chuyển sang dữ liệu gameplay Bát Giới; giữ holdout độc lập cho pilot mới, chưa đạt DoD task chính, giữ checkbox mở; không thay đổi baseline/retention. Practical Application: Optional / Not Started.
 
-- [ ] **T2612-25 · 25/12 — Hoàn thiện contract và kiểm thử thực thi.**
+- [ ] **T2612-25 · 25/12 — Contract và kiểm thử runner local.**
 
-  Áp dụng thiết kế `fit`/`predict`, kiểm tra đầu vào và triển khai các ca kiểm thử đã xác định. Sửa lỗi có bằng chứng; cập nhật thiết kế nếu phát hiện giả định không phù hợp. Chạy toàn bộ test contract sau mỗi thay đổi; dùng một ca biến thể lỗi nhỏ để kiểm tra gate thật sự bắt được vi phạm, không nới expected result chỉ để pass. Ghi nguồn/đường dẫn hoặc symbol cho nhận định về code; đối chiếu diff nếu AI gợi ý. Phụ thuộc: T2612-22, T2612-24. Liên kết: PU-03, P28-02/04, PA-07.
+  Kiểm tra contract input/checkpoint, telemetry, fit/predict, timeout và kết quả encounter. Tái sử dụng runner/test hiện tại, thêm hoặc sửa ca cần thiết trong childhoodgame; kiểm tra một ca lỗi thật sự bị bắt và bản đúng pass. Phụ thuộc: T2612-22, T2612-24. Liên kết: PU-03, PA-07, P28-02/04.
 
-  **Đầu ra:** code module và kiểm thử có thể chạy lại. **Hoàn thành khi:** các ca hợp lệ và ca lỗi cho kết quả mong đợi; giải thích được test bắt lỗi gì và vì sao cần nó; có evidence test bắt lỗi đã chọn và chạy hồi quy trở lại pass trên bản đúng.
+  **Đầu ra:** code/test chạy được và log; giải thích độc lập test bắt lỗi gì.
 
-- [ ] **T2612-26 · 26/12 — Thử một thay đổi và giải thích tác động.**
+- [ ] **T2612-26 · 26/12 — Thử chiến thuật và đo tác động.**
 
-  Dự đoán tác động khi thay lượng dữ liệu train, rồi chạy thử với metric và development giữ nguyên. Chỉ thay một yếu tố; không điều chỉnh theo test. Phụ thuộc: T2612-24. Liên kết: PU-02, P28-01/03.
+  Chọn một biến policy (khoảng cách, thời điểm né hoặc cách phản công) từ code và telemetry; dùng evolutionary search hoặc cấu hình local có sẵn để thử A/B trên development cùng checkpoint. Dự đoán trước khi chạy, so tỷ lệ qua encounter, HP mất và thời gian; ghi sample/seed. Không dùng test để tuning. Phụ thuộc: T2612-24. Liên kết: PU-02, P28-01/03.
 
-  **Đầu ra:** `learning/experiments/linear-model/results.md` gồm dự đoán, cấu hình và kết quả thực tế. **Hoàn thành khi:** phân biệt quan sát với giả thuyết, giải thích sai khác và giới hạn của thực nghiệm nhỏ.
+  **Đầu ra:** cấu hình và kết quả trong childhoodgame; phân biệt giả thuyết và quan sát thực.
 
-- [ ] **T2612-27 · 27/12 — Review thiết kế và debug độc lập.**
+- [ ] **T2612-27 · 27/12 — Ollama đọc code và đề xuất Rust diff.**
 
-  Tự tái hiện một lỗi nhỏ bằng test, sửa và chạy lại; sau đó mới nhờ AI phản biện. Nếu không có lỗi thật, dùng biến thể bài tập riêng.
+  Kiểm tra Ollama local, snapshot source Bát Giới và phần Ngộ Không liên quan, cung cấp telemetry development. Thử yêu cầu JSON có evidence ID, file/symbol, Rust diff và cách kiểm chứng, hoặc insufficient_evidence; tự review một lỗi/giới hạn bằng code. Chưa cần tự động apply/train ở pilot này. Phụ thuộc: T2612-25, T2612-26. Liên kết: PA-07/08, P28-02/04.
 
-  **Đầu ra:** `learning/experiments/linear-model/error-analysis.md` và test tái hiện. **Hoàn thành khi:** giải thích được nguyên nhân và test pass sau sửa; tách evidence tự làm và trợ giúp. Bounded repair/checkpoint/rollback chuyển sang Q1/2027.
+  **Đầu ra:** response Ollama, diff ứng viên nếu có và review có căn cứ. Hoàn thành khi xác minh schema, source và evidence; ghi rõ trường hợp chưa tạo patch hợp lệ. Vòng sửa tự động tiếp tục Q1.
 
-  Phụ thuộc: T2612-25. Liên kết: PU-03, P28-02/04, PA-07/08.
+- [ ] **T2612-28 · 28/12 — Đánh giá pilot và tái lập.**
 
-- [ ] **T2612-28 · 28/12 — Chạy kiểm tra cuối và đóng gói thực nghiệm.**
+  Đóng băng cấu hình LR/baseline và ứng viên gameplay trước khi mở holdout, chạy đánh giá một lần cùng điều kiện; ghi MSE, kết quả qua encounter, HP/time, lỗi và giới hạn. Lưu README/lệnh chạy, phiên bản, checkpoint, seed và kết quả trong childhoodgame. Nếu patch chưa hợp lệ, đánh giá baseline và ghi blocker rõ. Phụ thuộc: T2612-25/26/27. Liên kết: PA-01/04/07/08, P28-01/02.
 
-  Chốt cấu hình trước khi mở test; chạy mô hình và baseline trên cùng tập test, ghi kết quả và giới hạn. Viết README tối thiểu gồm lệnh chạy, seed, dữ liệu, cấu hình, metric và thử chạy lại.
-
-  **Đầu ra:** README và báo cáo kết quả. **Hoàn thành khi:** chạy lại được, giải thích sai số và không dùng test để chọn cấu hình. Release manifest đầy đủ chuyển Q1/2027.
-
-  Phụ thuộc: T2612-25, T2612-26, T2612-27. Liên kết: PA-01/04/07/08, P28-01/02.
+  **Hoàn thành khi:** pilot chạy lại được, có số đo holdout và quyết định kế tiếp dựa trên evidence.
 
 - [ ] **T2612-29 · 29/12 — Kiểm tra sớm khả năng vận dụng kiến thức AI.**
 
-  Tự giải một bài mới về loss, chia tập hoặc leakage; giải thích vì sao một kết quả tốt chưa đủ chứng minh mô hình tốt. Đối chiếu sau khi lưu bài gốc. Đây là bài vận dụng sớm, chưa phải retention sau 2–4 tuần. Phụ thuộc: T2612-28. Liên kết: P28-01/03/04.
+  Tự giải một bài mới về loss, chia tập hoặc leakage từ episode gameplay; giải thích vì sao một kết quả tốt chưa đủ chứng minh mô hình tốt. Đối chiếu sau khi lưu bài gốc. Đây là bài vận dụng sớm, chưa phải retention sau 2–4 tuần. Phụ thuộc: T2612-28. Liên kết: P28-01/03/04.
 
   **Đầu ra:** `learning/evidence/2026-12-29-ai-transfer.md`. **Hoàn thành khi:** có bài làm độc lập, phần đối chiếu và nhận xét tiến bộ/điểm còn yếu so với baseline cùng giới hạn so sánh.
 
 - [ ] **T2612-30 · 30/12 — Kiểm tra sớm khả năng thiết kế và debug.**
 
-  Tự xử lý một yêu cầu validation hoặc đường lỗi mới, nêu phương án và test trước khi nhận trợ giúp.
+  Tự xử lý một yêu cầu validation hoặc đường lỗi mới trong runner childhoodgame, nêu phương án và test trước khi nhận trợ giúp.
 
   **Đầu ra:** `learning/evidence/2026-12-30-software-transfer.md`. **Hoàn thành khi:** giải thích contract, có test ca lỗi và ghi mức trợ giúp. Compatibility/pinning chuyển Q1/Q3 2027.
 
@@ -163,7 +159,7 @@ Thực nghiệm khởi động dùng dữ liệu số tự tạo và mô hình t
 
 - [ ] **T2612-31 · 31/12 — Tổng kết tháng và lập kế hoạch tháng 1.**
 
-  Tổng kết hai trục, evidence, thời gian và mức trợ giúp; chọn điểm ưu tiên tháng 1, chốt lịch retention và đối chiếu kế hoạch 2027.
+  Tổng kết hai trục, evidence, thời gian và mức trợ giúp; chọn encounter ưu tiên tháng 1, chốt gate và ngân sách vòng lặp Ollama local, lịch retention và đối chiếu kế hoạch 2027.
 
   **Đầu ra:** `learning/reviews/2026-12.md` và chỉ mục cập nhật. **Hoàn thành khi:** có nhận xét có evidence, việc chưa xong có ngày mới và lịch ôn trễ.
 
