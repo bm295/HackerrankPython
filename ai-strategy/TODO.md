@@ -113,11 +113,25 @@ Theo quyết định 21/12, mọi code mới đặt trong childhoodgame. Từ 24
 
 - [ ] **T2612-24 · 24/12 — Baseline và mô hình hồi quy gameplay Bát Giới.**
 
-  Kiểm kê Rust stage 1, checkpoint và telemetry, chọn một encounter đã hỗ trợ. Thu hoặc tái sử dụng episode có nguồn rõ; chia train/development/test theo episode, xác định target HP loss (hoặc metric số phù hợp), fit hồi quy tuyến tính và baseline hằng bằng dữ liệu train. Đo MSE development, ghi giới hạn sample. Tự giải thích tham số, dự đoán và leakage trước AI review. Phụ thuộc: T2612-23. Liên kết: PU-02, PA-04, P28-01.
+  Encounter đã chọn (21/12/2026): boss hồ lô ở cửa hang Stage 1 (enemy 18581), checkpoint `west_dos_bot/checkpoints/stage1_bajie_before_cave_food_preserved_hp_20261209` (HP ban đầu 100, reload verified theo metadata). Runner `--gourd-boss`, telemetry `gourd_telemetry.jsonl`, batch/evolutionary search local đã có. Thu hoặc tái sử dụng episode có nguồn rõ; chia train/development/test theo episode, xác định target HP loss (hoặc metric số phù hợp), fit hồi quy tuyến tính và baseline hằng bằng dữ liệu train. Đo MSE development, ghi giới hạn sample. Tự giải thích tham số, dự đoán và leakage trước AI review. Phụ thuộc: T2612-23. Liên kết: PU-02, PA-04, P28-01.
 
   **Đầu ra:** code/data và kết quả trong childhoodgame (`game_bot_agent/`, `analysis/`); liên kết evidence về ai-strategy. **Hoàn thành khi:** baseline gameplay lặp lại được, so sánh được LR và baseline hằng trên development, test tách riêng.
 
-  **Evidence tiến độ (21/12/2026, trước lịch 24/12) — Knowledge Completed / Coding Pending:** [Bài tự luận T2612-24](learning/evidence/2026-12-21-t2612-24.md) — 5 câu, độ khó 4/10, **14,25/15 (95%) lần đầu theo từng ý**, **14,75/15 (98,33%) sau phản hồi AI**. Có bài trả lời gốc và phần bổ sung câu 5b tách riêng; AI phản hồi xen kẽ nên không coi là phép đo độc lập toàn bài. Cần phân biệt generalization gap với kết luận overfitting, residual lớn với outlier. Chưa có evidence fit LR/CB hoặc MSE Development trên bài cũ. Từ 24/12 coding chuyển sang dữ liệu gameplay Bát Giới; giữ holdout độc lập cho pilot mới, chưa đạt DoD task chính, giữ checkbox mở; không thay đổi baseline/retention. Practical Application: Optional / Not Started.
+  **Evidence tiến độ (21/12/2026, trước lịch 24/12) — Knowledge Completed / Coding In Progress:** [Bài tự luận T2612-24](learning/evidence/2026-12-21-t2612-24.md) — 5 câu, độ khó 4/10, **14,25/15 (95%) lần đầu theo từng ý**, **14,75/15 (98,33%) sau phản hồi AI**. Có bài trả lời gốc và phần bổ sung câu 5b tách riêng; AI phản hồi xen kẽ nên không coi là phép đo độc lập toàn bài. Cần phân biệt generalization gap với kết luận overfitting, residual lớn với outlier. Chưa có evidence fit LR/CB hoặc MSE Development trên bài cũ. Từ 24/12 coding chuyển sang dữ liệu gameplay Bát Giới; giữ holdout độc lập cho pilot mới, chưa đạt DoD task chính, giữ checkbox mở; không thay đổi baseline/retention. Practical Application: Optional / Not Started.
+
+  **Tiến độ coding (21/12/2026, thực hiện trước lịch 24/12):**
+
+  - [x] Chọn boss Hồ Lô (enemy 18581), checkpoint và telemetry.
+  - [ ] Thu gameplay bằng `game_bot_agent/collect_bajie_ollama.py` với Ollama local; đã thu **13/20 episode** (13/14 Train, 0/3 Development, 0/3 Test). Đã sửa lỗi cấu hình trùng và timeout Ollama; 8/8 unit test pass (collector 4, Ollama learning 4). Chưa kiểm chứng toàn bộ lượt chạy sau sửa. Dữ liệu hiện có: `childhoodgame/analysis/bajie-ollama-collection-20261221-221530-904657/`. Cả 13 lượt chưa thắng boss trong 120 giây; chưa kết luận chất lượng chiến thuật.
+  - [ ] Tiếp tục **ngày mai 22/12**, vẫn thuộc T2612-24. Mở Ollama, chạy từ `D:\Code\childhoodgame`:
+
+    ```powershell
+    python .\game_bot_agent\collect_bajie_ollama.py --resume "analysis/bajie-ollama-collection-20261221-221530-904657"
+    ```
+
+    Còn 7 episode (1 Train, 3 Development, 3 Test); xác minh đủ 14/3/3 và giữ Test holdout.
+  - [ ] Trong childhoodgame, triển khai Linear Regression và Constant Baseline `mean(y_train)` với năm tham số policy làm feature, `observed_hp_loss` làm target; fit chỉ trên Train.
+  - [ ] Tính MSE trên Development cho cả hai mô hình; tự giải thích tham số, dự đoán, leakage và giới hạn mẫu. Lưu code/kết quả và cập nhật evidence; chưa mở Test để đánh giá mô hình đến T2612-28.
 
 - [ ] **T2612-25 · 25/12 — Contract và kiểm thử runner local.**
 
