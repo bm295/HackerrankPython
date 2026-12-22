@@ -111,7 +111,7 @@ Theo quyết định 21/12, mọi code mới đặt trong childhoodgame. Từ 24
 
   **Evidence hoàn thành (21/12/2026, trước lịch 23/12) — Learning Completed:** [Rà soát tuần T2612-23](learning/reviews/2026-12-23.md) — bài ôn **5/5 (100%)**, độ khó 3/10, có lập luận cho từng câu về fit/predict, classification/regression, MAE/MSE, failure atomicity và model/config. Review tổng hợp ví dụ nối metric, split và contract/test từ evidence T2612-21/22; hiệu chỉnh hiểu nhầm regression phải dự đoán tương lai. Giữ phạm vi LR/CB, 300 mẫu, split 210/45/45, MSE, Test holdout đến T2612-28. Chưa thực thi training/test contract; không thay đổi baseline/retention. Practical Application: Optional / Not Started. Bước kế tiếp T2612-24.
 
-- [ ] **T2612-24 · 24/12 — Baseline và mô hình hồi quy gameplay Bát Giới.**
+- [x] **T2612-24 · 24/12 — Baseline và mô hình hồi quy gameplay Bát Giới.**
 
   Encounter đã chọn (21/12/2026): boss hồ lô ở cửa hang Stage 1 (enemy 18581), checkpoint `west_dos_bot/checkpoints/stage1_bajie_before_cave_food_preserved_hp_20261209` (HP ban đầu 100, reload verified theo metadata). Runner `--gourd-boss`, telemetry `gourd_telemetry.jsonl`, batch/evolutionary search local đã có. Thu hoặc tái sử dụng episode có nguồn rõ; chia train/development/test theo episode, xác định target HP loss (hoặc metric số phù hợp), fit hồi quy tuyến tính và baseline hằng bằng dữ liệu train. Đo MSE development, ghi giới hạn sample. Tự giải thích tham số, dự đoán và leakage trước AI review. Phụ thuộc: T2612-23. Liên kết: PU-02, PA-04, P28-01.
 
@@ -119,31 +119,57 @@ Theo quyết định 21/12, mọi code mới đặt trong childhoodgame. Từ 24
 
   **Evidence tiến độ (21/12/2026, trước lịch 24/12) — Knowledge Completed / Coding In Progress:** [Bài tự luận T2612-24](learning/evidence/2026-12-21-t2612-24.md) — 5 câu, độ khó 4/10, **14,25/15 (95%) lần đầu theo từng ý**, **14,75/15 (98,33%) sau phản hồi AI**. Có bài trả lời gốc và phần bổ sung câu 5b tách riêng; AI phản hồi xen kẽ nên không coi là phép đo độc lập toàn bài. Cần phân biệt generalization gap với kết luận overfitting, residual lớn với outlier. Chưa có evidence fit LR/CB hoặc MSE Development trên bài cũ. Từ 24/12 coding chuyển sang dữ liệu gameplay Bát Giới; giữ holdout độc lập cho pilot mới, chưa đạt DoD task chính, giữ checkbox mở; không thay đổi baseline/retention. Practical Application: Optional / Not Started.
 
-  **Tiến độ coding (21/12/2026, thực hiện trước lịch 24/12):**
+  **Hoàn thành (22/12/2026, trước lịch 24/12) — Learning Completed:**
 
   - [x] Chọn boss Hồ Lô (enemy 18581), checkpoint và telemetry.
-  - [ ] Thu gameplay bằng `game_bot_agent/collect_bajie_ollama.py` với Ollama local; đã thu **13/20 episode** (13/14 Train, 0/3 Development, 0/3 Test). Đã sửa lỗi cấu hình trùng và timeout Ollama; 8/8 unit test pass (collector 4, Ollama learning 4). Chưa kiểm chứng toàn bộ lượt chạy sau sửa. Dữ liệu hiện có: `childhoodgame/analysis/bajie-ollama-collection-20261221-221530-904657/`. Cả 13 lượt chưa thắng boss trong 120 giây; chưa kết luận chất lượng chiến thuật.
-  - [ ] Tiếp tục **ngày mai 22/12**, vẫn thuộc T2612-24. Mở Ollama, chạy từ `D:\Code\childhoodgame`:
+  - [x] Thu đủ 20 episode (14 Train, 3 Development, 3 Test) bằng collector và Ollama local; xử lý lỗi trùng policy, timeout và resume thành công.
+  - [x] Kiểm tra dữ liệu: integrity pass, rank ma trận Train 6/6; Ollama đánh giá pilot_ready. Test chỉ kiểm tra tính toàn vẹn.
+  - [x] Fit Linear Regression và Constant Baseline trên Train, đánh giá Development. MSE Train: LR 2.818,21 / CB 5.344,24; MSE Development: LR 11.786,55 / CB 7.719,56. Chọn Constant Baseline (298,57 HP loss dự đoán). Test chưa đánh giá.
+  - [x] Trả lời ba câu phân tích kết quả: **8,5/9 (94,44%)**; phân biệt đúng dấu hiệu overfitting và kết luận, chọn CB theo MSE Development. Chi tiết bài gốc, cách chấm và giới hạn tại [evidence T2612-24](learning/evidence/2026-12-21-t2612-24.md). Ollama review hoàn thành nhưng diễn giải kém, người học đã giải thích kết quả qua bài trả lời gửi trong chat.
 
-    ```powershell
-    python .\game_bot_agent\collect_bajie_ollama.py --resume "analysis/bajie-ollama-collection-20261221-221530-904657"
-    ```
+  Code: `childhoodgame/game_bot_agent/collect_bajie_ollama.py`, `validate_bajie_dataset.py`, `train_bajie_regression.py`. Run: `childhoodgame/analysis/bajie-ollama-collection-20261221-221530-904657/` (`validation_report.json`, `regression_report.json`). Unit test collector/Ollama 8/8, hồi quy 3/3 theo các lượt kiểm tra. Code AI hỗ trợ, người học chạy local; mức trợ giúp khi soạn bài phân tích chưa được xác nhận. Đạt DoD học tập, giữ Test đến T2612-28. Practical Application: In Progress (chưa có evidence PR merge). Tiếp theo T2612-25.
 
-    Còn 7 episode (1 Train, 3 Development, 3 Test); xác minh đủ 14/3/3 và giữ Test holdout.
-  - [ ] Trong childhoodgame, triển khai Linear Regression và Constant Baseline `mean(y_train)` với năm tham số policy làm feature, `observed_hp_loss` làm target; fit chỉ trên Train.
-  - [ ] Tính MSE trên Development cho cả hai mô hình; tự giải thích tham số, dự đoán, leakage và giới hạn mẫu. Lưu code/kết quả và cập nhật evidence; chưa mở Test để đánh giá mô hình đến T2612-28.
+- [x] **T2612-25 · 25/12 — Contract và kiểm thử runner local.**
 
-- [ ] **T2612-25 · 25/12 — Contract và kiểm thử runner local.**
+  **Điều chỉnh sau review T2612-24 (22/12):** giữ mục tiêu contract/testing. Đã chạy lại 15/15 test collector, Ollama, hồi quy và tổng hợp telemetry thành công; LR có MSE Development cao hơn CB khoảng 52,7%, chỉ có 3 episode Development và cả 17 episode Train/Development đều chưa thắng boss. Cần kiểm chứng phép đo và runner trước khi thử A/B ngày 26/12. CB là mô hình dự đoán được chọn sơ bộ; chưa có evidence cải thiện gameplay.
 
-  Kiểm tra contract input/checkpoint, telemetry, fit/predict, timeout và kết quả encounter. Tái sử dụng runner/test hiện tại, thêm hoặc sửa ca cần thiết trong childhoodgame; kiểm tra một ca lỗi thật sự bị bắt và bản đúng pass. Phụ thuộc: T2612-22, T2612-24. Liên kết: PU-03, PA-07, P28-02/04.
+  - **P0 — Contract dữ liệu và kết quả:** dùng fixture tự tạo để kiểm tra `observed_hp_loss` = tổng các lần HP giảm giữa hai mẫu, kể cả khi hồi HP hoặc hồi sinh xen kẽ; phân biệt với HP đầu trừ HP cuối. Kiểm tra timeout/chưa thắng, deaths, captures và boss progress; HP loss thấp hoặc scene entry chưa đủ xác nhận thắng. Kiểm tra checkpoint, hash binary/source/trace, CSV và `complete.json` bất nhất, episode trùng, telemetry sai thứ tự.
+  - **P0 — Kiểm thử lỗi:** tái sử dụng test hiện có; bổ sung ít nhất một ca kiểm tra validator phát hiện dữ liệu sai hoặc runner xử lý lỗi publish/resume bằng fixture cô lập. Chứng minh biến thể lỗi bị bắt, bản đúng pass, và state hợp lệ được bảo toàn nếu thao tác thất bại.
+  - **P1 — Fit/predict và leakage:** đối chiếu oracle tính tay cho mean baseline, prediction và MSE; kiểm tra input không hợp lệ/rank thiếu, fit chỉ trên Train. Development dùng chọn mô hình; giữ Test đến T2612-28. Chưa cần train thêm mô hình trong phiên này.
+  - **Independent Learning:** tự viết expected và lý do ưu tiên test trước phản hồi AI; giải thích vì sao integrity pass hoặc JSON đúng schema chưa bảo đảm metric hay lập luận đúng. Đối chiếu một nhận định Ollama với số liệu Python ngày 24/12.
 
-  **Đầu ra:** code/test chạy được và log; giải thích độc lập test bắt lỗi gì.
+  Phụ thuộc: T2612-22, T2612-24. Liên kết: PU-03, PA-07, P28-02/04.
+
+  **Đầu ra/DoD:** bảng contract/expected/actual, ca lỗi bị bắt và bản đúng pass, bài giải thích độc lập ngắn. Nếu chọn thực hành, lưu code/test và log trong childhoodgame; ghi rõ giới hạn còn lại trước A/B. Practical Application tùy chọn theo quy tắc Independent Learning. Giữ 3 Test holdout đến T2612-28.
+
+  **Hoàn thành (22/12/2026, trước lịch 25/12) — Learning Completed:** 8 bài luyện **77,5/80 (96,875%)**, AI phản hồi xen kẽ; mức trợ giúp khi soạn bài chưa xác nhận. Đã giải thích contract HP loss/timeout, integrity, baseline/MSE, rank và leakage. 15/15 unit test, 4/4 fixture HP loss PASS; fixture trace lỗi bị từ chối và state kiểm tra được bảo toàn; oracle baseline và input lỗi đạt expected. [Evidence T2612-25](learning/evidence/2026-12-22-t2612-25.md) ghi phạm vi đã chạy/đọc và giới hạn. Bài Ollama là tình huống giả định, đối chiếu report thật do AI hỗ trợ. Giữ Test đến T2612-28. Practical Application: phần thực hành tùy chọn chuyển sang T2612-26 theo quyết định 22/12. Tiếp theo T2612-26.
 
 - [ ] **T2612-26 · 26/12 — Thử chiến thuật và đo tác động.**
 
-  Chọn một biến policy (khoảng cách, thời điểm né hoặc cách phản công) từ code và telemetry; dùng evolutionary search hoặc cấu hình local có sẵn để thử A/B trên development cùng checkpoint. Dự đoán trước khi chạy, so tỷ lệ qua encounter, HP mất và thời gian; ghi sample/seed. Không dùng test để tuning. Phụ thuộc: T2612-24. Liên kết: PU-02, P28-01/03.
+  Chọn một biến policy (khoảng cách, thời điểm né hoặc cách phản công) từ code và telemetry; dùng evolutionary search hoặc cấu hình local có sẵn để thử A/B trên Development cùng checkpoint. Dự đoán trước khi chạy; giữ cùng binary/source, checkpoint, timeout và điều kiện chạy, ghi số lượt mỗi nhóm và seed nếu có. Không dùng Test để tuning. Phụ thuộc: T2612-24, T2612-25. Liên kết: PU-02, P28-01/03.
 
-  **Đầu ra:** cấu hình và kết quả trong childhoodgame; phân biệt giả thuyết và quan sát thực.
+  **Điều chỉnh sau T2612-25 (22/12):** giữ mục tiêu A/B, ưu tiên bằng chứng kết quả gameplay.
+
+  - **P0 — Trước A/B:** xác nhận checkpoint và hash đầu vào, trace/CSV/summary nhất quán, episode không trùng; phân biệt timeout hợp lệ với lỗi runner. Rà soát kết quả theo contract T2612-25.
+  - **P0 — Đo tác động:** tỷ lệ thắng dựa trên proof.boss_defeated, boss HP còn lại/tiến triển boss, deaths, captures, observed_hp_loss và elapsed. Nếu cả hai nhóm đều timeout, so tiến triển boss và metric phụ; HP loss thấp hoặc scene entry chưa đủ xác nhận thắng. Ghi số lượt và kết quả từng episode, so cùng điều kiện.
+  - **P1 — Phân tích:** ghi trước giả thuyết từ telemetry Development, đối chiếu quan sát và ghi giới hạn mẫu nhỏ/một checkpoint. CB vẫn là predictor HP loss chọn sơ bộ, chưa có evidence cải thiện gameplay. Giữ 3 Test holdout đến T2612-28; chưa cần train thêm mô hình.
+
+  **Practical Application tùy chọn chuyển từ 25/12 (22/12):**
+
+  - [x] AI bổ sung `childhoodgame/game_bot_agent/test_bajie_contracts.py` để chạy offline, kiểm thử hồi sinh/HP loss, trace sai, CSV lệch metadata, trace trùng giữa Train/Development giả lập, input lỗi, publish CSV thất bại và resume episode sau lỗi publish. 7/7 test mới PASS, chỉ dùng fixture tạm; ca rank thiếu và giữ Test có test hồi quy sẵn.
+  - [x] AI cung cấp `childhoodgame/game_bot_agent/compare_bajie_policies.py` để kiểm tra snapshot, tạo kế hoạch A/B một tham số, chạy AB/BA cùng checkpoint và timeout, ghi CSV và `comparison.json`, resume theo cấu hình đã lưu. Preflight snapshot T2612-24 PASS; A/B giả lập và resume PASS; chưa chạy gameplay thật.
+  - [ ] Nếu chọn thực hành: chạy thêm test hồi quy/collector sẵn có, chọn tham số và tự ghi giả thuyết; chạy A/B local với `--run`, review báo cáo và giới hạn; giữ Test đến T2612-28. Không cần Ollama cho hai script này. Ví dụ `BAJIE_SUCTION` 19 → 20 là cấu hình minh họa, cần chốt giả thuyết trước khi chạy. Với 2 cặp, 4 episode × timeout 120 giây; cần DOSBox có focus, cộng thời gian khởi động. Không có seed gameplay do runner chưa hỗ trợ.
+
+  Lệnh PowerShell từ `D:/Code/childhoodgame`:
+
+  ```powershell
+  .\.venv\Scripts\python.exe .\game_bot_agent\test_bajie_contracts.py
+  .\.venv\Scripts\python.exe .\game_bot_agent\compare_bajie_policies.py --collection "analysis/bajie-ollama-collection-20261221-221530-904657" --parameter BAJIE_SUCTION --value 20 --pairs 2 --hypothesis "Tang khoang cach tranh hut, ky vong giam HP loss va giu boss progress"
+  ```
+
+  Lệnh thứ hai mặc định chỉ kiểm tra và in kế hoạch. Sau khi chốt giả thuyết, thêm `--run` để chơi thật; resume bằng `--resume "analysis/bajie-ab-<timestamp>" --run`.
+
+  **Đầu ra:** thiết kế A/B, metric/expected và kết luận có căn cứ; nếu chọn thực hành, lưu cấu hình và kết quả trong childhoodgame. Phân biệt giả thuyết và quan sát thực; ghi phần chưa chạy nếu chỉ hoàn thành học tập. Practical Application tùy chọn.
 
 - [ ] **T2612-27 · 27/12 — Ollama đọc code và đề xuất Rust diff.**
 
