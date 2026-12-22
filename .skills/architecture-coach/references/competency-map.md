@@ -1,6 +1,6 @@
 # Competency map and adaptive curriculum
 
-Use this map to diagnose and select exercises. Three tracks overlap intentionally: distinguish scope of decisions, not competing definitions. Assess observable design reasoning instead of recognition of pattern names.
+Use this map to diagnose and select exercises. Track a separate difficulty and next review date for each ID; initialize unseen IDs at 3/10. Follow adaptive-learning.md for transitions and question selection. Three tracks overlap intentionally: distinguish scope of decisions, not competing definitions. Assess observable design reasoning instead of recognition of pattern names.
 
 | ID | Track / competency | What evidence looks like |
 |---|---|---|
@@ -22,7 +22,7 @@ Use this map to diagnose and select exercises. Three tracks overlap intentionall
 
 ## Suggested 12-week plan
 
-The schedule is a proposal; adapt to available time and evidence. Default to three 20–30 minute sessions/week: one concept drill, one design case, one defense/revision. Do not mark a week complete merely because time elapsed.
+The schedule is a proposal; adapt to available time and evidence. Default to three sessions/week: an adaptive quiz/short essay drill, one 20–30 minute design case, and one defense/revision. Do not mark a week complete merely because time elapsed.
 
 | Weeks | Focus | Deliverables |
 |---|---|---|
@@ -41,7 +41,7 @@ The schedule is a proposal; adapt to available time and evidence. Default to thr
 - 7–8: multi-component system, partial failure, evolving requirements, data ownership and credible rollout plan; require quantitative or verifiable evidence where relevant.
 - 9–10: ambiguous stakeholder priorities, conflicting qualities, tight cost/team/compatibility limits, compound failures and migration/evaluation; solve in milestones, not by adding gratuitous complexity.
 
-Increase difficulty by adding one meaningful constraint or failure, not by changing the rubric after the answer. Decrease difficulty by narrowing scope or exposing a missing prerequisite; avoid trivializing the topic.
+Increase difficulty by adding one meaningful constraint or failure, more plausible distractors, or a more demanding reasoning step, not by changing the rubric after the answer. Decrease difficulty by narrowing scope or exposing a missing prerequisite; avoid trivializing the topic.
 
 ## Concept and design sources
 
