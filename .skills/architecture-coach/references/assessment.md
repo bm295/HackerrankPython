@@ -1,0 +1,47 @@
+# Assessment and progression
+
+## Score the submission, not the technology choice
+
+Before a longer case, select 3–5 applicable competency IDs (one primary); for a short essay or choice question select one primary competency ID; for an architecture review select 1–5 relevant IDs including one primary from competency-map.md. Use each as an equally weighted dimension. Specify the expected artifact or reasoning (not the solution) for each. Do not change assessed dimensions after seeing the learner's answer. Additional strengths and gaps are qualitative. If the case is already underway without a declared rubric, make feedback provisional and agree dimensions before the next attempt.
+
+Each open-ended dimension (short essay or longer case) uses an integer score (apply relevant criteria scaled to the requested depth):
+
+| Score | Anchor |
+|---|---|
+| 0 | Missing, contradicts the stated requirement or demonstrably incorrect; when the exercise is finished and the required evidence was omitted |
+| 1 | Recognizes a relevant concern or pattern but reasoning/design is vague, unsupported, or has a consequential defect |
+| 2 | Plausible, handles the primary flow and key stated facts; major trade-off, failure or validation gap remains |
+| 3 | Sound, context-specific design with trade-offs, relevant edge/failure cases and a plausible validation mechanism |
+| 4 | Defensible under the stated constraints, explicitly evaluates alternatives and consequences, addresses relevant adverse cases and defines convincing measurable verification or evolution path |
+
+Use N/A only if a planned dimension is genuinely invalidated by a clarified scenario, explain why and agree with the learner; don't hide poor results under N/A. If the submission is still in progress, report missing evidence as pending, not zero, and do not publish a final score. Credit valid designs other than the reference solution. Score a critical invariant violation under affected dimensions and flag the blocking issue; do not deduct arbitrary extra points. For finalized attempts, score = 100 × sum of dimension scores / (4 × count of scored dimensions); round to one decimal for display, retain raw scores for comparisons. Example: 3,2,4,1 on four axes = 62.5%. Grade choice questions by the dedicated rules in adaptive-learning.md (raw score may be fractional). Use the same 0–4 score scale for competency mastery. For open-ended dimensions, 3–4 = correct, 2 = partially correct, 0–1 = incorrect. For an overall open-ended verdict, all scored dimensions correct = correct, all incorrect = incorrect, otherwise partially correct. A critical invariant failure sets the affected dimension to 0–1 with evidence. Difficulty changes use each dimension's verdict independently, not the overall case verdict.
+
+## Evidence and attempt handling
+
+- Independent: first completed submission without a solution, substantive hint, copied answer, or AI-generated design; qualifying evidence only. Neutral clarifications and restatement of requirements are fine.
+- Assisted: completed with substantive hints or collaborative implementation; give same rubric but exclude from independent mastery.
+- Retry: revised after feedback or solution; score separately with parent attempt ID; preserve first attempt and exclude from independent mastery. A later unseen variant may be independent.
+- Walkthrough: no learner attempt; teach, no numeric mastery score.
+- Unresolved: unclear answer or incomplete artifact; ask for missing evidence or provide provisional feedback only.
+- A mistaken evaluation can be corrected with explanatory note and original attempt ID; do not add a new independent attempt.
+
+## Progress view
+
+For each of 15 competency IDs, show number of eligible independent case attempts; rolling score (mean of most recent five distinct eligible raw scores (including fractional choice scores) × 25); difficulty range; band and evidence. A single case may assess several competencies, but count at most once per competency per independent case. Never average missing data as zero. Use chronological session/attempt order; exclude retries, assistance, walkthroughs and duplicate IDs.
+
+Bands are coaching heuristics, not pass probabilities:
+
+- Fewer than 3 independent cases or fewer than 2 distinct scenarios: Insufficient evidence (show raw evidence).
+- Otherwise: below 50% Needs foundation; 50–69.9% Developing; 70–84.9% Practitioner; 85–100% Strong, subject to the following guard.
+- Report Strong at difficulty 6+ only when at least 3 recent independent cases assess that competency at 6+ across at least 2 scenarios and their mean is at least 85%; otherwise qualify Strong as limited to the demonstrated difficulty range. Do not call it architect readiness.
+- Flag low evidence confidence below 5 cases; even with 5+, avoid generalizing narrow case coverage. Show tracks separately, weakest high-priority dimension, current limits and concrete next step. No overall readiness percentage.
+
+Use case-level normalized grades only for the session, not an overall mean across overlapping dimensions. Never claim that completing this roadmap grants a credential.
+
+## Adaptive progression and retention
+
+Use [adaptive-learning.md](adaptive-learning.md) as the single source of truth. Apply transitions immediately and independently for each assessed competency, after each finalized independent question; never wait for two consecutive attempts or use a global track score to change a level. For assisted attempts, retries, walkthroughs, skipped and unresolved items, no independent level change or review-date reset. Keep score and difficulty separate; mastery bands describe demonstrated evidence, not the current challenge level.
+
+## Expected history row (only when allowed)
+
+Use the ledger schema in adaptive-learning.md and the root ARCHITECTURE_STUDY_HISTORY.md. Never store raw question text or learner submissions, or infer evidence from unrelated exercises. The original independent attempt remains intact on a retry. Record grading corrections explicitly and replay transitions; don't append a second independent result.
