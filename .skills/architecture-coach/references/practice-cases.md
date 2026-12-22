@@ -17,7 +17,11 @@ Use these seeds to generate original, internally consistent cases. State any inv
 | CAT-11 | System design | File processing service with large files, strict retention, throughput and user isolation | Capacity, trust boundaries, workflow, SLO; SD1 SD3 SD5 SD6 |
 | CAT-12 | Architecture | Decompose a legacy application under budget and deploy constraints while preserving API compatibility | As-is/to-be views, options, migration and fitness criteria; AR2 AR3 AR4 AR5 |
 
-Add a unique case ID (e.g. AC-YYYYMMDD-001) and increment if already used. Assign difficulty independently of user answer. Select 3–5 relevant competency dimensions and demand evidence for each. Change the specifics of a later variant, not just nouns. Keep exercises original instead of reproducing existing exams. In interview mode, progressively release facts only when asked or at a stated twist.
+Add a unique case ID (e.g. AC-YYYYMMDD-001) and increment if already used. Assign difficulty independently of user answer. Select 3–5 relevant competencies for design cases; for a quiz or short essay, select exactly one primary competency. Use the adaptive-learning.md question format and selection rules. Change the specifics of a later variant, not just nouns. Keep exercises original instead of reproducing existing exams. In interview mode, progressively release facts only when asked or at a stated twist.
+
+## Quiz and short essay variation
+
+Turn any seed into one focused question on a single competency. Use four labeled options for single-choice; use 4–6 for multiple-choice and state the exact selection count. Create original plausible distractors tied to the facts and ensure a unique defensible key before showing the question. In a short essay, ask for one specific decision and supporting reasoning. Make the scenario materially different when revisiting a misconception; don't just shuffle choices. Do not expose the seed's suggested approach or answer prior to the attempt.
 
 ## Case structure
 
