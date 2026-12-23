@@ -73,3 +73,39 @@ These aren't required solutions. Don't penalize a small single-process design fo
 For ADRs use: decision title, status, context/drivers, constraints, alternatives (including doing nothing when plausible), decision, positive and negative consequences, validation plan, revisit triggers. For reviews use: finding, observed evidence, requirement/quality impacted, severity, candidate fix, validation.
 
 Do not provide every possible artifact for a 20-minute drill. Scale scope rather than lowering correctness expectations.
+
+## Full-stack feature and drill bank
+
+Use [fullstack-practice.md](fullstack-practice.md) for phase, layer, stack and method selection. These are mentor-only seeds, not questions or answer keys. The sequence shares a specification; each stage tests new evidence one question at a time. Adapt to level and explicitly requested language; the suggested stacks are not compulsory. All constraints are fictional exercise inputs.
+
+| Seed | Domain | Feature and stack suggestion | DB → BE → API → FE → E2E → infrastructure evidence opportunities |
+|---|---|---|---|
+| FS-01 | logistics | Shipment scan and reconciliation; java-react | Scan identity & order → Java ingestion operation → batch retry outcome → React offline/pending UI → reconnect test → replay metrics & rollout |
+| FS-02 | healthcare | Clinic appointment allocation, no patient data in examples; dotnet-angular | Slot constraint → C# booking service → stale cancellation conflict → Angular refresh/state → simultaneous reservation test → privacy-safe telemetry |
+| FS-03 | fintech | Synthetic internal transfer and reconciliation; java-react | Balanced ledger entries → Java transaction boundary → replay contract → React pending/confirmed status → lost response after commit → recovery checks |
+| FS-04 | ecommerce | Limited stock reservation; node-angular | Inventory index & constraint → TS inventory service → conditional update → Angular cart state → multi-client conflict → safe schema migration |
+| FS-05 | education | Course enrollment/waitlist, old clients supported; python-react | Unique enrollment → Python queue promotion → contract evolution → React loading/status → timeout/race tests → staged rollout |
+| FS-06 | social | Message list with changed visibility; python-react | Access-scoped query → Python authorization boundary → cursor semantics → JavaScript stale fetch handling → revoke access while scrolling → capacity/observability |
+| FS-07 | enterprise | Tenant export and cancellation; dotnet-angular | Job state & tenant index → C# worker → async operation contract → Angular polling/cancellation → crash/restart test → worker rollout |
+| FS-08 | infrastructure | Deployment control with stale workers; node-angular | Versioned desired state → TS controller → conditional config update → Angular status → stale worker/rollback test → readiness & pipeline gates |
+| FS-09 | iot | Equipment telemetry with reconnect; python-react | Query retention → Python bounded ingest → WebSocket/event semantics → React rendering/backpressure → device duplicate/reconnect test → resource limit experiment |
+| FS-10 | fnb | Ticket lifecycle across disconnected stations; dotnet-angular | Order identity → C# domain transition → replay/ordering contract → Angular local pending UI → reconcile outage → staged release/metrics |
+
+Adapt travel/transport cases (e.g. airline seat reservation) to logistics using PostgreSQL + Spring Boot + React; if an explicit domain differs, classify the actual business context. Distinguish latency/load goals from measured results. For all cases choose IDs using the competency map, not the seed label.
+
+| Method drill | Primary layer / candidate IDs | Artifact supplied and evidence requested (mentor only) |
+|---|---|---|
+| SQL concurrency coding | db / SD2 LD2 | Minimal schema and conflicting seat/slot updates; write invariant-preserving SQL and concurrent test; compare isolation assumptions. |
+| SQL slow search debugging | db / SD4 | Synthetic execution plan and query; isolate cost, propose index/query change and verify result equivalence under representative load. |
+| Java service coding | backend / LD1 LD2 SD2 | Service skeleton and conflicting requests; implement bounded operation with transaction ownership and tests. |
+| C# async debugging | backend / SD5 LD4 | Timeout/cancellation trace plus service snippet; diagnose lifecycle and show regression test. |
+| Python refactoring | backend / LD1 LD3 LD4 | Coupled export/reporting function with observed outputs; introduce seam, keep behavior and characterize edge cases. |
+| Node.js TypeScript coding | backend / LD2 SD3 | Request replay and in-flight failure scenario; implement scoped handler and tests. |
+| Angular refactoring | frontend / LD1 LD4 | Coupled component with duplicate subscriptions and behavior requirements; separate concerns safely and test. |
+| React TS debugging | frontend / LD2 SD3 LD4 | Out-of-order requests and stale UI trace; diagnose, propose changed state/effect handling and test. |
+| JavaScript coding | frontend / LD2 SD6 | Message visibility changes during async fetch; implement observable update/error behavior without trusting UI authorization. |
+| API compatibility debugging | api / LD2 LD4 AR4 | Old consumer response captures; identify behavioral mismatch and prove compatible evolution. |
+| End-to-end debugging | e2e / SD2 SD3 SD5 | DB commit and client timeout synthetic trace; reconstruct inconsistency, fix and fault-test across layers. |
+| Safe deployment refactoring | infrastructure / SD5 AR4 AR5 | Sample Docker/CI configuration, migration order and rollout signals; propose minimal safe change and rollback test. |
+
+Use the declared format's timebox and existing rubric, with one primary layer and no new score type. Do not expose mentor-only suggestions before submission.
