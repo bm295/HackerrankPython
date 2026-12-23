@@ -32,6 +32,7 @@ Câu hỏi trên là định hướng, chưa có lời giải. Baseline tháng 1
 | Thiết kế kiểm thử | [T2612-22 — Evidence](evidence/2026-12-20-t2612-22.md) · [Test Plan](experiments/linear-model/test-plan.md) | Hoàn thành 20/12 trước lịch 22/12: 23,5/24 (97,92%); TC01–TC08 và hai ca bổ sung, chưa thực thi test contract |
 | Triển khai mô hình — kiến thức | [T2612-24 — Bài tự luận](evidence/2026-12-21-t2612-24.md) | 21/12 trước lịch 24/12: 14,25/15 lần đầu theo từng ý, 14,75/15 sau phản hồi AI; Hoàn thành 22/12: 20/20 episode, LR/CB so MSE trên Development; bài phân tích 8,5/9, chọn CB; giữ Test đến T2612-28 |
 | Contract và kiểm thử runner | [T2612-25 — Evidence](evidence/2026-12-22-t2612-25.md) | Hoàn thành 22/12 trước lịch 25/12: 77,5/80 bài luyện, AI hỗ trợ kiểm chứng; 15/15 unit test, 4/4 fixture HP loss và ca trace lỗi PASS; giữ Test đến T2612-28 |
+| Chiến thuật A/B và kiểm thử | [T2612-26 — Evidence](evidence/2026-12-23-t2612-26.md) | Hoàn thành 23/12 trước lịch 26/12: 4 episode A/B timeout; chọn B=20 sơ bộ, bài phân tích 9/10; 37/37 test PASS; giữ Test đến T2612-28 |
 | Nguồn | [sources/INDEX.md](sources/INDEX.md) | T2612-19: người học xác nhận hoàn thành Google Linear Regression ngày 18/12/2026 |
 | Câu hỏi mở | `questions/` | Khi cần tách khỏi ghi chú ngắn |
 | Thực nghiệm | [Evaluation Plan](experiments/linear-model/evaluation-plan.md) · [Generator](experiments/linear-model/generate_data.py) · [Kiểm tra dữ liệu](experiments/linear-model/test_data_generation.py) | T2612-21: 300 mẫu; 210/45/45; 3/3 checks pass. Chưa huấn luyện hoặc đánh giá mô hình |

@@ -99,7 +99,7 @@ Theo quyết định 21/12, mọi code mới đặt trong childhoodgame. Từ 24
 
   **Đầu ra:** `learning/experiments/linear-model/test-plan.md`. **Hoàn thành khi:** từng ca kiểm thử gắn với rủi ro cụ thể và có kết quả mong đợi độc lập với code sắp viết, kèm lý do hoặc phép tính cho ít nhất một ca số học và một ca lỗi.
 
-  **Evidence hoàn thành (20/12/2026, trước lịch 22/12) — Learning Completed:** [Bài tự luận](learning/evidence/2026-12-20-t2612-22.md) — **23,5/24 (97,92%)**, chỉ tính câu trả lời hoàn chỉnh; 8 câu về independent oracle, numeric tolerance, validation, configuration, failure atomicity và risk-based testing. Hai ca bổ sung Numerical Testing (MAE=2, MSE=14/3) và Fault Injection (lỗi giữa compute, giữ state) đã review; không cộng điểm. [Test plan](learning/experiments/linear-model/test-plan.md) gồm TC01–TC08, expected độc lập, risk/contract, assertion, ưu tiên và giới hạn. Chưa thực thi test contract, chưa huấn luyện hoặc mở Test holdout; triển khai tại T2612-24/25. Không thay đổi baseline/retention. Practical Application: Optional / Not Started, không ảnh hưởng DoD. Bước kế tiếp T2612-23.
+  **Evidence hoàn thành (20/12/2026, trước lịch 22/12) — Learning Completed:** [Bài tự luận](learning/evidence/2026-12-20-t2612-22.md) — **23,5/24 (97,92%)**, chỉ tính câu trả lời hoàn chỉnh; 8 câu về independent oracle, numeric tolerance, validation, configuration, failure atomicity và risk-based testing. Hai ca bổ sung Numerical Testing (MAE=2, MSE=14/3) và Fault Injection (lỗi giữa compute, giữ state) đã review; không cộng điểm. [Test plan](learning/experiments/linear-model/test-plan.md) gồm TC01–TC08, expected độc lập, risk/contract, assertion, ưu tiên và giới hạn. Chưa thực thi test contract, chưa huấn luyện hoặc mở Test holdout; triển khai tại T2612-24/25. Không thay đổi baseline/retention. Practical Application: các contract/rủi ro tương ứng được vận dụng trong test Bát Giới tại T2612-25/26 (37/37 test tổng hợp PASS ngày 23/12); xem [evidence T2612-26](learning/evidence/2026-12-23-t2612-26.md). Không có PR riêng cho T2612-22. Bước kế tiếp T2612-23.
 
 - [x] **T2612-23 · 23/12 — Kết nối hai trục và rà soát tuần.**
 
@@ -127,7 +127,7 @@ Theo quyết định 21/12, mọi code mới đặt trong childhoodgame. Từ 24
   - [x] Fit Linear Regression và Constant Baseline trên Train, đánh giá Development. MSE Train: LR 2.818,21 / CB 5.344,24; MSE Development: LR 11.786,55 / CB 7.719,56. Chọn Constant Baseline (298,57 HP loss dự đoán). Test chưa đánh giá.
   - [x] Trả lời ba câu phân tích kết quả: **8,5/9 (94,44%)**; phân biệt đúng dấu hiệu overfitting và kết luận, chọn CB theo MSE Development. Chi tiết bài gốc, cách chấm và giới hạn tại [evidence T2612-24](learning/evidence/2026-12-21-t2612-24.md). Ollama review hoàn thành nhưng diễn giải kém, người học đã giải thích kết quả qua bài trả lời gửi trong chat.
 
-  Code: `childhoodgame/game_bot_agent/collect_bajie_ollama.py`, `validate_bajie_dataset.py`, `train_bajie_regression.py`. Run: `childhoodgame/analysis/bajie-ollama-collection-20261221-221530-904657/` (`validation_report.json`, `regression_report.json`). Unit test collector/Ollama 8/8, hồi quy 3/3 theo các lượt kiểm tra. Code AI hỗ trợ, người học chạy local; mức trợ giúp khi soạn bài phân tích chưa được xác nhận. Đạt DoD học tập, giữ Test đến T2612-28. Practical Application: In Progress (chưa có evidence PR merge). Tiếp theo T2612-25.
+  Code: `childhoodgame/game_bot_agent/collect_bajie_ollama.py`, `validate_bajie_dataset.py`, `train_bajie_regression.py`. Run: `childhoodgame/analysis/bajie-ollama-collection-20261221-221530-904657/` (`validation_report.json`, `regression_report.json`). Unit test collector/Ollama 8/8, hồi quy 3/3 theo các lượt kiểm tra. Code AI hỗ trợ, người học chạy local; mức trợ giúp khi soạn bài phân tích chưa được xác nhận. Đạt DoD học tập, giữ Test đến T2612-28. Practical Application: Completed (tích hợp trực tiếp trên origin/master ([4e98218](https://github.com/bm295/childhoodgame/commit/4e98218216e5a867749d17b4ae6ac19b339e6102), kiểm tra 23/12)); không có PR hồi quy/A/B đang mở, không có PR merge riêng. Đã hoàn thành phần tích hợp, chưa xác minh CI. Tiếp theo T2612-25.
 
 - [x] **T2612-25 · 25/12 — Contract và kiểm thử runner local.**
 
@@ -144,7 +144,7 @@ Theo quyết định 21/12, mọi code mới đặt trong childhoodgame. Từ 24
 
   **Hoàn thành (22/12/2026, trước lịch 25/12) — Learning Completed:** 8 bài luyện **77,5/80 (96,875%)**, AI phản hồi xen kẽ; mức trợ giúp khi soạn bài chưa xác nhận. Đã giải thích contract HP loss/timeout, integrity, baseline/MSE, rank và leakage. 15/15 unit test, 4/4 fixture HP loss PASS; fixture trace lỗi bị từ chối và state kiểm tra được bảo toàn; oracle baseline và input lỗi đạt expected. [Evidence T2612-25](learning/evidence/2026-12-22-t2612-25.md) ghi phạm vi đã chạy/đọc và giới hạn. Bài Ollama là tình huống giả định, đối chiếu report thật do AI hỗ trợ. Giữ Test đến T2612-28. Practical Application: phần thực hành tùy chọn chuyển sang T2612-26 theo quyết định 22/12. Tiếp theo T2612-26.
 
-- [ ] **T2612-26 · 26/12 — Thử chiến thuật và đo tác động.**
+- [x] **T2612-26 · 26/12 — Thử chiến thuật và đo tác động.**
 
   Chọn một biến policy (khoảng cách, thời điểm né hoặc cách phản công) từ code và telemetry; dùng evolutionary search hoặc cấu hình local có sẵn để thử A/B trên Development cùng checkpoint. Dự đoán trước khi chạy; giữ cùng binary/source, checkpoint, timeout và điều kiện chạy, ghi số lượt mỗi nhóm và seed nếu có. Không dùng Test để tuning. Phụ thuộc: T2612-24, T2612-25. Liên kết: PU-02, P28-01/03.
 
@@ -157,8 +157,10 @@ Theo quyết định 21/12, mọi code mới đặt trong childhoodgame. Từ 24
   **Practical Application tùy chọn chuyển từ 25/12 (22/12):**
 
   - [x] AI bổ sung `childhoodgame/game_bot_agent/test_bajie_contracts.py` để chạy offline, kiểm thử hồi sinh/HP loss, trace sai, CSV lệch metadata, trace trùng giữa Train/Development giả lập, input lỗi, publish CSV thất bại và resume episode sau lỗi publish. 7/7 test mới PASS, chỉ dùng fixture tạm; ca rank thiếu và giữ Test có test hồi quy sẵn.
-  - [x] AI cung cấp `childhoodgame/game_bot_agent/compare_bajie_policies.py` để kiểm tra snapshot, tạo kế hoạch A/B một tham số, chạy AB/BA cùng checkpoint và timeout, ghi CSV và `comparison.json`, resume theo cấu hình đã lưu. Preflight snapshot T2612-24 PASS; A/B giả lập và resume PASS; chưa chạy gameplay thật.
-  - [ ] Nếu chọn thực hành: chạy thêm test hồi quy/collector sẵn có, chọn tham số và tự ghi giả thuyết; chạy A/B local với `--run`, review báo cáo và giới hạn; giữ Test đến T2612-28. Không cần Ollama cho hai script này. Ví dụ `BAJIE_SUCTION` 19 → 20 là cấu hình minh họa, cần chốt giả thuyết trước khi chạy. Với 2 cặp, 4 episode × timeout 120 giây; cần DOSBox có focus, cộng thời gian khởi động. Không có seed gameplay do runner chưa hỗ trợ.
+  - [x] AI cung cấp `childhoodgame/game_bot_agent/compare_bajie_policies.py` để kiểm tra snapshot, tạo kế hoạch A/B một tham số, chạy AB/BA cùng checkpoint và timeout, ghi CSV và `comparison.json`, resume theo cấu hình đã lưu. Preflight snapshot T2612-24 PASS; A/B giả lập và resume PASS; đã chạy gameplay thật 23/12 (4 episode).
+  - [x] Đã chạy test hồi quy/collector, chọn BAJIE_SUCTION 19 → 20, ghi giả thuyết; chạy A/B local với `--run`, review báo cáo và giới hạn; giữ Test đến T2612-28. Không cần Ollama cho hai script này. Ví dụ `BAJIE_SUCTION` 19 → 20 là cấu hình minh họa, cần chốt giả thuyết trước khi chạy. Với 2 cặp, 4 episode × timeout 120 giây; cần DOSBox có focus, cộng thời gian khởi động. Không có seed gameplay do runner chưa hỗ trợ.
+
+  - [x] Bổ sung 4 test checkpoint state/metadata, binary/source hash sai, 8 test runner timeout/thiếu hoặc mâu thuẫn boss proof; sửa điều kiện kết thúc runner. 19/19 test contract và 37/37 test tổng hợp PASS ngày 23/12. Dùng fixture tạm, chưa commit/push thay đổi mới.
 
   Lệnh PowerShell từ `D:/Code/childhoodgame`:
 
@@ -170,6 +172,8 @@ Theo quyết định 21/12, mọi code mới đặt trong childhoodgame. Từ 24
   Lệnh thứ hai mặc định chỉ kiểm tra và in kế hoạch. Sau khi chốt giả thuyết, thêm `--run` để chơi thật; resume bằng `--resume "analysis/bajie-ab-<timestamp>" --run`.
 
   **Đầu ra:** thiết kế A/B, metric/expected và kết luận có căn cứ; nếu chọn thực hành, lưu cấu hình và kết quả trong childhoodgame. Phân biệt giả thuyết và quan sát thực; ghi phần chưa chạy nếu chỉ hoàn thành học tập. Practical Application tùy chọn.
+
+  **Hoàn thành (23/12/2026, trước lịch 26/12) — Learning Completed:** A/B 2 cặp AB/BA, cùng snapshot và timeout 120s; cả 4 episode timeout; A → B: HP boss 192,5 → 177,5 (−7,8%), HP loss 462 → 289 (−37,4%), deaths 4,5 → 2,5 (−44,4%), captures 0,5 → 2 (+300%, bất lợi), win rate 0% cả hai. Người học phân tích 3 câu **9/10**, chọn B=20 làm ứng viên, đã ghi phản hồi về captures và cỡ mẫu. Kiểm tra lại snapshot/trace/CSV/complete.json/HP loss/timeout PASS. [Evidence T2612-26](learning/evidence/2026-12-23-t2612-26.md). Practical Application: script A/B và hồi quy đã tích hợp trực tiếp master 4e98218; run thực tế hoàn thành; test/sửa runner bổ sung đã kiểm chứng local (37/37), chưa commit/push/CI. T2612-25 chuyển thực hành sang đây đã hoàn thành phần kiểm thử. Giữ 3 Test đến T2612-28. Tiếp theo T2612-27.
 
 - [ ] **T2612-27 · 27/12 — Ollama đọc code và đề xuất Rust diff.**
 
