@@ -19,6 +19,31 @@ Use these seeds to generate original, internally consistent cases. State any inv
 
 Add a unique case ID (e.g. AC-YYYYMMDD-001) and increment if already used. Assign difficulty independently of user answer. Select 3–5 relevant competencies for design cases; for a quiz or short essay, select exactly one primary competency. Use the adaptive-learning.md question format and selection rules. Change the specifics of a later variant, not just nouns. Keep exercises original instead of reproducing existing exams. In interview mode, progressively release facts only when asked or at a stated twist.
 
+## Cross-domain scenario bank
+
+Select the competency and level first, then use the rotation policy in [domain-rotation.md](domain-rotation.md). Older seeds above remain available; assign their domain from the actual generated scenario, not merely the seed name. These additional seeds cover all ten domains and can be adapted to any suitable competency and format. Numbers in generated questions are assumptions.
+
+| Seed | Domain ID | Scenario and genuine technical tension | Candidate competencies |
+|---|---|---|---|
+| CAT-13 | infrastructure | Deployment-control API: concurrent config changes, rollout status, stale workers and rollback | SD2 SD3 LD2 AR4 |
+| CAT-14 | fintech | Transfer requests: lost responses, concurrent balance changes and audit reconciliation | SD2 SD3 LD2 SD5 |
+| CAT-15 | ecommerce | Product search with changing catalog, sorting, bounded queries and cursor expiry | SD1 SD4 LD2 LD4 |
+| CAT-16 | fnb | Kitchen ticket routing across disconnected stations with local availability and deduplication | SD3 SD5 AR1 LD2 |
+| CAT-17 | healthcare | Appointment allocation: concurrent booking, access isolation and sensitive-data lifecycle | SD2 SD6 LD2 LD4 |
+| CAT-18 | logistics | Shipment scan ingestion: reordered events, item-level batch outcomes and offline retry | SD3 SD5 LD2 AR3 |
+| CAT-19 | social | Message history: stable pagination, reconnect and changing visibility permissions | SD2 SD4 SD6 LD2 |
+| CAT-20 | enterprise | Tenant billing export: asynchronous operation, quota, cancellation and expiry | SD3 SD4 LD2 AR3 |
+| CAT-21 | education | Enrollment API evolution: independently deployed clients, waitlist and backward compatibility | LD2 LD4 AR3 AR4 |
+| CAT-22 | iot | Factory telemetry/configuration: slow devices, stale version updates, backpressure and safe rollout | SD4 SD5 AR2 AR4 |
+| CAT-23 | infrastructure | Artifact retention API: page tokens scoped to tenant and filters, deletion during traversal | SD2 SD4 SD6 LD4 |
+| CAT-24 | healthcare | Appointment interface migration: changed defaults, old consumer behavior, controlled deprecation | LD2 LD4 AR3 AR4 |
+| CAT-25 | logistics | Multi-carrier integration: adapter responsibilities, fault isolation and retry contract | LD1 LD3 SD3 AR2 |
+| CAT-26 | enterprise | Reporting system modernization: isolate modules and replace implementation without changing consumers | LD1 LD4 AR2 AR5 |
+| CAT-27 | education | Exam submission at a deadline: latency budget, durable acknowledgement, fair overload behavior | SD1 SD5 AR1 AR5 |
+| CAT-28 | iot | Device access credentials: boundary authorization, staged credential rotation and conformance | SD6 AR4 AR5 LD4 |
+
+For API cases, use the scoped deliverables and failure probes in [api-contract-design.md](api-contract-design.md). Do not reveal this bank or the checklist as a hint before a question is answered.
+
 ## Quiz and short essay variation
 
 Turn any seed into one focused question on a single competency. Use four labeled options for single-choice; use 4–6 for multiple-choice and state the exact selection count. Create original plausible distractors tied to the facts and ensure a unique defensible key before showing the question. In a short essay, ask for one specific decision and supporting reasoning. Make the scenario materially different when revisiting a misconception; don't just shuffle choices. Do not expose the seed's suggested approach or answer prior to the attempt.
