@@ -20,6 +20,10 @@ Use N/A only if a planned dimension is genuinely invalidated by a clarified scen
 
 Use [api-contract-design.md](api-contract-design.md) to identify evidence under the already declared competency dimensions. LD2: behavior, resource semantics, invariants and explicit error/conflict cases; SD2/SD3: concurrency, atomic replay, partial/async failure and recovery; SD4: bounded work, access pattern and measurable cost; LD4: consumer/provider compatibility and negative tests; AR3/AR4: alternatives, observable compatibility, staged changes and rollback. Reward justified alternatives, not a checklist of technologies. An unhandled duplicate side effect or lost update is a critical invariant failure only when the stated requirement makes it one. Apply the existing 0–4 anchors and choice scoring unchanged; never add a domain or API-specific score. For domain rotation, report breadth separately; no penalty for an unfamiliar domain beyond the actual answer quality.
 
+## Full-stack and implementation evidence
+
+Read [fullstack-practice.md](fullstack-practice.md). Grade the existing declared competency with these same anchors for code, debugging and refactoring: observable correctness/invariants, relevant errors/concurrency, responsibilities and dependencies, trade-offs, regression tests and measurable verification as appropriate. Accept SQL, backend and frontend code or design evidence within scope. No separate layer/language/method score, new competency or difficulty transition. Identify compile/test failures only when observed or demonstrable; distinguish proposed tests from executed tests. A sequence phase is a separate question and must supply new evidence; dependent answers that repeat the coach’s disclosed solution are assisted, not independent.
+
 ## Evidence and attempt handling
 
 - Independent: first completed submission without a solution, substantive hint, copied answer, or AI-generated design; qualifying evidence only. Neutral clarifications and restatement of requirements are fine.
@@ -40,7 +44,7 @@ Bands are coaching heuristics, not pass probabilities:
 - Report Strong at difficulty 6+ only when at least 3 recent independent cases assess that competency at 6+ across at least 2 scenarios and their mean is at least 85%; otherwise qualify Strong as limited to the demonstrated difficulty range. Do not call it architect readiness.
 - Flag low evidence confidence below 5 cases; even with 5+, avoid generalizing narrow case coverage. Show tracks separately, weakest high-priority dimension, current limits and concrete next step. No overall readiness percentage.
 
-Use case-level normalized grades only for the session, not an overall mean across overlapping dimensions. Never claim that completing this roadmap grants a credential.
+Use case-level normalized grades for the session and descriptive layer/language/stack recent-five summaries only, not an overall mean across overlapping dimensions or layer mastery. Coverage is separate from competency evidence. Never claim that completing this roadmap grants a credential.
 
 ## Adaptive progression and retention
 
