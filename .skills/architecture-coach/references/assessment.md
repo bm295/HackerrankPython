@@ -24,6 +24,10 @@ Use [api-contract-design.md](api-contract-design.md) to identify evidence under 
 
 Read [fullstack-practice.md](fullstack-practice.md). Grade the existing declared competency with these same anchors for code, debugging and refactoring: observable correctness/invariants, relevant errors/concurrency, responsibilities and dependencies, trade-offs, regression tests and measurable verification as appropriate. Accept SQL, backend and frontend code or design evidence within scope. No separate layer/language/method score, new competency or difficulty transition. Identify compile/test failures only when observed or demonstrable; distinguish proposed tests from executed tests. A sequence phase is a separate question and must supply new evidence; dependent answers that repeat the coach’s disclosed solution are assisted, not independent.
 
+## Database engineering evidence
+
+Use [database-engineering.md](database-engineering.md) for DB topic-specific evidence and version-appropriate artifacts. Score the declared existing competency only: diagnosis supported by plan/metrics, invariant and transaction correctness, migration compatibility/recovery, read/write trade-offs and measurable verification as relevant. Numerical estimates and simulated plans are not measured performance; distinguish actual tests from proposed ones. Topic/engine descriptive progress must not affect difficulty or independence.
+
 ## Evidence and attempt handling
 
 - Independent: first completed submission without a solution, substantive hint, copied answer, or AI-generated design; qualifying evidence only. Neutral clarifications and restatement of requirements are fine.
