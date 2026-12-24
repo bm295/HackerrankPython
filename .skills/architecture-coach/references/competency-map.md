@@ -45,7 +45,7 @@ Increase difficulty by adding one meaningful constraint or failure, more plausib
 
 ## Cross-domain application
 
-Use [fullstack-practice.md](fullstack-practice.md) to connect the same IDs to DB, backend, frontend, API, end-to-end and infrastructure evidence, language rotation, code and production failure cases. No new competency IDs or tracks. In the 12-week roadmap, turn weeks 3–4 into a small DB/BE/API/FE vertical slice when useful and weeks 11–12 into a tested fullstack capstone. Use [domain-rotation.md](domain-rotation.md) to exercise each existing competency in unfamiliar business contexts. The domain is a scenario property, not an additional competency or level. Use [api-contract-design.md](api-contract-design.md) for API difficulty calibration by competency, not as a new track.
+Use [fullstack-practice.md](fullstack-practice.md) to connect the same IDs to DB, backend, frontend, API, end-to-end and infrastructure evidence, language rotation, code and production failure cases. No new competency IDs or tracks. For primary DB layer use [database-engineering.md](database-engineering.md) to specialize topics and engine-specific evidence within the same IDs. In the 12-week roadmap, turn weeks 3–4 into a small DB/BE/API/FE vertical slice when useful and weeks 11–12 into a tested fullstack capstone. Use [domain-rotation.md](domain-rotation.md) to exercise each existing competency in unfamiliar business contexts. The domain is a scenario property, not an additional competency or level. Use [api-contract-design.md](api-contract-design.md) for API difficulty calibration by competency, not as a new track.
 
 ## Concept and design sources
 
