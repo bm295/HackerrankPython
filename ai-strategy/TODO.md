@@ -175,25 +175,31 @@ Theo quyết định 21/12, mọi code mới đặt trong childhoodgame. Từ 24
 
   **Hoàn thành (23/12/2026, trước lịch 26/12) — Learning Completed:** A/B 2 cặp AB/BA, cùng snapshot và timeout 120s; cả 4 episode timeout; A → B: HP boss 192,5 → 177,5 (−7,8%), HP loss 462 → 289 (−37,4%), deaths 4,5 → 2,5 (−44,4%), captures 0,5 → 2 (+300%, bất lợi), win rate 0% cả hai. Người học phân tích 3 câu **9/10**, chọn B=20 làm ứng viên, đã ghi phản hồi về captures và cỡ mẫu. Kiểm tra lại snapshot/trace/CSV/complete.json/HP loss/timeout PASS. [Evidence T2612-26](learning/evidence/2026-12-23-t2612-26.md). Practical Application: script A/B và hồi quy đã tích hợp trực tiếp master 4e98218; run thực tế hoàn thành; test/sửa runner bổ sung đã kiểm chứng local (37/37), chưa commit/push/CI. T2612-25 chuyển thực hành sang đây đã hoàn thành phần kiểm thử. Giữ 3 Test đến T2612-28. Tiếp theo T2612-27.
 
-- [ ] **T2612-27 · 27/12 — Ollama đọc code và đề xuất Rust diff.**
+- [x] **T2612-27 · 27/12 — Ollama đọc code và đề xuất Rust diff.**
 
   Kiểm tra Ollama local, snapshot source Bát Giới và phần Ngộ Không liên quan, cung cấp telemetry development. Thử yêu cầu JSON có evidence ID, file/symbol, Rust diff và cách kiểm chứng, hoặc insufficient_evidence; tự review một lỗi/giới hạn bằng code. Chưa cần tự động apply/train ở pilot này. Phụ thuộc: T2612-25, T2612-26. Liên kết: PA-07/08, P28-02/04.
 
   **Đầu ra:** response Ollama, diff ứng viên nếu có và review có căn cứ. Hoàn thành khi xác minh schema, source và evidence; ghi rõ trường hợp chưa tạo patch hợp lệ. Vòng sửa tự động tiếp tục Q1.
 
-- [ ] **T2612-28 · 28/12 — Đánh giá pilot và tái lập.**
+  **24/12/2026 — T2612-27 đã được chấp nhận với hỗ trợ của AI.** Người học chạy Ollama local (llama3.2:3b) trên snapshot Bát Giới, phần Ngộ Không liên quan và 3 lượt development. Codex kiểm tra JSON, đối chiếu mã nguồn và bằng chứng, viết cả hai bản review theo yêu cầu. Ba ID hợp lệ nhưng Ollama ghi sai BAJIE_SUCTION ở 2 lượt, thiếu đường dẫn đầy đủ và trả về proposal với rust_diff = null. Chưa có patch hợp lệ. T2612-28 đánh giá baseline. Learning Completed ngày 24/12/2026. Sau khi Codex gợi ý câu hỏi, đoạn mã và ví dụ up, người học gửi bài review nhận định thứ nhất trong verification, chỉ ra thiếu đầu vào và hành động mong đợi, đối chiếu hai nhánh up/down ở dòng 117–127. [Bài người học gửi](../../childhoodgame/analysis/T2612-27-20261224-223528/review-independent.md) [Phản hồi Ollama](../../childhoodgame/analysis/T2612-27-20261224-223528/ollama-response.json) · [Review](../../childhoodgame/analysis/T2612-27-20261224-223528/review.md) · [Đối chiếu hai nhánh](../../childhoodgame/analysis/T2612-27-20261224-223528/review-self.md)
+
+- [x] **T2612-28 · 28/12 — Đánh giá pilot và tái lập.**
 
   Đóng băng cấu hình LR/baseline và ứng viên gameplay trước khi mở holdout, chạy đánh giá một lần cùng điều kiện; ghi MSE, kết quả qua encounter, HP/time, lỗi và giới hạn. Lưu README/lệnh chạy, phiên bản, checkpoint, seed và kết quả trong childhoodgame. Nếu patch chưa hợp lệ, đánh giá baseline và ghi blocker rõ. Phụ thuộc: T2612-25/26/27. Liên kết: PA-01/04/07/08, P28-01/02.
 
   **Hoàn thành khi:** pilot chạy lại được, có số đo holdout và quyết định kế tiếp dựa trên evidence.
 
-- [ ] **T2612-29 · 29/12 — Kiểm tra sớm khả năng vận dụng kiến thức AI.**
+  **Hoàn thành (24/12/2026, trước lịch 28/12) — Learning Completed.** Người học chốt cấu hình LR, CB và A/B, lưu SHA-256 rồi chạy đánh giá một lần trên 3 lượt test. Codex viết script, đối chiếu kết quả development và tổng hợp README. MSE dự đoán HP mất trên test là 115.850,56 với LR và 18.258,80 với CB. Giữ CB làm baseline theo lựa chọn trên development. Cả 3 lượt hết giờ sau khoảng 120 giây, không thắng boss. Không lượt nào khớp đầy đủ A hoặc B nên chưa xác nhận được hiệu quả của BAJIE_SUCTION=20. T2612-27 chưa có patch Rust hợp lệ. Nếu kiểm chứng A/B tiếp, dùng lượt gameplay mới cùng checkpoint và thời hạn. Tiếp theo T2612-29. [README và cách tái lập](../../childhoodgame/analysis/T2612-28-20261224-232900/README.md) · [Kết quả test](../../childhoodgame/analysis/T2612-28-20261224-232900/test-results.json)
+
+- [x] **T2612-29 · 29/12 — Kiểm tra sớm khả năng vận dụng kiến thức AI.**
 
   Tự giải một bài mới về loss, chia tập hoặc leakage từ episode gameplay; giải thích vì sao một kết quả tốt chưa đủ chứng minh mô hình tốt. Đối chiếu sau khi lưu bài gốc. Đây là bài vận dụng sớm, chưa phải retention sau 2–4 tuần. Phụ thuộc: T2612-28. Liên kết: P28-01/03/04.
 
   **Đầu ra:** `learning/evidence/2026-12-29-ai-transfer.md`. **Hoàn thành khi:** có bài làm độc lập, phần đối chiếu và nhận xét tiến bộ/điểm còn yếu so với baseline cùng giới hạn so sánh.
 
-- [ ] **T2612-30 · 30/12 — Kiểm tra sớm khả năng thiết kế và debug.**
+  **Hoàn thành (24/12/2026, trước lịch 29/12) — Learning Completed.** Người học giải thích vì sao dùng lại 3 lượt test để chỉnh LR làm sai lệch đánh giá và đề xuất so sánh LR/CB trên cùng tập mới sau khi chốt mô hình. Codex đưa đề, in lại số liệu và đối chiếu sau khi lưu bài gốc. So với baseline AI3, bài này giải thích được cơ chế khiến MSE giảm trên dữ liệu đã xem nhưng sai số trên lượt mới có thể tăng. Cần củng cố cách chọn tập đại diện. Hai tình huống khác nhau, chưa đo retention. [Bài gốc và đối chiếu](learning/evidence/2026-12-29-ai-transfer.md). Tiếp theo T2612-30.
+
+- [x] **T2612-30 · 30/12 — Kiểm tra sớm khả năng thiết kế và debug.**
 
   Tự xử lý một yêu cầu validation hoặc đường lỗi mới trong runner childhoodgame, nêu phương án và test trước khi nhận trợ giúp.
 
@@ -201,18 +207,35 @@ Theo quyết định 21/12, mọi code mới đặt trong childhoodgame. Từ 24
 
   Phụ thuộc: T2612-28. Liên kết: P28-02/03/04, PA-08.
 
+  **Hoàn thành (24/12/2026, trước lịch 30/12) — Learning Completed.** Người học tự mô tả KeyError, đề xuất contract ValueError kèm gợi ý tên đúng và viết test kiểm tra thông báo cùng việc chưa đọc dữ liệu. Codex xác nhận từng phần, lưu bài gốc, sửa lỗi cú pháp test, chuyển sang unittest và bổ sung validation trong plan(). Tái hiện lỗi trước sửa, sau sửa 33/33 test local đạt. Kết quả kỹ thuật có AI hỗ trợ. [Bài gốc và kiểm chứng](learning/evidence/2026-12-30-software-transfer.md). Tiếp theo T2612-31.
+
 - [ ] **T2612-31 · 31/12 — Tổng kết tháng và lập kế hoạch tháng 1.**
 
-  Tổng kết hai trục, evidence, thời gian và mức trợ giúp; chọn encounter ưu tiên tháng 1, chốt gate và ngân sách vòng lặp Ollama local, lịch retention và đối chiếu kế hoạch 2027.
+  **Tiến độ 24/12/2026.** Đã hoàn thành sớm bài AI ngày 25/12 và phần tự đánh giá AI3, SW3 của phiên 1. [Review tháng](learning/reviews/2026-12.md) ghi kết quả, điểm cần củng cố và đề xuất kiểm chứng PR27-01. Còn các buổi 26–30/12, cập nhật lịch ôn theo ngày học thực tế và phiên 2. Tiếp theo chạy lại development theo README T2612-28.
 
-  **Đầu ra:** `learning/reviews/2026-12.md` và chỉ mục cập nhật. **Hoàn thành khi:** có nhận xét có evidence, việc chưa xong có ngày mới và lịch ôn trễ.
+  **Điều chỉnh ngày 24/12/2026.** T2612-30 đã xong sớm. Dùng 7 ngày còn lại cho T2612-31, ưu tiên boss hồ lô. Từ 25 đến 30/12 dành 45 phút/ngày, ngày 31/12 chia hai phiên 45 phút. Tổng 6 giờ, chia đều AI và kỹ thuật phần mềm. Ghi thời gian thực tế và mức trợ giúp. Lưu bài tự làm trước khi đối chiếu với AI.
+
+  | Ngày | Việc thực hiện | Bằng chứng cần lưu |
+  | --- | --- | --- |
+  | 25/12 · AI | Hoàn thành sớm 24/12. Chọn tỷ lệ hạ boss trong 120 giây, giải thích vai trò của HP mất và đề xuất 10 cặp A/B. | [Bài gốc, đối chiếu và điểm cần củng cố](learning/evidence/2026-12-25-t2612-31-ai.md) |
+  | 26/12 · SE | Từ README T2612-28, chạy lại bước development trong phiên PowerShell mới. Kiểm tra phiên bản, hash, checkpoint và kết quả. Tự giải thích một ca lỗi runner. | Lệnh, kết quả, sai khác nếu có và cách xử lý. Giữ nguyên kết quả test đã chấm. |
+  | 27/12 · AI | Dùng telemetry development và 4 lượt A/B ngày 23/12. Liệt kê thời điểm bị bắt, khoảng cách và trạng thái boss ngay trước đó nếu trace có đủ trường. | Bảng theo lượt và ID trace. Ghi trường thiếu, phân biệt quan sát với giả thuyết. |
+  | 28/12 · SE | Đối chiếu một lần bị bắt với nhánh quyết định trong Rust. Tự thiết kế ca kiểm thử quanh ngưỡng khoảng cách ngang 125 và hành động 64. | Dòng code, đầu vào, hành động mong đợi, kết quả test hoặc lý do chưa tái hiện được. |
+  | 29/12 · AI | Đọc lại sai số LR theo lượt từ báo cáo đã lưu. Giải thích dự đoán HP mất âm và thiết kế đợt A/B mới. Chốt chỉ số, số lượt, cách xử lý timeout và điều kiện dừng trước khi chạy. | Kế hoạch so sánh với CB cho dự đoán và A/B cho gameplay. Ghi rõ dữ liệu nào đã dùng để chọn ứng viên. |
+  | 30/12 · SE | Tự làm một ca lỗi mới về dữ liệu hoặc resume. Kiểm tra cách runner từ chối đầu vào sai và giữ lại kết quả hợp lệ. Rà soát thay đổi cục bộ của T2612-30. | Bài gốc, test trước/sau, trạng thái Git và mức trợ giúp. |
+  | 31/12 · AI | Phiên 1. Tổng kết bài độc lập, đối chiếu baseline, chọn một lỗ hổng mỗi trục. Chốt câu hỏi kiểm chứng tháng 1 và lịch ôn trễ theo ngày học thực tế. | Bảng kết quả, giới hạn và tiêu chí tiến bộ cho PR27-01. |
+  | 31/12 · SE | Phiên 2. Tổng kết evidence, thời gian và mức trợ giúp. Chốt checkpoint, ngân sách Ollama, điều kiện giữ hoặc loại ứng viên, cách hoàn nguyên. Cập nhật chỉ mục. | Review tháng và kế hoạch tháng 1 có người thực hiện, ngày kiểm tra và việc còn thiếu. |
+
+  **Đầu ra:** [review tháng](learning/reviews/2026-12.md) và [chỉ mục](learning/INDEX.md). Hoàn thành khi có nhận xét dựa trên bằng chứng, kế hoạch kiểm chứng boss hồ lô, lịch ôn trễ và ngày mới cho việc còn thiếu. Lưu code và dữ liệu chạy trong childhoodgame. Ghi riêng kết quả có AI hỗ trợ.
+
+  **Mốc thực nghiệm đề xuất để chốt ngày 31/12.** Giữ A với suction 19 làm mốc và B với 20 làm ứng viên. Cả 4 lượt cũ đều hết giờ, số lần bị bắt trung bình tăng từ 0,5 lên 2. Ưu tiên tỷ lệ thắng trong 120 giây, sau đó xét HP boss còn lại, số lần bị bắt, HP mất và số lần chết. Chốt mức chấp nhận cho từng chỉ số trước khi chạy. Nếu chưa đủ bằng chứng, giữ A và ghi rõ điều cần đo tiếp. [Kết quả A/B](learning/evidence/2026-12-23-t2612-26.md) · [Kế hoạch 2027](TODO_2027.md).
 
   Phụ thuộc: T2612-29, T2612-30. Liên kết: PA-03/05/07/08, PR27-01.
 
 ### Học bổ sung 16–18/12
 
 - [x] **Coursera — Supervised Machine Learning: Regression and Classification (Andrew Ng)**: người học báo cáo hoàn thành, 9,31 giờ. [Evidence và nhận xét](learning/evidence/2026-12-18-andrew-ng.md). Không thay thế bài độc lập hoặc đầu ra của T2612-19–28.
-- [ ] Kiểm tra lại bằng câu hỏi mới, không gợi ý; ghi riêng kết quả sau học (chưa nâng điểm baseline).
+- [x] Kiểm tra lại theo lịch 25/12 trong T2612-31 bằng câu hỏi mới, không gợi ý. [Kết quả sau học ngày 24/12](learning/evidence/2026-12-25-t2612-31-ai.md) được ghi riêng, giữ nguyên điểm baseline.
 - Ưu tiên củng cố metric, chia tập, xử lý dữ liệu thiếu, model versioning và khả năng tái lập trong các task kế tiếp.
 
 ## 4. Tiêu chí kết thúc tháng
@@ -239,7 +262,7 @@ Mốc retention là đề xuất. Nếu nội dung được học hoặc ôn l�
 
 ## 6. Hướng bổ sung vào lộ trình 2027 (PA-07/08)
 
-Đây là các nội dung đề xuất lồng vào ID hiện có của chiến lược 1.2.0, không phải task mới đã cam kết. Chốt task chi tiết theo evidence của PR27-01 và khối lượng từng quý; người học là owner, ưu tiên tài nguyên sẵn có.
+Các mốc kiểm chứng đã được đưa vào ID hiện có trong TODO_2027.md. Chốt phạm vi theo evidence của PR27-01 và khối lượng từng quý. Người học chủ trì và ưu tiên tài nguyên sẵn có.
 
 | Thời gian / ID | Năng lực ưu tiên | Đầu ra và điều kiện kiểm chứng |
 | --- | --- | --- |

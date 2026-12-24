@@ -38,6 +38,9 @@ Câu hỏi trên là định hướng, chưa có lời giải. Baseline tháng 1
 | Thực nghiệm | [Evaluation Plan](experiments/linear-model/evaluation-plan.md) · [Generator](experiments/linear-model/generate_data.py) · [Kiểm tra dữ liệu](experiments/linear-model/test_data_generation.py) | T2612-21: 300 mẫu; 210/45/45; 3/3 checks pass. Chưa huấn luyện hoặc đánh giá mô hình |
 | Dự án | [West Bát Giới — AI local](../BAJIE_LOCAL_AI_LEARNING.md) | Bắt đầu task coding 24/12; mọi code mới, test và dữ liệu thực nghiệm tại childhoodgame; evidence học tập liên kết tại đây |
 | Rà soát | [T2612-23 — Kết nối hai trục và rà soát tuần](reviews/2026-12-23.md) | Hoàn thành 21/12 trước lịch 23/12: bài ôn 5/5 (100%), độ khó 3/10; phạm vi thực nghiệm giữ nguyên |
+| AI | [T2612-29 — Đánh giá trên lượt chơi mới](evidence/2026-12-29-ai-transfer.md) | Hoàn thành 24/12. Giải thích sai lệch khi dùng lại test để chỉnh LR. |
+| Phần mềm | [T2612-30 — Kiểm tra tên tham số](evidence/2026-12-30-software-transfer.md) | Hoàn thành 24/12. Bài gốc và kết quả 33 test sau khi Codex hỗ trợ sửa. |
+| Rà soát | [T2612-31 — Tổng kết tháng 12](reviews/2026-12.md) | Đang thực hiện. Đã tự đánh giá AI3, SW3 và làm [bài AI ngày 25/12](evidence/2026-12-25-t2612-31-ai.md). Tiếp theo tái lập development. |
 
 ## Quy trình một phiên học
 
