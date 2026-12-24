@@ -7,7 +7,7 @@ The aim is architectural reasoning backed by code, not syntax memorization. This
 | Command (also accept natural language) | Scope |
 |---|---|
 | architecture fullstack [stack/domain] | Begin/resume one vertical feature, DB → BE → API → FE → E2E → infrastructure; one question per turn |
-| architecture db [sql/postgresql/sqlserver] | db |
+| architecture db [topic] [sql/postgresql/sqlserver] | db; use [database-engineering.md](database-engineering.md) for topic/engine rotation, commands and progress |
 | architecture backend [java/csharp/python/typescript] | backend |
 | architecture frontend [angular/react/typescript/javascript] | frontend |
 | architecture api | api |
@@ -22,7 +22,7 @@ A command without a layer uses adaptive selection; explicit layer/language/frame
 
 ## Layer selection and taxonomy
 
-Choose competency, difficulty and question format using adaptive-learning.md first (restrict IDs to compatible scope only when explicitly requested). Then select domain with domain-rotation.md. Then choose a feasible primary layer and stack. A layer is the **primary evidence target**; an API with SQL code may still be api, not both. Map secondary evidence to declared existing competencies, not extra layer scores.
+Choose competency, difficulty and question format using adaptive-learning.md first (restrict IDs to compatible scope only when explicitly requested). Then select domain with domain-rotation.md. Then choose a feasible primary layer; if db, select feasible topic and engine per database-engineering.md before the compatible language/stack (fixed sequence stack has priority), otherwise follow ordinary language/stack selection. A layer is the **primary evidence target**; an API with SQL code may still be api, not both. Map secondary evidence to declared existing competencies, not extra layer scores.
 
 | Layer ID | Target % | Evidence examples | Compatible competency IDs (examples, not exhaustive) |
 |---|---:|---|---|
@@ -79,12 +79,13 @@ These are practice **methods**, not new graded types. For an explicit method def
 
 One canonical scenario-category cell, preserving the 17-column history table:
 `domain=logistics; layer=backend; lang=java; stack=java-react; method=coding; seq=FS-20261223-001; phase=2; shipment scan deduplication`.
-Always start new rows with domain, then layer/lang/stack/method in that order; seq/phase optional and only for issued sequence phases. Method IDs: design, coding, debugging, refactoring (design includes normal quizzes/essays/cases/reviews). Use unknown for missing/unclassifiable attributes; never infer tags for old records. For normal nonsequence rows omit seq and phase. Preserve metadata on retries/regrades. Selection tag retains normal mixed/dedicated format and reason, plus optional /layer-explicit, /stack-explicit, /method-explicit, /fullstack-start, /fullstack-continuation; actual user domain override still /domain-explicit. Do not overwrite earlier history or add columns. Metadata values come from controlled IDs; scenario description is coarse, nonidentifying and table-escaped. No raw code/spec, keys, test logs or personal/project data. Saving follows existing consent and conflict checks; no separate history commits for mere issuance.
+Always start new rows with domain, then layer/lang/stack/method in that order; for primary db add dbtopic/dbengine next per database-engineering.md (omit for other layers); seq/phase optional and only for issued sequence phases. Method IDs: design, coding, debugging, refactoring (design includes normal quizzes/essays/cases/reviews). Use unknown for missing/unclassifiable attributes; never infer tags for old records. For normal nonsequence rows omit seq and phase. Preserve metadata on retries/regrades. Selection tag retains normal mixed/dedicated format and reason, plus optional /layer-explicit, /stack-explicit, /method-explicit, /fullstack-start, /fullstack-continuation; actual user domain override still /domain-explicit. DB-specific selection tags follow database-engineering.md. Do not overwrite earlier history or add columns. Metadata values come from controlled IDs; scenario description is coarse, nonidentifying and table-escaped. No raw code/spec, keys, test logs or personal/project data. Saving follows existing consent and conflict checks; no separate history commits for mere issuance.
 
 For rotation use distinct issued IDs in chronological ledger order plus session issuance, including known skip/assisted, excluding void/retries/walkthrough duplicates. Missing attributes remain unknown (not neutral/none). For stack progress read the same deduplicated evidence; show:
 - Layer issued counts, known-vs-unknown denominator, actual percentage vs target; per-layer independent scored question count and mean normalized question score for recent five distinct independent cases, observed difficulty range (not a layer level).
 - Language and stack issued counts (include none/neutral/custom distinctly), unknown totals and per-layer breakdown; independent count and recent mean/difficulty where available. No mastery inferred from a stack label when no language assessed.
 - Sequence phase status from actual records/context (completed attempt, skipped, pending/unknown); mark no evidence separately, do not infer missing prior phases. Show next recommended phase or coverage gap.
+- DB subtopic and engine detail is available under architecture db progress; use database-engineering.md without changing layer counts.
 - Then preserve standard 15-ID mastery/difficulty and due dates (assessment.md) plus domain coverage; layer/language summaries are descriptive, never influence difficulty transitions or imply readiness. Explicit overrides and missing/unsaved issuance limit representativeness.
 
 Use [stack_rotation.py](../scripts/stack_rotation.py) when Python is available: supply ordered `history` records with id/layer/lang/stack and optionally status, score, difficulty, seq, phase; call action select with feasible `layers` (and optional explicit_layer), or action pair with selected layer and feasible `pairs` of lang/stack; action progress provides coverage and independent evidence summaries. Exclude void and duplicate retries before constructing history, retaining original issue position. The helper does not select competency/domain, grade answers or write history. Use equivalent rules manually if unavailable. Syntax examples and self-tests are in the script. Do not claim execution without running it.
