@@ -56,6 +56,76 @@ def transition(difficulty, verdict, status, local_date):
             "preserve_existing_due": False}
 
 
+# Keep in sync with references/competency-map.md; regression checks verify the set.
+COMPETENCY_IDS = tuple(
+    [f"SD{i}" for i in range(1, 7)]
+    + [f"LD{i}" for i in range(1, 5)]
+    + [f"AR{i}" for i in range(1, 6)]
+)
+EXCLUDED_STATUSES = {"assisted", "retry", "walkthrough", "skipped", "void", "unresolved"}
+
+
+def issue_guard(difficulty, proposed, override=None):
+    """Validate the displayed level against restored state or a real explicit override."""
+    for level in (difficulty, proposed, *(() if override is None else (override,))):
+        if type(level) is not int or not 1 <= level <= 10:
+            raise ValueError("Difficulty must be an integer in [1, 10]")
+    expected = difficulty if override is None else override
+    return {"allowed": proposed == expected, "expected": expected,
+            "proposed": proposed, "explicit_override": override is not None}
+
+
+def replay(attempts):
+    """Rebuild derived state from ordered, normalized, already reconciled ledger rows."""
+    if not isinstance(attempts, list):
+        raise ValueError("Supply ordered attempt records")
+    state = {cid: {"difficulty": 3, "count": 0, "last_result": None,
+                   "last_date": None, "due_date": None} for cid in COMPETENCY_IDS}
+    seen, independent_questions = {}, set()
+    for row in attempts:
+        if not isinstance(row, dict):
+            raise ValueError("Invalid attempt record")
+        question, attempt = row["question_id"], row["attempt_id"]
+        if not all(isinstance(v, str) and v.strip() for v in (question, attempt)):
+            raise ValueError("Question and attempt IDs are required")
+        key = (question, attempt)
+        if key in seen:
+            if seen[key] != row:
+                raise ValueError("Conflicting attempt copies; reconcile original row before replay")
+            continue
+        seen[key] = row
+        status = row["status"]
+        if status in EXCLUDED_STATUSES:
+            continue
+        if status != "independent":
+            raise ValueError("Unsupported status")
+        primary, dimensions = row["primary_id"], row["dimensions"]
+        if primary not in state or not isinstance(dimensions, dict) or primary not in dimensions:
+            raise ValueError("Invalid primary competency or dimensions")
+        if not set(dimensions) <= set(state):
+            raise ValueError("Unknown competency ID")
+        override = row.get("override")
+        if override is not None:
+            issue_guard(state[primary]["difficulty"], override, override)
+        # Calculate before updating; the primary override never changes secondary levels.
+        changes = {}
+        for cid, verdict in dimensions.items():
+            current = state[cid]
+            before = override if cid == primary and override is not None else current["difficulty"]
+            t = transition(before, verdict, status, row["date"])
+            if t["applied"]:
+                changes[cid] = {"difficulty": t["after"], "count": current["count"] + 1,
+                                "last_result": verdict, "last_date": row["date"],
+                                "due_date": t["due_date"]}
+        if not changes:
+            continue
+        if question in independent_questions:
+            raise ValueError("Multiple scored independent attempts for the same question")
+        independent_questions.add(question)
+        state.update(changes)
+    return state
+
+
 class ProtocolTests(unittest.TestCase):
     def test_single(self):
         opts = ["A", "B", "C", "D"]
@@ -108,6 +178,72 @@ class ProtocolTests(unittest.TestCase):
             transition(4, "unknown", "independent", "2026-12-22")
 
 
+class AlignmentRegressionTests(unittest.TestCase):
+    @staticmethod
+    def row(question, verdict="correct", status="independent", **extra):
+        return {"question_id": question, "attempt_id": "A1", "primary_id": "SD2",
+                "status": status, "date": "2026-12-25",
+                "dimensions": {"SD2": verdict}, **extra}
+
+    def test_ef_core_void_restores_prior_state_and_blocks_wrong_level(self):
+        wrong = self.row("prior", "incorrect")
+        misleading = self.row("AC-20261225-003", "incorrect")
+        temporarily_graded = replay([wrong, misleading])
+        self.assertEqual(temporarily_graded["SD2"]["difficulty"], 1)
+        restored = replay([wrong, {**misleading, "status": "void"}])
+        self.assertEqual(restored["SD2"],
+                         {"difficulty": 2, "count": 1, "last_result": "incorrect",
+                          "last_date": "2026-12-25", "due_date": "2026-12-26"})
+        self.assertFalse(issue_guard(restored["SD2"]["difficulty"], 3)["allowed"])
+        self.assertTrue(issue_guard(restored["SD2"]["difficulty"], 2)["allowed"])
+        self.assertEqual(restored["LD2"]["difficulty"], 3)
+        self.assertEqual(len(restored), 15)
+
+    def test_void_replays_later_independent_evidence_once(self):
+        prior = self.row("prior", "incorrect")
+        invalid = self.row("invalid", status="void")
+        later = {**self.row("later"), "date": "2026-12-27"}
+        state = replay([prior, invalid, later, later])
+        self.assertEqual(state["SD2"],
+                         {"difficulty": 3, "count": 2, "last_result": "correct",
+                          "last_date": "2026-12-27", "due_date": "2027-01-03"})
+
+    def test_void_at_bounds_is_not_inverse_delta(self):
+        for boundary, verdict in [(1, "incorrect"), (10, "correct")]:
+            prior = self.row("prior", verdict, override=boundary)
+            invalid = self.row("invalid", verdict, status="void")
+            self.assertEqual(replay([prior, invalid]), replay([prior]))
+            self.assertEqual(replay([prior, invalid])["SD2"]["difficulty"], boundary)
+
+    def test_void_multi_dimension_and_explicit_override(self):
+        prior = {**self.row("prior"), "dimensions": {"SD2": "correct", "AR1": "incorrect"},
+                 "override": 6}
+        invalid = {**self.row("invalid", status="void"),
+                   "dimensions": {"SD2": "incorrect", "AR1": "correct"}, "override": 9}
+        state = replay([prior, invalid])
+        self.assertEqual(state["SD2"]["difficulty"], 7)
+        self.assertEqual(state["AR1"]["difficulty"], 2)
+        self.assertEqual(state["AR1"]["count"], 1)
+        self.assertTrue(issue_guard(7, 4, 4)["allowed"])
+        self.assertFalse(issue_guard(7, 7, 4)["allowed"])
+        with self.assertRaises(ValueError):
+            issue_guard(7, True)
+
+    def test_replay_rejects_unreconciled_corrections_and_duplicate_independence(self):
+        original = self.row("original")
+        with self.assertRaises(ValueError):
+            replay([original, {**original, "status": "void"}])
+        with self.assertRaises(ValueError):
+            replay([original, {**original, "attempt_id": "A2"}])
+
+    def test_exclusions_preserve_due_count_and_initial_level(self):
+        first = self.row("first")
+        excluded = [self.row(status, status=status) for status in EXCLUDED_STATUSES]
+        excluded.append(self.row("na", verdict="N/A"))
+        self.assertEqual(replay([first, *excluded]), replay([first]))
+        self.assertEqual(replay([self.row("void-only", status="void")]), replay([]))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
@@ -122,6 +258,10 @@ def main():
             result = grade_choice(request["type"], request["options"], request["key"], request["selected"])
         elif action == "transition":
             result = transition(request["difficulty"], request["verdict"], request["status"], request["date"])
+        elif action == "replay":
+            result = replay(request["attempts"])
+        elif action == "issue_guard":
+            result = issue_guard(request["difficulty"], request["proposed"], request.get("override"))
         else:
             raise ValueError("Unsupported action")
         print(json.dumps(result, ensure_ascii=False))
