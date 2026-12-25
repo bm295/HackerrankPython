@@ -4,6 +4,8 @@ Source reviewed: [API Contract Design, System Design Space](https://system-desig
 
 ## Design decisions and evidence
 
+Apply the mandatory [production-grade question design](production-grade-question-design.md) gate to each generated API exercise. Keep resource grain, route and payload naming, types, units, observable outcomes, and backend assumptions consistent; distinguish intended faulty artifacts from accidental defects.
+
 | Concern | Evidence to elicit | Existing competency |
 |---|---|---|
 | Resource and operation modeling | Derive operations from actor intent, ownership and invariant; define authorization scope, pre/postconditions, request and response | LD2 |
