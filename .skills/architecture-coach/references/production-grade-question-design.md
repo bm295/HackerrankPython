@@ -1,0 +1,84 @@
+# Production-grade question design
+
+Use this mandatory quality gate for every newly generated Architecture Coach exercise (quiz, essay, design case, review, coding, debugging, refactoring, remediation, and each full-stack phase). It applies to DB, backend (BE), frontend (FE), API, end-to-end, and infrastructure. It is not a new competency, score, difficulty modifier, or rotation rule. It does not apply to the separate CPSA-F workflow.
+
+## Eight mandatory rules
+
+1. **Naming convention.** Follow the selected stack's idiomatic conventions or an explicitly supplied repository convention. Use business-meaningful, consistent names for entities, tables, columns, classes, methods, parameters, endpoints, events, UI state and configuration. Match name, type, units, and cardinality: a Boolean flag may be `is_available`; a count is `available_seat_count`, not `available`. Do not impose one casing convention across every technology (e.g. SQL snake_case, C# PascalCase for public members, Java/TypeScript camelCase for methods). Follow the actual project when known.
+2. **Domain modeling.** State what each record/entity represents, its identity and ownership, business lifecycle and invariants. Distinguish individual resources from aggregate inventory, status from quantities, and commands from facts. Make relationships, cardinality, units, and example data agree with the scenario; do not hide a modeling problem inside an unrelated concurrency or performance question.
+3. **Data integrity.** Include applicable PK, FK, UNIQUE, NOT NULL, CHECK, transaction boundaries and consistency guarantees. Explicitly state omitted reference tables or constraints in a scoped excerpt. Do not add a constraint that silently makes the intended failure impossible, conflict with legitimate business states, or itself gives away the answer. Explain the initial baseline if an invariant is deliberately unenforced as the focus of the question.
+4. **Production-grade code.** Use a minimal but realistic, internally coherent artifact, idiomatic interfaces, explicit ownership of data/state, necessary error/async/cancellation behavior, and appropriate security boundaries. Avoid placeholder logic that changes observable semantics. Mark pseudocode and excerpts as such; supply contracts for omitted dependencies. Do not require a complete application, enterprise scaffolding, or unnecessary complexity. Do not claim compilation, execution, or performance validation without evidence.
+5. **Technology best practices.** Prefer ordinary supported patterns appropriate to the stated problem, engine/framework/runtime version, configuration and scale. Check relevant official documentation for version-dependent APIs, syntax, isolation, runtime semantics, or feature availability; if verification is unavailable, narrow to stable facts or state assumptions rather than guessing. Avoid presenting a context-specific pattern as universal, or a rare workaround as the only standard solution.
+6. **Context completeness.** Declare relevant actors, workload, business constraints, success/failure conditions, deployment topology, data grain, transaction/isolation settings, versions, units, and initial state as appropriate to the target level. Align names and values across prose, code, schema, logs, API examples and answer options. Distinguish synthetic assumptions from measured facts. Include enough information to make the task answerable without hidden assumptions; omit unrelated implementation details explicitly.
+7. **Pre-generation validation.** Privately run the checklist below against the actual question, not just its source seed, before showing it. Walk through normal and relevant failure paths. Check the key by trying plausible counterexamples and verify each distractor or expected deliverable. Fix and recheck defects before issuance. If the assumptions cannot be reconciled, narrow scope or ask the necessary clarification instead of issuing an ambiguous question. Do not show the key, checklist results, hints, or mentor-only material to the learner.
+8. **Intentional defects.** Only deliberately introduce defective code/schema/configuration when it is the explicit subject of debugging, review, or refactoring (including diagnosis of a faulty baseline in those exercise modes); scope it to the intended evidence, provide reproducible symptoms/constraints, and keep unrelated parts sound. A normal design or choice question may compare hypothetical flawed alternatives or describe an existing failure in prose without teaching a defective baseline as a recommendation. A supplied incomplete coding skeleton may have a clearly marked TODO, not accidental defects. Do not identify the intended flaw or reveal the solution before an attempt. In real repository reviews report actual observed defects rather than manufacturing them.
+
+## Layer-specific checks
+
+| Primary layer | Required checks where relevant |
+|---|---|
+| DB | Table grain; typed names/units; keys, relationships and constraints; correct schema/query/aliases/dialect; representative sample rows and cardinality; concurrency/transaction boundaries and engine settings. Plans and metrics must match query and index inventory. |
+| Backend | Idiomatic class/method names and signatures; explicit dependencies and service/transaction boundaries; input/output/error types; coherent async, cancellation and retry behavior; authorization and business invariants; testable contracts. |
+| Frontend | Stack-appropriate component and state names; types matching API DTOs; clear state ownership and lifecycle; loading, empty, error, stale and concurrent response behavior as relevant; keyboard/accessibility and no reliance on client authorization alone. |
+| API | Resource identity, HTTP method/URI and payload naming; field types, units and status/error semantics; retry/idempotency, concurrency/conditional request, pagination and compatibility contracts as relevant; examples agree with backend behavior. |
+| End-to-end | Trace the same entity and business invariant through DB, BE, API, UI and failure/recovery; distinguish acknowledged, pending and committed state; check all touched layers instead of adding separate scores. |
+| Infrastructure | Coherent service/resource names, ports, protocol, environment variables, secrets references, permissions and deployment topology; health/readiness, resource and failure assumptions, rollout/rollback order and observability as relevant; never expose real secrets. |
+
+Apply only relevant checks; a neutral architectural question need not invent a technology stack or force code. At difficulty 1–4 keep scope small but maintain semantic correctness. At higher difficulty add genuine competing constraints, failure scenarios or integration complexity, not broken naming or missing context.
+
+## Mandatory private pre-issue checklist
+
+- [ ] Selected competency, difficulty, type, domain, layer and metadata are unchanged by the quality gate; scope fits the timebox.
+- [ ] Naming, types, units, entity grain, ownership and lifecycle are coherent and consistent across the entire artifact.
+- [ ] Schema/contracts express relevant invariants and constraints; dependencies or omissions are explicitly scoped; no contradictions between stated requirements and supplied examples.
+- [ ] Code/config/query/pseudocode is realistic and consistent with declared stack, relevant version and settings; no unrelated accidental defects; no unsupported claims about execution or performance.
+- [ ] Walk through expected normal and adverse paths with concrete sample inputs; verify transaction/state transitions, results and failure behavior. For concurrency, check a feasible interleaving; for migration, check old/new compatibility if relevant.
+- [ ] Exactly one defensible key for single choice; exact stated number of correct choices for multiple choice; plausible but distinguishable distractors under the stated assumptions. For open tasks, allow defensible alternatives and request evidence aligned with declared competency/rubric.
+- [ ] No misleading baseline, hidden necessary assumption, leaked key, grading anchors or hints; intentional defects follow rule 8 and are appropriate for the requested mode.
+- [ ] All applicable layer checks pass. If any item fails, revise and repeat; issue only after passing.
+
+For a defect discovered after issuance, acknowledge it. If it makes the question ambiguous, changes the expected answer, or undermines the assessed evidence, void it without scoring or difficulty/review/coverage transition and provide a validated replacement per [adaptive-learning.md](adaptive-learning.md). If only an incidental name needs clarification and the question remains unambiguous, clarify neutrally before collecting a final answer; if feedback reveals the key, do not count a subsequent answer as independent. Do not retroactively alter saved history without the existing correction/consent process.
+
+## Mentor-only examples (not a question bank)
+
+### DB naming and domain grain
+
+**Reject:** `seats(id BIGINT PRIMARY KEY, available INT NOT NULL)` when the scenario says a row is a specific seat but subtracts a quantity from it. The name and type obscure the data grain; it admits negative counts.
+
+**Accept:** for fungible seat inventory by trip and class, a minimal PostgreSQL excerpt:
+```sql
+-- trips and seat_classes are existing reference tables with BIGINT PKs.
+CREATE TABLE trip_seat_inventory (
+    trip_id BIGINT NOT NULL REFERENCES trips(id),
+    seat_class_id BIGINT NOT NULL REFERENCES seat_classes(id),
+    total_seat_count INTEGER NOT NULL CHECK (total_seat_count >= 0),
+    available_seat_count INTEGER NOT NULL,
+    PRIMARY KEY (trip_id, seat_class_id),
+    CHECK (available_seat_count BETWEEN 0 AND total_seat_count)
+);
+```
+One row represents inventory for one trip/class, not a physical seat. The quantity invariant is explicit; reservation identity and booking lifecycle are separate omitted scope. This excerpt alone does not implement a reservation workflow. A normal question should use sound artifacts and ask about alternative reservation operations rather than silently supplying a broken update. If testing a particular missing invariant in a review/debugging exercise, adapt constraints deliberately so the described failure is possible.
+
+**Accept:** for assigned seating, a different grain:
+```sql
+-- trips is an existing reference table with a BIGINT PK.
+CREATE TABLE trip_seats (
+    trip_id BIGINT NOT NULL REFERENCES trips(id),
+    seat_number VARCHAR(16) NOT NULL,
+    status VARCHAR(16) NOT NULL
+        CHECK (status IN ('AVAILABLE', 'RESERVED', 'BOOKED')),
+    PRIMARY KEY (trip_id, seat_number)
+);
+```
+Assume seat numbers are unique within a trip (otherwise include coach identity). One row represents one physical seat for that trip. If the domain genuinely has only two states, a Boolean such as `is_available` may be suitable; do not force a Boolean when reservation lifecycle matters. Status constraints limit allowed values, not all legal transitions.
+
+### Cross-layer naming and modeling counterexamples
+
+| Reject | Prefer (illustrative, not mandatory) |
+|---|---|
+| C# `DoStuff(int x)` for a reservation | `ReserveSeatsAsync(ReserveSeatsRequest request, CancellationToken cancellationToken)`, with defined return and failure contract. |
+| React `data` / `flag` used for inventory and network state interchangeably | `availableSeatCount` and a separate typed `reservationStatus`/request state. |
+| API `available: 1` interpreted as both Boolean and count | `availableSeatCount: 1` for count; `isAvailable: true` only for a Boolean property. Use one documented wire convention consistently. |
+| Deployment config `TIMEOUT=30` with unspecified units | `REQUEST_TIMEOUT_SECONDS=30` (or the actual framework's documented convention), with caller/dependency timeout context. |
+
+Do not reproduce these examples mechanically or leak their corrections into a live question. Adapt them to the selected domain and layer; this guide governs quality, not the selection algorithm or scoring.
