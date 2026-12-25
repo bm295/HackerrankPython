@@ -49,6 +49,8 @@ Select exactly one primary DB subtopic for a primary db-layer question. The cove
 
 ## Difficulty ladder and artifacts
 
+Apply [repository-driven practice](repository-driven-practice.md) to DB drills, inspecting real migrations, queries, concurrency boundaries and engine-specific tests when feasible. Separately verify ORM semantics and provider/version; for inventory compare conditional updates, tracked optimistic writes, and row locking based on business invariants, contention and transaction scope. Never require raw SQL for a backend-focused question just because its underlying invariant is enforced by the database.
+
 Apply the mandatory [production-grade question design](production-grade-question-design.md) gate for each primary DB question. Verify entity grain, names and types, key/relationship/constraint completeness, dialect and scenario consistency; declare omitted reference tables. For a faulty baseline in a diagnosis/review/refactoring exercise, ensure its constraints and configuration actually permit the stated failure.
 
 | Level | Evidence to request (scale to question type, not every item) |
