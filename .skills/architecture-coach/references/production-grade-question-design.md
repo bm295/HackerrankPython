@@ -86,3 +86,7 @@ Assume seat numbers are unique within a trip (otherwise include coach identity).
 | Deployment config `TIMEOUT=30` with unspecified units | `REQUEST_TIMEOUT_SECONDS=30` (or the actual framework's documented convention), with caller/dependency timeout context. |
 
 Do not reproduce these examples mechanically or leak their corrections into a live question. Adapt them to the selected domain and layer; this guide governs quality, not the selection algorithm or scoring.
+
+## Contextual .NET persistence quality check
+
+For relevant EF Core persistence scenarios, apply [modern-persistence-practice.md](modern-persistence-practice.md) within this gate: specify business preconditions, authoritative concurrency mechanism, affected-row contract, transaction ownership, bypass/retry semantics and test evidence as needed by the selected difficulty. Do not require unnecessary abstraction, raw SQL, a stored procedure or an extra token where the baseline already meets the invariant; do not equate mocked/sequential testing with provider concurrency proof. This does not change the existing eight rules, question style, rotation or adaptive scoring.
