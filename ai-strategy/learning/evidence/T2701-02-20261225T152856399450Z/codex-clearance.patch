@@ -1,0 +1,11 @@
+--- a/west_dos_bot/west_dos_bot/bajie/src/stages/stage1/enemies/enemy_18581_gourd.rs
++++ b/west_dos_bot/west_dos_bot/bajie/src/stages/stage1/enemies/enemy_18581_gourd.rs
+@@ -3,7 +3,7 @@
+ };
+ 
+ pub(crate) const CLOSE_FRONTAL_RANGE: i16 = 125;
+-pub(crate) const CLOSE_LANE_CLEARANCE: i16 = 22;
++pub(crate) const CLOSE_LANE_CLEARANCE: i16 = 24;
+ 
+ pub(crate) fn lateral(p: Actor, goal: i16) -> &'static str {
+     if p.depth < goal {

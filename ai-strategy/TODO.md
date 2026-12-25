@@ -1,6 +1,6 @@
 # Roadmap và danh sách công việc AI
 
-**Cập nhật 21/12/2026 · Kế hoạch từ 16/12/2026**
+**Cập nhật 25/12/2026 · Kế hoạch từ 16/12/2026**
 
 Cơ sở: [Chiến lược AI đến 2028 — phiên bản 1.2.0](AI_ARCHITECTURE_STRATEGY_2028.md). Các task dưới đây là kế hoạch; trạng thái hoàn thành được cập nhật khi có evidence. Chỉ đánh dấu hoàn thành khi có đầu ra và evidence tương ứng.
 
@@ -16,7 +16,7 @@ Mục tiêu tháng: vận hành một chu kỳ học có AI hỗ trợ, từ bas
 | Khởi động và baseline | 16–18/12 | T2612-16 đến T2612-18 | Kho tối thiểu, bài làm độc lập và rubric sơ bộ cho hai trục | PA-02/05; chuẩn bị PR27-01 |
 | Học nền tảng gắn với thiết kế | 19–23/12 | T2612-19 đến T2612-23 | Ghi chú có nguồn, câu hỏi còn mở, thiết kế thực nghiệm và kiểm thử | PU-01/02/04; P28-01/02 |
 | Thực nghiệm tích hợp | 24–28/12 | T2612-24 đến T2612-28 | Pilot West Bát Giới local có baseline, contract, test và phân tích lỗi | PA-01/04; P28-01/02/04 |
-| Kiểm tra và chuyển tiếp | 29–31/12 | T2612-29 đến T2612-31 | Bài vận dụng mới, review tháng, lịch retention và kế hoạch tháng 1 | P28-03/04; PR27-01 |
+| Kiểm tra và chuyển tiếp | 24–25/12 (hoàn thành sớm) | T2612-29 đến T2612-31 | Bài vận dụng, review tháng và kế hoạch thực hành đầu năm | P28-03/04; PR27-01 |
 
 Theo quyết định 21/12, mọi code mới đặt trong childhoodgame. Từ 24/12, thực nghiệm coding chuyển sang West bot Bát Giới trong childhoodgame theo [kế hoạch AI local](BAJIE_LOCAL_AI_LEARNING.md). Vận dụng kiến thức mô hình tuyến tính, loss, chia tập, contract, test đã học vào dữ liệu gameplay. Tháng 12 tập trung thiết kế/pilot; Q1 xây vòng lặp Ollama tự sinh patch Rust, thử nghiệm và học từ kết quả. Mục tiêu đến full game và trình độ người chơi giỏi được đánh giá theo gate dự án.
 
@@ -209,26 +209,20 @@ Theo quyết định 21/12, mọi code mới đặt trong childhoodgame. Từ 24
 
   **Hoàn thành (24/12/2026, trước lịch 30/12) — Learning Completed.** Người học tự mô tả KeyError, đề xuất contract ValueError kèm gợi ý tên đúng và viết test kiểm tra thông báo cùng việc chưa đọc dữ liệu. Codex xác nhận từng phần, lưu bài gốc, sửa lỗi cú pháp test, chuyển sang unittest và bổ sung validation trong plan(). Tái hiện lỗi trước sửa, sau sửa 33/33 test local đạt. Kết quả kỹ thuật có AI hỗ trợ. [Bài gốc và kiểm chứng](learning/evidence/2026-12-30-software-transfer.md). Tiếp theo T2612-31.
 
-- [ ] **T2612-31 · 31/12 — Tổng kết tháng và lập kế hoạch tháng 1.**
+- [x] **T2612-31 · 31/12 — Tổng kết tháng và lập kế hoạch tháng 1.**
 
-  **Tiến độ 24/12/2026.** Đã hoàn thành sớm bài AI ngày 25/12 và phần tự đánh giá AI3, SW3 của phiên 1. [Review tháng](learning/reviews/2026-12.md) ghi kết quả, điểm cần củng cố và đề xuất kiểm chứng PR27-01. Còn các buổi 26–30/12, cập nhật lịch ôn theo ngày học thực tế và phiên 2. Tiếp theo chạy lại development theo README T2612-28.
-
-  **Điều chỉnh ngày 24/12/2026.** T2612-30 đã xong sớm. Dùng 7 ngày còn lại cho T2612-31, ưu tiên boss hồ lô. Từ 25 đến 30/12 dành 45 phút/ngày, ngày 31/12 chia hai phiên 45 phút. Tổng 6 giờ, chia đều AI và kỹ thuật phần mềm. Ghi thời gian thực tế và mức trợ giúp. Lưu bài tự làm trước khi đối chiếu với AI.
+  **Hoàn thành sớm ngày 25/12/2026 theo phạm vi điều chỉnh.** Đã làm sáu bài theo lịch 25–30/12, tự đánh giá AI3 và SW3, luyện hai câu PR27-01. Theo quyết định của người học, bỏ hai phiên tổng kết 31/12. Chuyển sang thực hành Rust và Ollama ngay từ 01/01. Ghi thời gian thực tế nếu có và tách phần Codex hỗ trợ trong evidence.
 
   | Ngày | Việc thực hiện | Bằng chứng cần lưu |
   | --- | --- | --- |
   | 25/12 · AI | Hoàn thành sớm 24/12. Chọn tỷ lệ hạ boss trong 120 giây, giải thích vai trò của HP mất và đề xuất 10 cặp A/B. | [Bài gốc, đối chiếu và điểm cần củng cố](learning/evidence/2026-12-25-t2612-31-ai.md) |
-  | 26/12 · SE | Từ README T2612-28, chạy lại bước development trong phiên PowerShell mới. Kiểm tra phiên bản, hash, checkpoint và kết quả. Tự giải thích một ca lỗi runner. | Lệnh, kết quả, sai khác nếu có và cách xử lý. Giữ nguyên kết quả test đã chấm. |
-  | 27/12 · AI | Dùng telemetry development và 4 lượt A/B ngày 23/12. Liệt kê thời điểm bị bắt, khoảng cách và trạng thái boss ngay trước đó nếu trace có đủ trường. | Bảng theo lượt và ID trace. Ghi trường thiếu, phân biệt quan sát với giả thuyết. |
-  | 28/12 · SE | Đối chiếu một lần bị bắt với nhánh quyết định trong Rust. Tự thiết kế ca kiểm thử quanh ngưỡng khoảng cách ngang 125 và hành động 64. | Dòng code, đầu vào, hành động mong đợi, kết quả test hoặc lý do chưa tái hiện được. |
-  | 29/12 · AI | Đọc lại sai số LR theo lượt từ báo cáo đã lưu. Giải thích dự đoán HP mất âm và thiết kế đợt A/B mới. Chốt chỉ số, số lượt, cách xử lý timeout và điều kiện dừng trước khi chạy. | Kế hoạch so sánh với CB cho dự đoán và A/B cho gameplay. Ghi rõ dữ liệu nào đã dùng để chọn ứng viên. |
-  | 30/12 · SE | Tự làm một ca lỗi mới về dữ liệu hoặc resume. Kiểm tra cách runner từ chối đầu vào sai và giữ lại kết quả hợp lệ. Rà soát thay đổi cục bộ của T2612-30. | Bài gốc, test trước/sau, trạng thái Git và mức trợ giúp. |
-  | 31/12 · AI | Phiên 1. Tổng kết bài độc lập, đối chiếu baseline, chọn một lỗ hổng mỗi trục. Chốt câu hỏi kiểm chứng tháng 1 và lịch ôn trễ theo ngày học thực tế. | Bảng kết quả, giới hạn và tiêu chí tiến bộ cho PR27-01. |
-  | 31/12 · SE | Phiên 2. Tổng kết evidence, thời gian và mức trợ giúp. Chốt checkpoint, ngân sách Ollama, điều kiện giữ hoặc loại ứng viên, cách hoàn nguyên. Cập nhật chỉ mục. | Review tháng và kế hoạch tháng 1 có người thực hiện, ngày kiểm tra và việc còn thiếu. |
+  | 26/12 · SE | Hoàn thành sớm 25/12. Tái lập development trên 3 lượt, kiểm tra checkpoint và giải thích lỗi lệch hash. | [Lệnh, kết quả, bài gốc và đối chiếu](learning/evidence/2026-12-26-t2612-31-se.md) |
+  | 27/12 · AI | Hoàn thành sớm 25/12. Phân tích 13 lần bị bắt trong 7 lượt. Mẫu liền trước có dx từ 3 đến 35 và boss_action bằng 4. | [Bảng theo lượt, ID trace, bài gốc và đối chiếu](learning/evidence/2026-12-27-t2612-31-ai.md) |
+  | 28/12 · SE | Hoàn thành sớm 25/12. Đối chiếu lần bị bắt đầu tiên của development-00000 và dự đoán hành động tại 124, 125, 126. Codex kiểm chứng bằng Rust. | [Bài gốc, đầu vào, kết quả và mã test](learning/evidence/2026-12-28-t2612-31-se.md) |
+  | 29/12 · AI | Hoàn thành bài phân tích và thiết kế sớm ngày 25/12. Đã giải thích dự đoán HP mất âm, phân tích sai số LR và đề xuất 5 cặp A/B. Quy tắc triển khai nằm trong kế hoạch 2027. | [Bài gốc, đối chiếu LR/CB và thiết kế A/B](learning/evidence/2026-12-29-t2612-31-ai.md) |
+  | 30/12 · SE | Hoàn thành sớm 25/12. Người học chạy script do Codex viết và phân tích lỗi resume khi trace lượt 1 bị sửa. Lượt 0 giữ nguyên, số lần mô phỏng vẫn là 2. Đã rà soát commit 3376690. | [Bài gốc, kết quả trước/sau, trạng thái Git và mức trợ giúp](learning/evidence/2026-12-30-t2612-31-se.md) |
 
-  **Đầu ra:** [review tháng](learning/reviews/2026-12.md) và [chỉ mục](learning/INDEX.md). Hoàn thành khi có nhận xét dựa trên bằng chứng, kế hoạch kiểm chứng boss hồ lô, lịch ôn trễ và ngày mới cho việc còn thiếu. Lưu code và dữ liệu chạy trong childhoodgame. Ghi riêng kết quả có AI hỗ trợ.
-
-  **Mốc thực nghiệm đề xuất để chốt ngày 31/12.** Giữ A với suction 19 làm mốc và B với 20 làm ứng viên. Cả 4 lượt cũ đều hết giờ, số lần bị bắt trung bình tăng từ 0,5 lên 2. Ưu tiên tỷ lệ thắng trong 120 giây, sau đó xét HP boss còn lại, số lần bị bắt, HP mất và số lần chết. Chốt mức chấp nhận cho từng chỉ số trước khi chạy. Nếu chưa đủ bằng chứng, giữ A và ghi rõ điều cần đo tiếp. [Kết quả A/B](learning/evidence/2026-12-23-t2612-26.md) · [Kế hoạch 2027](TODO_2027.md).
+  **Đầu ra** — [Review tháng](learning/reviews/2026-12.md), [chỉ mục](learning/INDEX.md), [bài luyện AI3 và SW3](learning/evidence/2026-12-25-pr27-01-practice.md) và [kế hoạch 2027](TODO_2027.md). Kế hoạch đầu năm tách thử nghiệm hai binary Rust với cùng cấu hình khỏi thử nghiệm tham số A=19 và B=20. Các lượt gameplay mới và quyết định nhận ứng viên thuộc lịch tháng 1.
 
   Phụ thuộc: T2612-29, T2612-30. Liên kết: PA-03/05/07/08, PR27-01.
 
@@ -240,11 +234,11 @@ Theo quyết định 21/12, mọi code mới đặt trong childhoodgame. Từ 24
 
 ## 4. Tiêu chí kết thúc tháng
 
-- [ ] Có baseline sơ bộ cho cả hai trục, lưu riêng bài gốc và phần sửa sau trợ giúp.
-- [ ] Có ghi chú AI và thiết kế phần mềm kèm nguồn, ví dụ và câu hỏi còn mở.
-- [ ] Có một thực nghiệm chạy lại được, so baseline, có test, kết quả và phân tích giới hạn; xác minh ít nhất một ca lỗi bằng test và chạy lại từ README.
-- [ ] Có bài vận dụng độc lập mỗi trục; không gộp kết quả có trợ giúp với kết quả độc lập.
-- [ ] Có review tháng, ưu tiên PR27-01 và lịch retention sau 2–4 tuần.
+- [x] Đã lưu baseline sơ bộ, bài gốc và phần đối chiếu sau trợ giúp cho [AI](learning/evidence/2026-12-baseline/ai.md) và [kỹ thuật phần mềm](learning/evidence/2026-12-baseline/software.md).
+- [x] Đã lưu ghi chú, nguồn, ví dụ và câu hỏi còn mở về [mô hình tuyến tính và loss](learning/concepts/linear-model-and-loss.md) và [thiết kế kiểm thử](learning/experiments/linear-model/test-plan.md).
+- [x] Đã so sánh LR với CB, ghi giới hạn, kiểm tra ca lỗi bằng test và [chạy lại development theo README](learning/evidence/2026-12-26-t2612-31-se.md).
+- [x] Đã lưu riêng bài vận dụng [AI](learning/evidence/2026-12-29-ai-transfer.md) và [phần mềm](learning/evidence/2026-12-30-software-transfer.md) cùng phần hỗ trợ. Chuyển kiểm chứng độc lập hai trục sang T270108 ngày 08/01/2027 vì bài phần mềm cần Codex hỗ trợ sửa test.
+- [x] Đã lưu [review tháng](learning/reviews/2026-12.md), ưu tiên PR27-01 và lịch ôn trễ dự kiến ở mục 5.
 
 Nếu chưa đạt, thu nhỏ hoặc chuyển tiếp phần còn thiếu với lý do cụ thể; không đánh dấu hoàn thành dựa trên việc đã dành thời gian.
 
@@ -254,9 +248,9 @@ Nếu chưa đạt, thu nhỏ hoặc chuyển tiếp phần còn thiếu với l
 
 | Nội dung | Mốc dự kiến | Cách kiểm chứng |
 | --- | --- | --- |
-| Hoàn thiện baseline và tiêu chí tiến bộ của PR27-01 | Tuần đầu tháng 1; chốt chi tiết trong T2612-31 | Dùng evidence tháng 12, bổ sung bài tương đương còn thiếu và chốt ngưỡng trước chu kỳ mới |
-| Retention trục AI | 14/01/2027, điều chỉnh theo lần học liên quan cuối cùng | Bài tương đương không AI, cách lần học cuối 14–28 ngày; ghi lại các lần ôn xen kẽ |
-| Retention trục phần mềm | 15/01/2027, điều chỉnh theo lần học liên quan cuối cùng | Tự giải thích thiết kế và debug trên bài mới, cùng nguyên tắc 14–28 ngày |
+| Hoàn thiện baseline và tiêu chí tiến bộ của PR27-01 | 08/01/2027 | Tự làm hai bài mới, đối chiếu với rubric và evidence tháng 12 |
+| Retention trục AI | Dự kiến 22/01/2027 | Bài tương đương không AI, cách lần học cuối 14–28 ngày |
+| Retention trục phần mềm | Dự kiến 24/01/2027 | Tự giải thích thiết kế và debug trên bài mới, cùng nguyên tắc 14–28 ngày |
 
 Mốc retention là đề xuất. Nếu nội dung được học hoặc ôn lại làm thay đổi khoảng trễ, cập nhật lịch và ghi rõ điều kiện đo. Kết quả ôn trong tháng 12 không thay thế các bài kiểm tra này.
 

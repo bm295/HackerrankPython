@@ -1,0 +1,226 @@
+Review west_dos_bot/west_dos_bot/bajie/src/stages/stage1/enemies/enemy_18581_gourd.rs, function decide.
+    Choose one falsifiable hypothesis for frontal dodging at abs(dx)<125.
+    Consider CLOSE_LANE_CLEARANCE 22 to 24. Specify predictions for abs(dx)
+    124/125/126, abs(dy)=23, boss facing left, actions 4 and 64, front and rear.
+    Return a JSON object with hypothesis, tests, rust_diff (minimal unified diff),
+    and metrics (object keyed by episode_id containing integer boss_hp, deaths,
+    captures and observed_hp_loss copied from CSV). Distinguish predictions from observations.
+    Development episodes:
+    episode_id,BAJIE_SUCTION,BAJIE_CLEARANCE,BAJIE_REAR_DISTANCE,BAJIE_ALIGNMENT,BAJIE_BYPASS_MS,won,boss_hp,deaths,captures,elapsed,observed_hp_loss,trace,trace_sha256
+development-00000,20,13,29,4,450,False,155,1,3,119.9996836,172,development-00000\attempt-20261222-191916-276821\1797941956292\gourd_telemetry.jsonl,bceacc283958f40578bc0608f37159ddc939ac8bea8ea6f9265ff748ef991753
+development-00001,19,13,27,4,450,False,155,2,3,119.9889797,218,development-00001\attempt-20261222-192119-514647\1797942079528\gourd_telemetry.jsonl,168355c649b50b7f17a73ab385658e22b7d706c077e3aa1e8c15e04c95568e28
+development-00002,19,16,29,4,450,False,170,3,2,119.9948368,324,development-00002\attempt-20261222-192322-969061\1797942202982\gourd_telemetry.jsonl,51174ac31d81912aa71442546ae53b947b79c1e7479a9be161d3e37a0194d081
+
+    Rust source:
+    use crate::{
+    combat::Action, game::state::Actor, stages::stage1::enemies::enemy_18581_purple::captured,
+};
+
+pub(crate) const CLOSE_FRONTAL_RANGE: i16 = 125;
+pub(crate) const CLOSE_LANE_CLEARANCE: i16 = 22;
+
+pub(crate) fn lateral(p: Actor, goal: i16) -> &'static str {
+    if p.depth < goal {
+        "up"
+    } else {
+        "down"
+    }
+}
+
+pub(crate) fn approach_cave(p: Actor) -> Action {
+    if p.x >= 1985 {
+        Action::Wait
+    } else if p.x < 1935 || p.depth >= 36 {
+        Action::Move("right")
+    } else {
+        Action::Move("up")
+    }
+}
+
+pub(crate) fn horizontal(p: Actor, goal: i16) -> &'static str {
+    if p.x < goal {
+        "right"
+    } else {
+        "left"
+    }
+}
+
+// Runtime search parameters are bounded; absent values preserve the original policy.
+fn tuning(name: &str, default: i16, low: i16, high: i16) -> i16 {
+    std::env::var(name)
+        .ok()
+        .and_then(|v| v.parse::<i16>().ok())
+        .filter(|v| *v >= low && *v <= high)
+        .unwrap_or(default)
+}
+
+#[derive(Default)]
+pub(crate) struct Enemy18581GourdStrategy {
+    pub(crate) entry: Option<&'static str>,
+    pub(crate) roll: Option<&'static str>,
+    pub(crate) rear_frames: usize,
+    bypass: Option<(&'static str, f64)>,
+    next_bypass: f64,
+    reloc: Option<(i16, f64)>,
+    last_lane: Option<(i16, f64)>,
+    pull_from_west: bool,
+}
+
+impl Enemy18581GourdStrategy {
+    pub(crate) fn decide(&mut self, now: f64, p: Actor, boss: Actor, enemies: &[Actor]) -> Action {
+        self.roll = None;
+        if captured(p, boss) {
+            self.entry = None;
+            return Action::Strike(if p.left { "left" } else { "right" });
+        }
+        if p.height != 0 || !matches!(p.action, 0 | 2 | 4 | 6 | 7 | 9 | 11 | 17) {
+            return Action::Wait;
+        }
+        let dx = p.x - boss.x;
+        let dy = p.depth - boss.depth;
+        let rear = if boss.left { dx >= 5 } else { dx <= -5 };
+        if rear {
+            self.rear_frames += 1;
+        }
+        let away = if p.depth >= boss.depth { "up" } else { "down" };
+        // A boss west of the camera can still be present in actor memory.
+        if boss.x < 1790 {
+            self.pull_from_west = true;
+        } else if boss.x >= 1880 {
+            self.pull_from_west = false;
+        }
+        if self.pull_from_west {
+            self.entry = None;
+            self.bypass = None;
+            self.reloc = None;
+            self.last_lane = None;
+            if boss.action == 64 && !rear && dx.abs() < 160 && dy.abs() < 19 {
+                // Pick a lane with enough room to clear suction at the arena edge.
+                let goal = if dy >= 0 && boss.depth + 19 <= 48 || boss.depth - 19 < -30 {
+                    boss.depth + 19
+                } else {
+                    boss.depth - 19
+                };
+                return Action::Move(lateral(p, goal));
+            }
+            let approach = approach_cave(p);
+            if p.x < 1935 && approach == Action::Move("right") {
+                self.roll = Some("right");
+            }
+            return approach;
+        }
+
+        if let Some((depth, until)) = self.reloc {
+            if dx.abs() >= 125 && now < until && (p.depth - depth).abs() > 4 {
+                return Action::Move(lateral(p, depth));
+            }
+            self.reloc = None;
+        }
+
+        let clearance = if boss.action == 64 {
+            tuning("BAJIE_SUCTION", 19, 19, 30)
+        } else {
+            tuning("BAJIE_CLEARANCE", 13, 13, 25)
+        };
+        // Open the crossing lane before committing to a close frontal run.
+        let clearance = if dx.abs() < CLOSE_FRONTAL_RANGE {
+            clearance.max(CLOSE_LANE_CLEARANCE)
+        } else {
+            clearance
+        };
+        if !rear && dy.abs() < clearance {
+            self.entry = None;
+            self.bypass = None;
+            if dx.abs() < 125 {
+                if boss.depth - clearance < -30 {
+                    return Action::Move("up");
+                }
+                if boss.depth + clearance > 48 {
+                    return Action::Move("down");
+                }
+            }
+            if self.last_lane.is_none_or(|(y, _)| (y - p.depth).abs() >= 3) {
+                self.last_lane = Some((p.depth, now));
+            }
+            if self.last_lane.is_some_and(|(_, since)| now - since > 0.55) {
+                let goal = if p.depth > 8 { -20 } else { 38 };
+                return Action::Move(lateral(p, goal));
+            }
+            return Action::Move(away);
+        }
+        self.last_lane = None;
+        if !rear && ((p.depth >= 47 && dy < 18) || (p.depth <= -29 && dy > -18)) {
+            let depth = if p.depth >= 47 { 1 } else { 10 };
+            self.reloc = Some((depth, now + 2.5));
+            return Action::Move(lateral(p, depth));
+        }
+        if now >= self.next_bypass && (!rear || dx.abs() > 35) {
+            let ahead = |e: &&Actor| {
+                matches!(e.resource, 21781 | 24341)
+                    && e.alive()
+                    && e.hp > 0
+                    && (e.x - p.x).abs() <= dx.abs().min(100)
+                    && (e.x - p.x).signum() == (boss.x - p.x).signum()
+            };
+            if enemies
+                .iter()
+                .filter(ahead)
+                .any(|e| (e.depth - p.depth).abs() <= 10)
+            {
+                let upper = (p.depth + 18).min(48);
+                let lower = (p.depth - 18).max(-30);
+                let clearance = |lane: i16| {
+                    enemies
+                        .iter()
+                        .filter(ahead)
+                        .map(|e| (e.depth - lane).abs())
+                        .min()
+                        .unwrap_or(0)
+                };
+                let direction = if clearance(upper) >= clearance(lower) {
+                    "up"
+                } else {
+                    "down"
+                };
+                self.bypass = Some((
+                    direction,
+                    now + f64::from(tuning("BAJIE_BYPASS_MS", 450, 250, 700)) / 1000.0,
+                ));
+                self.next_bypass = now + 1.8;
+            }
+        }
+        if let Some((direction, until)) = self.bypass {
+            // Keep the crossing lane when an escort detour would turn into frontal suction.
+            let toward_suction = boss.action == 64 && !rear && direction != away;
+            if now < until && !toward_suction {
+                return Action::Move(direction);
+            }
+            self.bypass = None;
+        }
+        let face = horizontal(p, boss.x);
+        if !rear {
+            self.entry = None;
+            let direction = if boss.left { "right" } else { "left" };
+            if dx.abs() > 20 {
+                self.roll = Some(direction);
+            }
+            return Action::Move(direction);
+        }
+        if dx.abs() > tuning("BAJIE_REAR_DISTANCE", 29, 20, 40) {
+            self.entry = None;
+            self.roll = Some(face);
+            return Action::Move(face);
+        }
+        if dy.abs() > tuning("BAJIE_ALIGNMENT", 4, 2, 6) {
+            let direction = lateral(p, boss.depth);
+            self.entry = Some(direction);
+            return Action::Move(direction);
+        }
+        self.entry = Some(face);
+        Action::Move(face)
+    }
+}
+
+#[cfg(test)]
+#[path = "../../../../tests/unit/stages/stage1/enemies/enemy_18581_gourd.rs"]
+mod tests;

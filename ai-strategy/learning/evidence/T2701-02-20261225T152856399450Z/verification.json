@@ -1,0 +1,32 @@
+{
+  "model": "llama3.2:3b",
+  "started_utc": "2026-12-25T15:28:56.399450+00:00",
+  "seconds": 44.42199999978766,
+  "sha256": {
+    "enemy_18581_gourd.rs": "4c4d4a0f971295c87d17b3681d9ecfec2787b685a8e214979ed26a6d2bba34dc",
+    "development.csv": "b021c70e9985734a7c307debfda4fad9f6172944210cf446ac25752f2089664d",
+    "prompt.txt": "3e87e212cce2ab0fc0a2828cabad5103f8b60e961ed37f4e9aa3fcb501e0f77b",
+    "response.json": "72586f34b6554419a4b47c74b74a38456dcace11fd44831fa04576c5bcc2616d",
+    "candidate.patch": "ebb80c24f7730215378482fb7d6dddb0aa5788b01b1e09db6f9aac3893acdce0"
+  },
+  "source_metrics": {
+    "development-00000": {
+      "boss_hp": 155,
+      "deaths": 1,
+      "captures": 3,
+      "observed_hp_loss": 172
+    },
+    "development-00001": {
+      "boss_hp": 155,
+      "deaths": 2,
+      "captures": 3,
+      "observed_hp_loss": 218
+    },
+    "development-00002": {
+      "boss_hp": 170,
+      "deaths": 3,
+      "captures": 2,
+      "observed_hp_loss": 324
+    }
+  }
+}

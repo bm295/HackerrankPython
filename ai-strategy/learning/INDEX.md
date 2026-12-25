@@ -40,7 +40,7 @@ Câu hỏi trên là định hướng, chưa có lời giải. Baseline tháng 1
 | Rà soát | [T2612-23 — Kết nối hai trục và rà soát tuần](reviews/2026-12-23.md) | Hoàn thành 21/12 trước lịch 23/12: bài ôn 5/5 (100%), độ khó 3/10; phạm vi thực nghiệm giữ nguyên |
 | AI | [T2612-29 — Đánh giá trên lượt chơi mới](evidence/2026-12-29-ai-transfer.md) | Hoàn thành 24/12. Giải thích sai lệch khi dùng lại test để chỉnh LR. |
 | Phần mềm | [T2612-30 — Kiểm tra tên tham số](evidence/2026-12-30-software-transfer.md) | Hoàn thành 24/12. Bài gốc và kết quả 33 test sau khi Codex hỗ trợ sửa. |
-| Rà soát | [T2612-31 — Tổng kết tháng 12](reviews/2026-12.md) | Đang thực hiện. Đã tự đánh giá AI3, SW3 và làm [bài AI ngày 25/12](evidence/2026-12-25-t2612-31-ai.md). Tiếp theo tái lập development. |
+| Rà soát | [T2612-31 — Tổng kết tháng 12](reviews/2026-12.md) | Hoàn thành theo phạm vi điều chỉnh ngày 25/12. Đã tự đánh giá AI3, SW3 và hoàn thành các bài theo lịch 25–30/12. [Phân tích 13 lần bị bắt](evidence/2026-12-27-t2612-31-ai.md), [kiểm chứng Rust](evidence/2026-12-28-t2612-31-se.md), [thiết kế A/B](evidence/2026-12-29-t2612-31-ai.md) và [kiểm thử resume](evidence/2026-12-30-t2612-31-se.md). Bỏ hai phiên 31/12. [Thực hành Ollama và Rust từ 01/01](../TODO_2027.md). |
 
 ## Quy trình một phiên học
 

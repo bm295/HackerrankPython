@@ -1,0 +1,12 @@
+Return JSON with a single string field rust_diff. Write a unified diff
+for west_dos_bot/west_dos_bot/bajie/src/stages/stage1/enemies/enemy_18581_gourd.rs with --- a/west_dos_bot/west_dos_bot/bajie/src/stages/stage1/enemies/enemy_18581_gourd.rs and +++ b/west_dos_bot/west_dos_bot/bajie/src/stages/stage1/enemies/enemy_18581_gourd.rs headers.
+Change only CLOSE_LANE_CLEARANCE from 22 to 24. Copy the surrounding lines
+exactly. Use one hunk with three context lines on each side. No Markdown.
+Source lines 3 through 9:
+};
+
+pub(crate) const CLOSE_FRONTAL_RANGE: i16 = 125;
+pub(crate) const CLOSE_LANE_CLEARANCE: i16 = 22;
+
+pub(crate) fn lateral(p: Actor, goal: i16) -> &'static str {
+    if p.depth < goal {
