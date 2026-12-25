@@ -4,6 +4,8 @@ Source reviewed: [API Contract Design, System Design Space](https://system-desig
 
 ## Design decisions and evidence
 
+Use [repository-driven practice](repository-driven-practice.md) to inspect a real handler/validator, payload and error contract, and consumer-facing tests. Distinguish observed framework conventions from universal HTTP rules, and keep issue/PR evidence and solution links for feedback.
+
 Apply the mandatory [production-grade question design](production-grade-question-design.md) gate to each generated API exercise. Keep resource grain, route and payload naming, types, units, observable outcomes, and backend assumptions consistent; distinguish intended faulty artifacts from accidental defects.
 
 | Concern | Evidence to elicit | Existing competency |
