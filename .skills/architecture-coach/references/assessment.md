@@ -36,6 +36,7 @@ Use [database-engineering.md](database-engineering.md) for DB topic-specific evi
 - Walkthrough: no learner attempt; teach, no numeric mastery score.
 - Unresolved: unclear answer or incomplete artifact; ask for missing evidence or provide provisional feedback only.
 - A mistaken evaluation can be corrected with explanatory note and original attempt ID; do not add a new independent attempt.
+- VOID: a defective/misaligned question or unrequested wrong difficulty is not learner evidence. No score, independent count, due date reset or coverage credit. If already graded, correct the same attempt with consent where persisted and replay all valid evidence per adaptive-learning.md. Do not mark a valid no-change answer wrong merely because it differs from the intended fix.
 
 ## Progress view
 
@@ -52,7 +53,7 @@ Use case-level normalized grades for the session and descriptive layer/language/
 
 ## Adaptive progression and retention
 
-Use [adaptive-learning.md](adaptive-learning.md) as the single source of truth. Apply transitions immediately and independently for each assessed competency, after each finalized independent question; never wait for two consecutive attempts or use a global track score to change a level. For assisted attempts, retries, walkthroughs, skipped and unresolved items, no independent level change or review-date reset. Keep score and difficulty separate; mastery bands describe demonstrated evidence, not the current challenge level.
+Use [adaptive-learning.md](adaptive-learning.md) as the single source of truth. Apply transitions immediately and independently for each assessed competency, after each finalized independent question; never wait for two consecutive attempts or use a global track score to change a level. For assisted attempts, retries, walkthroughs, skipped, void and unresolved items, no independent level change or review-date reset. Keep score and difficulty separate; mastery bands describe demonstrated evidence, not the current challenge level.
 
 ## Expected history row (only when allowed)
 
