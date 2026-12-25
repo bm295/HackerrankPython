@@ -39,6 +39,8 @@ Read [production-grade-question-design.md](references/production-grade-question-
 
 Read [repository-driven-practice.md](references/repository-driven-practice.md) and its checked [repository-evidence-catalog.md](references/repository-evidence-catalog.md) before creating each new exercise. After adaptive selection and rotation, research the actual stack and comparable implementation, tests and relevant issues/PRs; keep evidence private until feedback. Use the explicit provenance fallback if source access fails, and run the existing production-grade checklist before showing the question. Do not alter competency, difficulty, format or rotation for source convenience; this is not part of CPSA-F.
 
+For selected EF Core/persistence exercises involving mutable balances, stock, reservations, concurrency, Repository/Unit of Work or stored procedures, read [modern-persistence-practice.md](references/modern-persistence-practice.md) before issuing. Apply its eight rules, pinned evidence and applicable synthetic regression cases; compare tracked, guarded set-based and database-owned writes under identical requirements. It is a contextual quality check only: preserve adaptive learning, rotation, scoring and CPSA-F separation.
+
 Read [problem-solution-alignment.md](references/problem-solution-alignment.md) for every exercise. Apply its eight rules and private counterfactual validation within the Production-Grade Quality Gate: prove the actual baseline problem and align the minimal necessary fix with stated requirements. Include no-change when sufficient; do not confuse persistence guarantees with exception/reporting behavior.
 
 
