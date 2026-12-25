@@ -2,7 +2,7 @@
 
 Use this mandatory quality gate for every newly generated Architecture Coach exercise (quiz, essay, design case, review, coding, debugging, refactoring, remediation, and each full-stack phase). It applies to DB, backend (BE), frontend (FE), API, end-to-end, and infrastructure. It is not a new competency, score, difficulty modifier, or rotation rule. It does not apply to the separate CPSA-F workflow.
 
-Use [repository-driven practice](repository-driven-practice.md) as the preceding evidence workflow: inspect implementation, tests, applicable issue/PR and context where accessible; use its explicit fallback if necessary. Apply its additional research checks privately alongside this existing checklist. Neither workflow changes adaptive selection or scoring.
+Use [repository-driven practice](repository-driven-practice.md) as the preceding evidence workflow: inspect implementation, tests, applicable issue/PR and context where accessible; use its explicit fallback if necessary. Apply its additional research checks privately alongside this existing checklist. Neither workflow changes adaptive selection or scoring. The mandatory [Problem–Solution Alignment Gate](problem-solution-alignment.md) adds eight semantic checks and counterfactual validation after research; it complements (does not replace) the eight rules below.
 
 ## Eight mandatory rules
 
@@ -37,9 +37,11 @@ Apply only relevant checks; a neutral architectural question need not invent a t
 - [ ] Walk through expected normal and adverse paths with concrete sample inputs; verify transaction/state transitions, results and failure behavior. For concurrency, check a feasible interleaving; for migration, check old/new compatibility if relevant.
 - [ ] Exactly one defensible key for single choice; exact stated number of correct choices for multiple choice; plausible but distinguishable distractors under the stated assumptions. For open tasks, allow defensible alternatives and request evidence aligned with declared competency/rubric.
 - [ ] No misleading baseline, hidden necessary assumption, leaked key, grading anchors or hints; intentional defects follow rule 8 and are appropriate for the requested mode.
+- [ ] Problem–Solution Alignment Gate passed: actual baseline guarantees and failure trace established; necessity/sufficiency and no-change alternative checked; each option/rubric mapped to the stated requirements; responsibilities separated.
+- [ ] Primary difficulty matches reconstructed valid adaptive state or a documented explicit learner override; displayed level and actual calibrated scope agree.
 - [ ] All applicable layer checks pass. If any item fails, revise and repeat; issue only after passing.
 
-For a defect discovered after issuance, acknowledge it. If it makes the question ambiguous, changes the expected answer, or undermines the assessed evidence, void it without scoring or difficulty/review/coverage transition and provide a validated replacement per [adaptive-learning.md](adaptive-learning.md). If only an incidental name needs clarification and the question remains unambiguous, clarify neutrally before collecting a final answer; if feedback reveals the key, do not count a subsequent answer as independent. Do not retroactively alter saved history without the existing correction/consent process.
+For a defect discovered after issuance, acknowledge it. If it makes the question ambiguous, changes the expected answer, introduces a nonexistent problem, or undermines the assessed evidence (including an unrequested wrong difficulty), void it without scoring or difficulty/review/coverage transition and provide a validated replacement per [adaptive-learning.md](adaptive-learning.md). If only an incidental name needs clarification and the question remains unambiguous, clarify neutrally before collecting a final answer; if feedback reveals the key, do not count a subsequent answer as independent. Do not retroactively alter saved history without the existing correction/consent process.
 
 ## Mentor-only examples (not a question bank)
 
