@@ -16,6 +16,8 @@ For multiple choice, deduplicate selected labels; parse case insensitive and all
 
 After answer show verdict, score (/100, one decimal if necessary), correct option(s) or rubric, brief explanation including why other options fail or what is missing, and actual competency level change(s). Give a compact takeaway. Do not treat a partial multiple-choice guess as a fully correct answer even if its percentage exceeds an essay threshold.
 
+Before issuing any new question or replacement, apply the mandatory private [production-grade question design](production-grade-question-design.md) checklist after selection. Fix invalid artifacts or ambiguous keys without changing the selected competency, level, format or rotation metadata. Defective issued questions follow the existing void rules; no score or progression is awarded for a void. Do not expose the quality check or answer key.
+
 ## Per-competency state and transition
 
 For each of the 15 IDs in competency-map.md, maintain current difficulty D (integer 1–10, default 3), number of independent finalized attempts, last result, raw rolling evidence, last attempt date, and due review date. The level is the difficulty for the next question targeting that ID, not a percentage or official readiness rating.
