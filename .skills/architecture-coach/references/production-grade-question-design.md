@@ -2,6 +2,8 @@
 
 Use this mandatory quality gate for every newly generated Architecture Coach exercise (quiz, essay, design case, review, coding, debugging, refactoring, remediation, and each full-stack phase). It applies to DB, backend (BE), frontend (FE), API, end-to-end, and infrastructure. It is not a new competency, score, difficulty modifier, or rotation rule. It does not apply to the separate CPSA-F workflow.
 
+Use [repository-driven practice](repository-driven-practice.md) as the preceding evidence workflow: inspect implementation, tests, applicable issue/PR and context where accessible; use its explicit fallback if necessary. Apply its additional research checks privately alongside this existing checklist. Neither workflow changes adaptive selection or scoring.
+
 ## Eight mandatory rules
 
 1. **Naming convention.** Follow the selected stack's idiomatic conventions or an explicitly supplied repository convention. Use business-meaningful, consistent names for entities, tables, columns, classes, methods, parameters, endpoints, events, UI state and configuration. Match name, type, units, and cardinality: a Boolean flag may be `is_available`; a count is `available_seat_count`, not `available`. Do not impose one casing convention across every technology (e.g. SQL snake_case, C# PascalCase for public members, Java/TypeScript camelCase for methods). Follow the actual project when known.
