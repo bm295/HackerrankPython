@@ -58,3 +58,7 @@ When teaching optimistic retries, a fresh context or deliberate reload/merge of 
 - [ ] Viable alternatives were compared under identical constraints; the selected question type is unambiguous, with no answer or research hint exposed.
 - [ ] The [Problem–Solution Alignment Gate](problem-solution-alignment.md) passed using the inspected baseline, implicit framework guarantees and concrete counterfactuals. An upstream patch is not proof the adapted baseline has the same problem.
 - [ ] The existing Production-Grade Quality Gate passed. Feedback will disclose evidence and limits, not fabricated test runs.
+
+## Modern .NET persistence evidence
+
+For an applicable selected EF Core DB/BE/API persistence exercise, use [modern-persistence-practice.md](modern-persistence-practice.md) as the additional contextual research and quality gate. Inspect the actual repository/UoW call chain and provider-backed test scope; distinguish conditional LINQ updates, tracked optimism and stored procedures. Do not change the selected topic, format or difficulty for evidence convenience. Explicitly disclose survey scope and test execution limits in feedback.
