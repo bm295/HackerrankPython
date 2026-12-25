@@ -56,4 +56,5 @@ When teaching optimistic retries, a fresh context or deliberate reload/merge of 
 - [ ] Relevant caller/transaction/contract and test assertions were checked where accessible, and issue/PR status is accurately classified.
 - [ ] The exercise is original, idiomatic for its selected stack, and preserves the actual business invariant; an upstream pattern is not treated as universally correct.
 - [ ] Viable alternatives were compared under identical constraints; the selected question type is unambiguous, with no answer or research hint exposed.
+- [ ] The [Problem–Solution Alignment Gate](problem-solution-alignment.md) passed using the inspected baseline, implicit framework guarantees and concrete counterfactuals. An upstream patch is not proof the adapted baseline has the same problem.
 - [ ] The existing Production-Grade Quality Gate passed. Feedback will disclose evidence and limits, not fabricated test runs.
