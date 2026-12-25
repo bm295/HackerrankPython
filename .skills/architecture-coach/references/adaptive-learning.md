@@ -18,6 +18,8 @@ After answer show verdict, score (/100, one decimal if necessary), correct optio
 
 Before issuing any new question or replacement, apply the mandatory private [production-grade question design](production-grade-question-design.md) checklist after selection. Fix invalid artifacts or ambiguous keys without changing the selected competency, level, format or rotation metadata. Defective issued questions follow the existing void rules; no score or progression is awarded for a void. Do not expose the quality check or answer key.
 
+After adaptive selection and rotations, use [repository-driven practice](repository-driven-practice.md) to ground the exercise in checked implementation and tests or its explicit fallback, then pass the Production-Grade Quality Gate. Keep source provenance and the key private until feedback. Source popularity, accessibility, or code similarity must not affect the scoring, selection weights, review dates or the existing history schema.
+
 ## Per-competency state and transition
 
 For each of the 15 IDs in competency-map.md, maintain current difficulty D (integer 1–10, default 3), number of independent finalized attempts, last result, raw rolling evidence, last attempt date, and due review date. The level is the difficulty for the next question targeting that ID, not a percentage or official readiness rating.
