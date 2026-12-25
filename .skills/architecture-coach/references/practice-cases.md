@@ -46,6 +46,8 @@ For API cases, use the scoped deliverables and failure probes in [api-contract-d
 
 ## Quiz and short essay variation
 
+Before using a seed, use [repository-driven practice](repository-driven-practice.md) to find a matching implementation/test mechanism or documented fallback. Consult the [checked source catalog](repository-evidence-catalog.md) but expand it dynamically across domains and stacks. Do not copy upstream artifacts as ready-made questions; preserve real technical tensions while producing original, scoped examples and plausible alternatives.
+
 Treat all seeds as starting points, never ready-to-issue questions. Apply the mandatory [production-grade question design](production-grade-question-design.md) checklist to the generated artifact and its key/rubric. Scope names, entity grain, constraints and examples to the actual domain; do not expose the checklist or mentor-only examples before an attempt.
 
 Turn any seed into one focused question on a single competency. Use four labeled options for single-choice; use 4–6 for multiple-choice and state the exact selection count. Create original plausible distractors tied to the facts and ensure a unique defensible key before showing the question. In a short essay, ask for one specific decision and supporting reasoning. Make the scenario materially different when revisiting a misconception; don't just shuffle choices. Do not expose the seed's suggested approach or answer prior to the attempt.
