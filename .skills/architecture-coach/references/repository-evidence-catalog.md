@@ -57,3 +57,7 @@ Initial inspection: 2026-12-25 (Vietnam local date). These are pinned starting p
 ## Expand the research pool dynamically
 
 Select the competency/domain/layer first and then find suitable maintained projects for the technology and scenario. The initial entries cover the six layers through separate technical mechanisms, not all ten business domains. For new domains or stacks, resolve and inspect comparable repositories (e.g. PostgreSQL engine, Angular, ASP.NET Core, Django, Spring, OpenTelemetry, Argo CD, or domain-specific applications) before making any concrete claim; these names are discovery candidates, not verified entries. Prefer real unit/integration/E2E assertions and issue-linked patches where relevant. Revalidate sources rather than reusing their examples verbatim.
+
+## Modern .NET persistence survey
+
+See [modern-persistence-practice.md](modern-persistence-practice.md#repository-survey--inspected-2026-12-25-vietnam-date) for pinned fintech, inventory, e-commerce and EF Core framework implementation/test evidence, including direct conditional ExecuteUpdateAsync, Repository/Unit of Work, optimistic concurrency and stored procedure mapping. Distinguish application evidence from framework tests, mocked/sequential tests from real-provider concurrency, and sample projects from production systems.
