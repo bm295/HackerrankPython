@@ -71,6 +71,8 @@ Given feasible concrete (language, stack) pairs that address the layer and quest
 
 ## Practice methods and grading
 
+Apply [repository-driven practice](repository-driven-practice.md) for all layers and phases: inspect actual caller/contract, framework/provider conventions and relevant tests; use original domain-specific code. Prefer idiomatic application service and ORM operations for backend drills, actual state/cancellation and contract behavior for FE/API, and real reconciliation or rollout artifacts for infrastructure. Preserve the selected stack and feature across phases; compare alternatives against the stated constraints rather than repository popularity.
+
 Use the mandatory [production-grade question design](production-grade-question-design.md) rules and layer checklist for every exercise and full-stack phase. Keep artifacts idiomatic, names/types/units consistent across layers, and business invariants explicit. Use scoped excerpts without unrelated accidental defects; deliberate faulty baselines are allowed only in the diagnosis/review/refactoring contexts described there.
 
 Coding: provide a small function/class/SQL/component skeleton, inputs, constraints and observable acceptance criteria. Request implementation and tests or a concrete test plan plus architectural justification. Debugging: provide synthetic minimal code/config, logs/trace, expected versus actual behavior; ask root cause, evidence, minimal correction and regression test. Refactoring: provide a plausible design/code smell and behavioral constraints; ask improvement, incremental migration/rollback, characterization tests and costs. Do not expose root cause or solution before the attempt.
