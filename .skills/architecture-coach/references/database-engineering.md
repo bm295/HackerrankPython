@@ -49,6 +49,8 @@ Select exactly one primary DB subtopic for a primary db-layer question. The cove
 
 ## Difficulty ladder and artifacts
 
+Apply the mandatory [production-grade question design](production-grade-question-design.md) gate for each primary DB question. Verify entity grain, names and types, key/relationship/constraint completeness, dialect and scenario consistency; declare omitted reference tables. For a faulty baseline in a diagnosis/review/refactoring exercise, ensure its constraints and configuration actually permit the stated failure.
+
 | Level | Evidence to request (scale to question type, not every item) |
 |---|---|
 | 1–2 | Interpret one constraint, predicate, simple index, one plan node or lock wait; recognize what measurement is missing. |
