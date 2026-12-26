@@ -20,6 +20,9 @@ def domains_from_history(history):
     for row in history:
         if not isinstance(row, dict):
             raise ValueError("invalid history record")
+        # Match the documented non-void issue sequence and other rotation helpers.
+        if row.get("status") in ("void", "retry", "walkthrough"):
+            continue
         qid, domain = row.get("id"), row.get("domain", UNKNOWN)
         if not isinstance(qid, str) or not qid.strip():
             raise ValueError("question ID required")
