@@ -76,3 +76,7 @@ The helper also accepts `{"action":"replay","attempts":[...]}` with canonical, o
 - SD5 at 10 correct → 10; LD1 at 1 incorrect → 1. Repeating an already graded attempt or revising after feedback has no effect.
 - Case primary AR1=5, secondary AR3=7; scores AR1=3, AR3=1 → AR1 next 6, AR3 next 6; overall partial with 50%, independent level changes separate.
 - A wrong SD3 answer today triggers lower-level unseen SD3 remediation; if SD1 review is overdue, select it after one remediation. Dates update from completion, not question creation.
+
+## API grading-correction replay check
+
+Use the AC-20261226-004 regression from [problem-solution-alignment.md](problem-solution-alignment.md) when a valid API answer was misgraded by confusing recommended conventions with mandatory requirements. Correct the original logical attempt only if the original task and rubric support finalized grading; otherwise keep feedback provisional or VOID an invalid exercise. For a synthetic LD2 attempt on 2026-12-26 at level 3, an incorrect verdict would give level 2 and review 2026-12-27; a justified correction to partially correct gives level 3 and review 2026-12-29, with one independent attempt. If later valid attempts exist, replay them from the corrected state, preserving original dates and genuine overrides. No second delta, new independent attempt, extra rotation, newly invented rubric, or synthetic history row. The example is a replay test, not an automatic grade for any actual submission.
