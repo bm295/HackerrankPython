@@ -89,3 +89,36 @@ Synthetic reconstruction of the stated shipment cancellation requirements, not a
 Counterfactual: hold application behavior constant and compare generic 400 plus distinct codes against 404/409 plus codes for actual rejections. Both satisfy the original consumer distinction, but have different protocol precision; require exact statuses only when contract/standards do. Removing the success response for Pending or already Cancelled violates the explicit success contract even when database state is correct. Changing numeric codes to symbolic strings does not solve either failure. Do not invent a persistence defect to justify mapping changes.
 
 Grading regression: an all-400 submission with distinct numeric codes has three acceptable rejection mappings and two invalid success mappings under this scope. Credit the valid rejection mappings; do not infer that 3/5 is an automatic 60%, nor prescribe 2/4 solely from the count. Apply the declared rubric and critical-failure anchors; where a multi-competency case was mislabeled or dimensions were not properly declared, use provisional feedback or VOID as appropriate under the existing assessment/issuance policy, not a retroactive format change. For a valid finalized attempt mistakenly graded, correct that same attempt and replay. Example for state replay only: LD2 starts 3, an original incorrect verdict gives 2 and next-day review; a justified correction to partially correct restores 3 and a three-day review from the original date, count remains one. This example does not automatically determine the actual learner's grade. Test replay with subsequent valid attempts and unaffected IDs; do not write synthetic entries to study history.
+
+## Implementation review regression: AC-20261226-008 (mentor only)
+
+Synthetic regression fixture for question design, not a learner grade or ledger entry. The original three-dimension notification-channel case required writing routine C# interfaces/classes. Preserve LD3 primary at its selected level, LD1 and LD4 secondary, design-case format, domain and stack; the same exercise should assess human review, not manual boilerplate. An unanswered historical exercise is not automatically wrong or VOID merely because the learner prefers review; any replacement/regrade follows existing consent, attempt and rotation rules.
+
+Scope: in-process notification dispatch, channels must be extensible without changing NotificationService, each channel must use its own validation and retry policy, no microservice split required. Assume each sender is registered once, the registry rejects unknown channels explicitly, validation executes before retry, and supplied provider/policy contracts handle transient failures only. Delivery idempotency and other production concerns are out of scope unless required. Supply relevant implementation, DI registration and contracts; omit unrelated provider internals explicitly.
+
+- **Reject question design:** ask to write routine interface, implementations, factory and DI registration from scratch where reviewing these would test the same LD3/LD1/LD4 evidence.
+- **Accept question design:** show a simulated PR with polymorphic sender selection, per-channel validation, and one shared retry policy; ask the learner to review requirements, responsibilities, minimal corrections and three regression/acceptance tests. No solution in prompt.
+- **Request changes fixture:** shared retry policy applies the same settings across all channels, despite the separate-policy requirement. Existing registry/dispatch already satisfies extension; demanding Factory, microservices or unrelated layers is not a valid blocker. Correct the scoped implementation by resolving the policy for the selected channel (or delegating it to the channel implementation); preserve existing valid selection and validation. Verify new channel registration requires no NotificationService change, each channel uses its configured validation/retry, and unknown channel behavior stays defined. Provide the complete corrected slice and configuration after grading, not before.
+- **Approve control:** same proposal with correctly selected channel-specific policies and validation and all stated contracts satisfied. Accept approve/no change, even without a Factory or microservices. Optional improvements cannot be required for full credit.
+- **Counterfactual:** swapping only the shared retry policy for the correct per-channel resolution removes the stated violation. Removing a hypothetical extra Factory or new microservices does not reintroduce it. A no-change answer fails only in the shared-policy case, not the valid control.
+- **Assessment:** use existing LD3/LD1/LD4 rubric and transitions, no independent credit for supplied code, no penalty for declining to type boilerplate. Grade review decision, reasoning and verification evidence. Explicitly requested manual coding remains supported. Keep this synthetic fixture out of study history.
+
+Illustrative mentor-only C# slice for the two controls (interface implementations/provider internals supplied by contract; cancellation propagation explicit). Assume a registry constructed from DI registrations rejects duplicates at startup; lookup rejects an unknown channel. A sender validates before its asynchronous send, and retry settings differ for Email and Sms. In the defective proposal the coordinator calls a single shared policy instead of the selected registration's policy; the valid control is:
+
+```csharp
+public sealed record ChannelRegistration(
+    INotificationSender Sender, IRetryPolicy Retry);
+
+public sealed class NotificationService(IChannelRegistry registry)
+{
+    public async Task SendAsync(Notification notification, CancellationToken ct)
+    {
+        ChannelRegistration channel = registry.Resolve(notification.Channel);
+        channel.Sender.Validate(notification);
+        await channel.Retry.ExecuteAsync(
+            token => channel.Sender.SendAsync(notification, token), ct);
+    }
+}
+```
+
+The registry is an existing abstraction that resolves channel registrations, not a mandatory new pattern. In this fixture the sender exposes synchronous validation and asynchronous send, the policy accepts a cancellation-aware callback, and each DI registration pairs one sender with that channel's configured retry policy. The faulty variant has the same registry, validation, interfaces, and behavior except for the shared policy invocation. Assert the review decisions against these two variants, not the presence of a pattern name.
