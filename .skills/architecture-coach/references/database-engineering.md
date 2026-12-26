@@ -56,12 +56,14 @@ Apply the mandatory [production-grade question design](production-grade-question
 | Level | Evidence to request (scale to question type, not every item) |
 |---|---|
 | 1–2 | Interpret one constraint, predicate, simple index, one plan node or lock wait; recognize what measurement is missing. |
-| 3–4 | Small schema/query or before/after plan with explicit row counts; choose a migration ordering, diagnose one blocker or write one transaction and test. |
+| 3–4 | Small schema/query or before/after plan with explicit row counts; choose a migration ordering, diagnose one blocker or review one supplied transaction and test. |
 | 5–6 | Skew, selective/nonselective parameters, estimated-vs-observed discrepancy, conflicting read/write objectives, mixed-version migration or two concurrent sessions; quantify and verify. |
 | 7–8 | Multi-tenant workload, spill/long lock chain, live backfill under write load, replication lag/failover with recovery gates; compare alternatives and validate regressions. |
 | 9–10 | Compound incident or migration across rolling deployments with SLO, RPO/RTO, cost/team limits, failure injection/reconciliation and rollback/roll-forward; solve in milestones. |
 
 Use **synthetic** schema, query, data distribution/row count, indexes, relevant engine version/settings, plan snippet or timeline and workload metrics when needed. State which numbers are assumptions vs measured artifacts. Ask for evidence adapted to the exercise: diagnosis/hypothesis, scoped SQL/design/change plan, correctness/invariant and trade-off, safe verification and rollback. An execution plan question should give enough inputs (plan nodes with hierarchy, estimates, actual rows/loops where observed, predicates, parameter values and reads/time as applicable); never imply the highest displayed estimated cost or scan is proof of root cause. Explain missing data or uncertainty after grading. A deadlock question should show at least two sessions with held/requested resources and ordering; distinguish blocking without a cycle. Migration questions should state old/new readers/writers, data size, deploy order and downtime/data-loss constraints; require compatibility, resumption, validation and irreversible-change handling. Tuning questions compare a baseline and proposed experiment under representative parameter distributions and concurrent read/write load; don't promise speedups without measurement.
+
+Prefer reviewing a supplied SQL statement, schema/migration proposal, execution plan, transaction or operational change and its relevant test artifacts. Ask for a requirement-linked approve/request-changes decision, minimal correction and verification; do not require routine DDL/SQL boilerplate unless manual coding was explicitly requested. The artifact may already be correct. After assessment supply corrected scoped SQL/configuration and relevant tests if needed, without claiming execution. Preserve DB engine/topic rotation and all existing competency evidence.
 
 ## Engine-specific evidence (verify feature availability against version/edition)
 
