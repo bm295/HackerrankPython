@@ -39,6 +39,32 @@ def grade_choice(kind, options, key, selected):
             "selection_count": len(chosen), "count_mismatch": len(chosen) != len(correct)}
 
 
+def grade_review_decision(options, key, selected, decision_key, decision):
+    """Grade one structured, single-competency review after both parts are final."""
+    decisions = {"approve", "request changes"}
+    if not all(isinstance(v, str) and v.strip().lower() in decisions
+               for v in (decision_key, decision)):
+        raise ValueError("Decision must be Approve or Request Changes")
+    offered, correct, chosen = labels(options), labels(key), labels(selected)
+    if len(offered) != len(options) or not 6 <= len(offered) <= 10:
+        raise ValueError("Review reasoning requires 6–10 distinct options")
+    if len(correct) != len(key) or not correct or not correct < offered:
+        raise ValueError("Review reasoning requires a nonempty key and at least one distractor")
+    if not chosen <= offered:
+        raise ValueError("Clarify unrecognized reasoning selections")
+    # An explicitly finalized empty list is valid; a missing list is not.
+    tp, fp = len(chosen & correct), len(chosen - correct)
+    reasoning = max(Fraction(0), Fraction(tp - fp, len(correct)))
+    decision_correct = decision.strip().lower() == decision_key.strip().lower()
+    fraction = (Fraction(1, 4) if decision_correct else Fraction(0)) + Fraction(3, 4) * reasoning
+    exact = decision_correct and chosen == correct
+    verdict = "correct" if exact else "partially correct" if fraction > 0 else "incorrect"
+    return {"verdict": verdict, "raw_score": str(4 * fraction),
+            "score_fraction": str(fraction), "score_percent": round(float(fraction * 100), 1),
+            "decision_correct": decision_correct, "reasoning_fraction": str(reasoning),
+            "tp": tp, "fp": fp, "missed": len(correct - chosen)}
+
+
 def transition(difficulty, verdict, status, local_date):
     if type(difficulty) is not int or not 1 <= difficulty <= 10:
         raise ValueError("Difficulty must be an integer in [1, 10]")
@@ -296,6 +322,9 @@ def main():
         action = request["action"]
         if action == "choice":
             result = grade_choice(request["type"], request["options"], request["key"], request["selected"])
+        elif action == "review_decision":
+            result = grade_review_decision(request["options"], request["key"], request["selected"],
+                                           request["decision_key"], request["decision"])
         elif action == "transition":
             result = transition(request["difficulty"], request["verdict"], request["status"], request["date"])
         elif action == "replay":
