@@ -23,6 +23,8 @@ Read this before generating every new Architecture Coach question, including rev
 6. If live source access fails, attempt another suitable repo or reliable version-matched official docs. If still unavailable, use an explicitly identified previously verified pinned artifact (label historical) or an original fundamentals-only scenario; never claim it is freshly repository-verified. State the limited provenance without revealing the answer, and if the user explicitly requires new real-repository evidence, ask for accessible source instead of silently substituting. Do not block ordinary coaching when a valid neutral exercise remains possible.
 7. After submission, evaluate using the existing rubric and difficulty transitions, explain production trade-offs, and provide 1–3 relevant checked links (path/commit/PR/test) with observed-versus-inferred qualifications. If a referenced issue was merely reported, say so. Do not change scores based on popularity, source availability, or similarity to upstream code; accept any justified answer meeting the declared requirements.
 
+For implementation-first questions, research the already selected context, then adapt it into an original, simulated agent submission that is complete enough to review. Inspect relevant tests and configuration as well as code; valid submissions are as important as defective ones. Do not copy an upstream patch as the only acceptable solution, or invent an issue to justify a requested change. After grading, link inspected evidence and present corrected scoped code/configuration/tests only where required, with execution and provenance limits. Explicit manual coding requests remain supported.
+
 ## Layer coverage
 
 | Layer | Research target and real-world evidence to inspect |
