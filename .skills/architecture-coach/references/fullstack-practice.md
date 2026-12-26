@@ -13,7 +13,7 @@ The aim is architectural reasoning backed by code, not syntax memorization. This
 | architecture api | api |
 | architecture integration | e2e |
 | architecture infrastructure | infrastructure |
-| architecture coding [layer/language] | Write a scoped implementation and verification |
+| architecture coding [layer/language] | Review a supplied implementation and verification; write code when explicitly requested |
 | architecture debugging [layer/language] | Diagnose a supplied symptom/artifact and propose a validated fix |
 | architecture refactoring [layer/language] | Improve a supplied artifact without breaking observable behavior |
 | architecture stack progress | Read-only coverage and evidence report; no new question |
@@ -63,9 +63,9 @@ Given feasible concrete (language, stack) pairs that address the layer and quest
 | Phase / primary layer | Suggested exercise |
 |---|---|
 | 1 db | Model entities/access patterns, enforce an invariant and show a transaction/query or migration test. |
-| 2 backend | Implement one domain/application operation; address concurrency/transaction boundary, testability and error handling. |
+| 2 backend | Review a supplied domain/application operation; assess concurrency/transaction boundary, testability and error handling. |
 | 3 api | Specify observable contract, client replay/conflict handling and representative consumer/provider tests. |
-| 4 frontend | Implement a component/state transition with loading, conflict and stale response handling; verify user-visible behavior. |
+| 4 frontend | Review a supplied component/state transition with loading, conflict and stale response handling; verify user-visible behavior. |
 | 5 e2e | Connect UI, API, BE and DB; trace lost-response or partial failure; test security and consistency. |
 | 6 infrastructure | Design smallest safe release/telemetry/rollback plan with one failure/quality experiment. |
 
@@ -75,7 +75,7 @@ Apply [repository-driven practice](repository-driven-practice.md) for all layers
 
 Use the mandatory [production-grade question design](production-grade-question-design.md) rules and layer checklist for every exercise and full-stack phase. Keep artifacts idiomatic, names/types/units consistent across layers, and business invariants explicit. Use scoped excerpts without unrelated accidental defects; deliberate faulty baselines are allowed only in the diagnosis/review/refactoring contexts described there.
 
-Coding: provide a small function/class/SQL/component skeleton, inputs, constraints and observable acceptance criteria. Request implementation and tests or a concrete test plan plus architectural justification. Debugging: provide synthetic minimal code/config, logs/trace, expected versus actual behavior; ask root cause, evidence, minimal correction and regression test. Refactoring: provide a plausible design/code smell and behavioral constraints; ask improvement, incremental migration/rollback, characterization tests and costs. Do not expose root cause or solution before the attempt.
+Coding: default to a supplied, complete scoped agent-style implementation (function/class/SQL/component) with inputs, constraints and observable acceptance criteria. Request approval or changes, requirement-linked evidence and a concrete test plan; only provide a skeleton or require manual implementation when explicitly requested or essential to assess a nontrivial logic decision. For all methods, a valid submission may need no changes. Apply [implementation-first review](../SKILL.md#implementation-first-review-default-question-design) across the six layers, architecture and testing; provide corrected scoped code after assessment when necessary. Debugging: provide synthetic minimal code/config, logs/trace, expected versus actual behavior; ask root cause, evidence, minimal correction and regression test. Refactoring: provide a plausible design/code smell and behavioral constraints; ask improvement, incremental migration/rollback, characterization tests and costs. Do not expose root cause or solution before the attempt.
 
 These are practice **methods**, not new graded types. For an explicit method default to short essay (one primary ID, code/diagnostic reasoning accepted), longer design case when requested (3–5 IDs), or architecture review when requested (1–5 IDs). Keep exact existing choice-question rules if explicitly asked for a quiz (e.g., choose a bug fix). Label explicit methods dedicated format, not part of the mixed cycle. In unrestricted practice, instantiate essay/case/review with code when relevant; preserve the existing mixed type cycle. Specify evidence before answer, grade code behavior against declared competency and existing 0–4 rubric; correctness, edge cases, boundaries, trade-offs, verification are evidence, not additional scores. Do not deduct arbitrary syntax points; syntax/compilation defects matter when they prevent required behavior. For short drills scope to one small change, for harder tasks combine realistic constraints and failure cases; apply the existing difficulty calibration. Use safe isolated synthetic examples and only execute learner code with authorization and a suitable controlled environment. Report static reasoning vs actual compile/test results explicitly; do not invent benchmark/test evidence. Give a reference implementation only after the attempt or requested walkthrough.
 
