@@ -20,6 +20,8 @@ Before issuing any new question or replacement, apply the mandatory private [pro
 
 After adaptive selection and rotations, use [repository-driven practice](repository-driven-practice.md) to ground the exercise in checked implementation and tests or its explicit fallback, then pass the Production-Grade Quality Gate. Keep source provenance and the key private until feedback. Source popularity, accessibility, or code similarity must not affect the scoring, selection weights, review dates or the existing history schema.
 
+Implementation-first review is the default presentation for suitable exercises, after the existing selection and repository-driven research. Provide the agent-style artifact and ask for a review decision or evidence in the already selected format; a simulated PR review can be single choice, multiple choice, short essay, design case or architecture review. Do not convert it into the architecture-review format merely because it involves review. Explicit manual coding requests remain valid. Difficulty increases by reasoning complexity, not code volume; no new method metadata, score, format cycle, or competency. Assess only the learner's independent review, not the supplied artifact. See [the generation rules](../SKILL.md#implementation-first-review-default-question-design) and [assessment](assessment.md#assess-implementation-review-under-the-existing-rubric).
+
 ## Per-competency state and transition
 
 For each of the 15 IDs in competency-map.md, maintain current difficulty D (integer 1–10, default 3), number of independent finalized attempts, last result, raw rolling evidence, last attempt date, and due review date. The level is the difficulty for the next question targeting that ID, not a percentage or official readiness rating.
