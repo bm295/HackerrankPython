@@ -24,6 +24,19 @@ Before final grading, verify that the applicable Execution Context Completeness 
 
 After a finalized attempt, explain why the decision is justified, identify actual failed/fulfilled requirements, and include the complete corrected scoped implementation (or equivalent technical artifact) when necessary, with relevant tests or test plan and explicit execution limits. Preserve working code when no change is needed. Withhold the correction and answer key until the attempt or an explicitly requested walkthrough. Calibrate the same existing rubric to the selected difficulty: deeper failure reasoning and evidence, not more code to type.
 
+## Assess Review Decision + Reasoning Selection
+
+For the explicitly issued structured variant in the existing focused single-competency review format, score the learner's two finalized selections together; this is not a new competency or independent reasoning score. Keep the ordinary choice formulas and open 0–4 anchors unchanged for all other formats. The learner need not write prose or code to earn full credit in this variant.
+
+Let D = 1 for the correct decision (Approve or Request Changes), otherwise 0. Let K be the private number of correct reasoning options (at least one correct and one distractor among 6–10); TP is selected correct options, FP is selected distractors. Deduplicate case-insensitively.
+
+- Reasoning fraction R = max(0, (TP − FP) / K). Omitted reasons earn nothing; wrong choices subtract equally; no negative reasoning score.
+- Overall fraction S = (D + 3 × R) / 4; display 100 × S as score and retain 4 × S as exact raw competency evidence (/4). Decision is worth 25%, reasoning 75%. Full score only if decision correct and selected set exactly equals key.
+- Verdict: exact decision and reasoning set = correct; otherwise positive S = partially correct; S = 0 = incorrect. Use the exact-match choice-style verdict, not rounded points or the open essay integer anchors. In particular even 75% with wrong decision cannot increase difficulty. Apply the existing per-ID transition and due-date rule once.
+- No announced K, selection limit or target count; a finalized empty selection gets R=0, whereas an absent selection or missing decision stays pending and earns no score/transition. Clarify unknown labels, ambiguous or unfinalized submissions. If the learner explicitly skips, use existing skip policy. Collect both parts without any feedback or clues before final submission.
+- After submission disclose expected decision, every reason's validity and rationale, selected/omitted/wrong options, exact composite score and appropriate minimal implementation/verification. If baseline valid, retain it. For a defective review, provide the corrected scoped artifact. Do not count AI-provided reasons as learner-written evidence; selection is the assessed behavior.
+- Keep earlier attempts governed by the format originally issued. AC-20261226-011 follow-up reasoning after the key was revealed is a retry, never a retroactive regrade or second independent transition. Use the existing VOID/correction and consent rules when genuinely applicable.
+
 ## API contract evidence (when relevant)
 
 Use [api-contract-design.md](api-contract-design.md) to identify evidence under the already declared competency dimensions. LD2: behavior, resource semantics, invariants and explicit error/conflict cases; SD2/SD3: concurrency, atomic replay, partial/async failure and recovery; SD4: bounded work, access pattern and measurable cost; LD4: consumer/provider compatibility and negative tests; AR3/AR4: alternatives, observable compatibility, staged changes and rollback. Reward justified alternatives, not a checklist of technologies. An unhandled duplicate side effect or lost update is a critical invariant failure only when the stated requirement makes it one. Apply the existing 0–4 anchors and choice scoring unchanged; never add a domain or API-specific score. For domain rotation, report breadth separately; no penalty for an unfamiliar domain beyond the actual answer quality.
@@ -48,7 +61,7 @@ Use [database-engineering.md](database-engineering.md) for DB topic-specific evi
 
 ## Progress view
 
-For each of 15 competency IDs, show number of eligible independent case attempts; rolling score (mean of most recent five distinct eligible raw scores (including fractional choice scores) × 25); difficulty range; band and evidence. A single case may assess several competencies, but count at most once per competency per independent case. Never average missing data as zero. Use chronological session/attempt order; exclude retries, assistance, walkthroughs and duplicate IDs.
+For each of 15 competency IDs, show number of eligible independent case attempts; rolling score (mean of most recent five distinct eligible raw scores (including fractional choice and structured review scores) × 25); difficulty range; band and evidence. A single case may assess several competencies, but count at most once per competency per independent case. Never average missing data as zero. Use chronological session/attempt order; exclude retries, assistance, walkthroughs and duplicate IDs.
 
 Bands are coaching heuristics, not pass probabilities:
 
