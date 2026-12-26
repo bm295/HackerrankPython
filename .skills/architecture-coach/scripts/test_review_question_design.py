@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import unittest
 
-from adaptive import issue_guard, replay
+from adaptive import grade_choice, grade_review_decision, issue_guard, replay, transition
 from domain_rotation import domains_from_history
 from stack_rotation import history_records
 from db_rotation import records
@@ -145,6 +145,104 @@ class ExecutionContextTests(unittest.TestCase):
         db_void = dict(history[-1], id="synthetic-db-void", layer="db",
                        dbtopic="concurrency", dbengine="postgresql")
         self.assertEqual(records(history + [db_void]), records(prior))
+
+
+class StructuredReviewTests(unittest.TestCase):
+    OPTIONS = list("ABCDEFGH")
+    KEY = list("BCEG")
+
+    def grade(self, decision, selections, expected="Approve"):
+        return grade_review_decision(self.OPTIONS, self.KEY, selections, expected, decision)
+
+    def test_ac_011_exact_and_partial_composite(self):
+        full = self.grade(" approve ", ["g", "b", "c", "e", "B"])
+        self.assertEqual((full["score_percent"], full["raw_score"], full["verdict"]),
+                         (100, "4", "correct"))
+        for chosen in (list("BCE"), list("ABCEG")):
+            partial = self.grade("Approve", chosen)
+            self.assertEqual((partial["score_fraction"], partial["raw_score"],
+                              partial["verdict"]), ("13/16", "13/4", "partially correct"))
+        wrong_decision = self.grade("Request Changes", self.KEY)
+        self.assertEqual((wrong_decision["score_percent"], wrong_decision["verdict"]),
+                         (75, "partially correct"))
+
+    def test_both_decisions_and_unrestricted_subsets(self):
+        self.assertEqual(self.grade("Request Changes", self.KEY, "Request Changes")
+                         ["score_percent"], 100)
+        self.assertEqual(self.grade("Approve", self.OPTIONS)["score_percent"], 25)
+        self.assertEqual(self.grade("Approve", [])["score_percent"], 25)
+        self.assertEqual(self.grade("Request Changes", list("ADFH"))["verdict"], "incorrect")
+        self.assertEqual(self.grade("Approve", ["B", "A", "D"])["reasoning_fraction"], "0")
+        self.assertEqual(self.grade("Request Changes", [])["score_percent"], 0)
+        # Vary hidden key size, including just one correct reason and nine.
+        for count, key in ((6, ["A"]), (10, list("ABCDEFGHI"))):
+            opts = list("ABCDEFGHIJ")[:count]
+            self.assertEqual(grade_review_decision(opts, key, key, "Approve", "Approve")
+                             ["score_percent"], 100)
+
+    def test_pending_invalid_and_key_validation(self):
+        for decision, selected in ((None, self.KEY), ("", self.KEY),
+                                   ("maybe", self.KEY), ("Approve", None),
+                                   ("Approve", ["Z"]), ("Approve", "BCEG")):
+            with self.assertRaises(ValueError):
+                self.grade(decision, selected)
+        for opts, key in ((list("ABCDE"), ["A"]), (list("ABCDEFGHIJK"), ["A"]),
+                          (list("ABCDEA"), ["A"]), (self.OPTIONS, []),
+                          (self.OPTIONS, self.OPTIONS), (self.OPTIONS, ["Z"]),
+                          (self.OPTIONS, ["A", "a"])):
+            with self.assertRaises(ValueError):
+                grade_review_decision(opts, key, [], "Approve", "Approve")
+
+    def test_exact_match_verdict_once_and_retry_no_transition(self):
+        initial = dict(question_id="AC-20261226-007", attempt_id="1",
+                       primary_id="SD3", date="2026-12-26", status="independent",
+                       dimensions={"SD3": "correct"})
+        # A fresh synthetic variant (not the actual historical open question).
+        result = self.grade("Approve", self.KEY)
+        row = dict(initial, question_id="synthetic-unseen-review",
+                   dimensions={"SD3": result["verdict"]})
+        state = replay([initial, row, row])
+        self.assertEqual((state["SD3"]["difficulty"], state["SD3"]["count"]), (5, 2))
+        self.assertEqual(state["SD3"]["due_date"], "2027-01-02")
+        self.assertEqual(len(state), 15)
+        for status in ("retry", "assisted", "unresolved", "void"):
+            self.assertEqual(replay([initial, dict(row, status=status)]), replay([initial]))
+        t = transition(4, self.grade("Request Changes", self.KEY)["verdict"],
+                       "independent", "2026-12-26")
+        self.assertEqual((t["after"], t["due_date"]), (4, "2026-12-29"))
+        # Historical AC-011 open response cannot be retroactively upgraded.
+        original = dict(initial, question_id="AC-20261226-011",
+                        dimensions={"SD3": "incorrect"})
+        retry = dict(original, attempt_id="2", status="retry",
+                     dimensions={"SD3": result["verdict"]})
+        self.assertEqual(replay([initial, original, retry]), replay([initial, original]))
+
+    def test_existing_choice_contract_unchanged(self):
+        self.assertEqual(grade_choice("multiple", list("ABCD"), ["A", "C"], ["A"])
+                         ["score_percent"], 50)
+        self.assertEqual(grade_choice("single", list("ABCD"), ["B"], ["B"])
+                         ["score_percent"], 100)
+        with self.assertRaises(ValueError):
+            grade_choice("multiple", self.OPTIONS, self.KEY, self.KEY)
+        with self.assertRaises(ValueError):
+            grade_choice("multiple", list("ABCD"), ["A", "C"], [])
+
+    def test_structured_gate_and_regression_documented(self):
+        skill = (ROOT / "SKILL.md").read_text()
+        gate = (ROOT / "references/production-grade-question-design.md").read_text()
+        assessment = (ROOT / "references/assessment.md").read_text()
+        adaptive = (ROOT / "references/adaptive-learning.md").read_text()
+        fixture = (ROOT / "references/problem-solution-alignment.md").read_text().split(
+            "## Structured review regression: AC-20261226-011")[1]
+        for text, markers in (
+                (skill, ("6–10", "no selection limit", "pending", "without feedback")),
+                (gate, ("no required correct count", "selection cap", "Execution Context Completeness")),
+                (assessment, ("25%", "75%", "exactly equals key", "retry")),
+                (adaptive, ("one logical attempt", "one transition", "no new rotation bucket")),
+                (fixture, ("Approve control", "Request changes control", "Counterfactual",
+                           "B,C,E,G", "retry", "out of study history"))):
+            for marker in markers:
+                self.assertIn(marker, text)
 
 if __name__ == "__main__":
     unittest.main()
