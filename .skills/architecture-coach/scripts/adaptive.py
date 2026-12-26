@@ -236,6 +236,46 @@ class AlignmentRegressionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             replay([original, {**original, "attempt_id": "A2"}])
 
+    def test_api_contract_regrade_corrects_original_attempt_and_due_date(self):
+        original = {"question_id": "AC-20261226-004", "attempt_id": "A1",
+                    "primary_id": "LD2", "status": "independent",
+                    "date": "2026-12-26", "dimensions": {"LD2": "incorrect"}}
+        corrected = {**original, "dimensions": {"LD2": "partially correct"}}
+        before = replay([original])
+        self.assertEqual((before["LD2"]["difficulty"], before["LD2"]["due_date"]),
+                         (2, "2026-12-27"))
+        after = replay([corrected, corrected])
+        self.assertEqual(after["LD2"],
+                         {"difficulty": 3, "count": 1, "last_result": "partially correct",
+                          "last_date": "2026-12-26", "due_date": "2026-12-29"})
+        self.assertTrue(issue_guard(after["LD2"]["difficulty"], 3)["allowed"])
+        self.assertFalse(issue_guard(after["LD2"]["difficulty"], 2)["allowed"])
+        with self.assertRaises(ValueError):
+            replay([original, corrected])
+
+    def test_api_contract_regrade_replays_later_evidence_preserving_other_ids(self):
+        original = {"question_id": "AC-20261226-004", "attempt_id": "A1",
+                    "primary_id": "LD2", "status": "independent",
+                    "date": "2026-12-26", "dimensions": {"LD2": "incorrect"}}
+        corrected = {**original, "dimensions": {"LD2": "partially correct"}}
+        later = {**original, "question_id": "synthetic-later", "date": "2026-12-28",
+                 "dimensions": {"LD2": "correct"}}
+        unrelated = self.row("synthetic-unrelated")
+        before = replay([original, unrelated, later])
+        after = replay([corrected, unrelated, later])
+        self.assertEqual((before["LD2"]["difficulty"], after["LD2"]["difficulty"]), (3, 4))
+        self.assertEqual((after["LD2"]["count"], after["LD2"]["due_date"]),
+                         (2, "2027-01-04"))
+        self.assertEqual({k: v for k, v in before.items() if k != "LD2"},
+                         {k: v for k, v in after.items() if k != "LD2"})
+        self.assertEqual(len(after), 15)
+
+    def test_api_contract_void_does_not_invent_a_grade(self):
+        invalid = {"question_id": "AC-20261226-004", "attempt_id": "A1",
+                   "primary_id": "LD2", "status": "void",
+                   "date": "2026-12-26", "dimensions": {"LD2": "incorrect"}}
+        self.assertEqual(replay([invalid]), replay([]))
+
     def test_exclusions_preserve_due_count_and_initial_level(self):
         first = self.row("first")
         excluded = [self.row(status, status=status) for status in EXCLUDED_STATUSES]
