@@ -15,6 +15,29 @@ Use [repository-driven practice](repository-driven-practice.md) as the preceding
 7. **Pre-generation validation.** Privately run the checklist below against the actual question, not just its source seed, before showing it. Walk through normal and relevant failure paths. Check the key by trying plausible counterexamples and verify each distractor or expected deliverable. Fix and recheck defects before issuance. If the assumptions cannot be reconciled, narrow scope or ask the necessary clarification instead of issuing an ambiguous question. Do not show the key, checklist results, hints, or mentor-only material to the learner.
 8. **Intentional defects.** Only deliberately introduce defective code/schema/configuration when it is the explicit subject of debugging, review, or refactoring (including diagnosis of a faulty baseline in those exercise modes); scope it to the intended evidence, provide reproducible symptoms/constraints, and keep unrelated parts sound. A normal design or choice question may compare hypothetical flawed alternatives or describe an existing failure in prose without teaching a defective baseline as a recommendation. A supplied incomplete coding skeleton may have a clearly marked TODO, not accidental defects. Do not identify the intended flaw or reveal the solution before an attempt. In real repository reviews report actual observed defects rather than manufacturing them.
 
+## Implementation-first review gate
+
+Apply the seven [implementation-first review rules](../SKILL.md#implementation-first-review-default-question-design) as part of the existing eight-rule gate (not an additional scoring dimension). A normal mixed-format question can be a simulated PR review, including a choice question, when explicitly framed as review; this is the review exception in rule 8, not permission to inject accidental defects. Use a coherent reviewable artifact with necessary contracts, configuration and relevant test evidence; make assumptions and omitted boundaries explicit. Do not present a deliberately defective implementation as endorsed production guidance.
+
+| Scope | Reviewable artifact |
+| --- | --- |
+| DB | SQL, DDL, migration/backfill, execution plan or lock trace, engine/version and workload |
+| Backend | Application/service, Repository/UoW, transaction/concurrency, DI and tests |
+| Frontend | Component, state/effects, UI lifecycle and contract tests |
+| API | Handler, DTO/contract, validation, status/replay behavior and consumer tests |
+| E2E | Coherent artifacts across service, persistence, API/UI, failure and recovery |
+| Infrastructure | Deployment/IaC/configuration, rollout/recovery and verification |
+| Architecture | ADR, dependency or runtime views, proposal and constraints |
+| Testing | Proposed test suite, fixtures, assertions, failure paths and coverage limits |
+
+- [ ] **Code-first Review:** artifact and relevant contracts are supplied; the task evaluates review decisions rather than boilerplate (unless explicitly requested).
+- [ ] **Requirement Traceability:** mandatory requirements, recommendations and non-goals distinguish blockers from preferences.
+- [ ] **Valid Implementation:** validate the whole scoped artifact, including approval/no-change when sufficient; targeted intentional faults are only in explicit review/diagnosis.
+- [ ] **Minimal Change:** counterfactual and equivalent alternatives checked; no invented defect or needless architecture.
+- [ ] **Repository Evidence:** inspected evidence or explicitly limited fallback; synthetic artifact and execution status clearly labeled.
+- [ ] **Solution Code:** a complete corrected scoped artifact and verification are prepared for feedback if warranted, never shown as the answer key before submission.
+- [ ] **Adaptive Complexity:** review complexity fits the existing selected level and format; no new dimension or requirement to type boilerplate.
+
 ## Layer-specific checks
 
 | Primary layer | Required checks where relevant |
