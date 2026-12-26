@@ -38,6 +38,15 @@ Apply the seven [implementation-first review rules](../SKILL.md#implementation-f
 - [ ] **Solution Code:** a complete corrected scoped artifact and verification are prepared for feedback if warranted, never shown as the answer key before submission.
 - [ ] **Adaptive Complexity:** review complexity fits the existing selected level and format; no new dimension or requirement to type boilerplate.
 
+## Structured review response check
+
+When the existing focused single-competency architecture-review slot uses [Review Decision + Reasoning Selection](../SKILL.md#review-decision--reasoning-selection), extend the current implementation-first checklist privately:
+
+- [ ] Both parts refer to the same complete artifact and requirements; the decision key follows from the baseline and counterfactual, not a stylistic preference.
+- [ ] Offer 6–10 separately testable reasoning statements, with at least one correct and one incorrect option. A correct reason is true, relevant and supports the expected review; avoid mixing a valid fact with an unqualified or unnecessary change. A Request Changes key identifies actual unmet mandatory requirements and a justified minimal correction where relevant; an Approve key explains why no required change is needed. Validate every reason using the same execution context, and vary the hidden number/position of valid reasons between questions.
+- [ ] The learner sees no required correct count, selection cap, preselection, answer key, hint or intermediate correctness. Accept any subset, including explicitly empty, and collect both parts before feedback or final scoring. A missing part is pending, not an incorrect submission.
+- [ ] Use the single existing competency and one attempt/transition/rotation slot. No changes to ordinary multiple-choice announced count, open review or other format scoring. All applicable Execution Context Completeness and Problem–Solution Alignment checks still pass.
+
 ## Execution Context Completeness Gate
 
 Mandatory within the existing Production-Grade Quality Gate and [Problem–Solution Alignment Gate](problem-solution-alignment.md#execution-context-alignment). For every artifact, privately determine which execution facts affect the review decision, and publish those facts **in the question** before the learner answers. Use the smallest reviewable slice: concrete integration code/configuration when wiring or ordering determines behavior; a precise contract, sequence diagram or runtime/deployment view is enough when it establishes the same semantics. Do not require unrelated boilerplate, force DI on stacks without DI, or disclose the intended defect/key.
@@ -80,6 +89,7 @@ Apply only relevant checks; a neutral architectural question need not invent a t
 - [ ] Exactly one defensible key for single choice; exact stated number of correct choices for multiple choice; plausible but distinguishable distractors under the stated assumptions. For open tasks, allow defensible alternatives and request evidence aligned with declared competency/rubric.
 - [ ] No misleading baseline, hidden necessary assumption, leaked key, grading anchors or hints; intentional defects follow rule 8 and are appropriate for the requested mode.
 - [ ] Problem–Solution Alignment Gate passed: actual baseline guarantees and failure trace established; necessity/sufficiency and no-change alternative checked; each option/rubric mapped to the stated requirements; responsibilities separated.
+- [ ] If using the structured review response, its private response checks passed; the decision and reason keys are consistent and the number of correct reasons is not disclosed.
 - [ ] Primary difficulty matches reconstructed valid adaptive state or a documented explicit learner override; displayed level and actual calibrated scope agree.
 - [ ] All applicable layer checks pass. If any item fails, revise and repeat; issue only after passing.
 
