@@ -52,6 +52,8 @@ Treat all seeds as starting points, never ready-to-issue questions. Apply the ma
 
 Turn any seed into one focused question on a single competency. Use four labeled options for single-choice; use 4–6 for multiple-choice and state the exact selection count. Create original plausible distractors tied to the facts and ensure a unique defensible key before showing the question. In a short essay, ask for one specific decision and supporting reasoning. Make the scenario materially different when revisiting a misconception; don't just shuffle choices. Do not expose the seed's suggested approach or answer prior to the attempt.
 
+Default adaptation of all seeds: provide a simulated AI-agent implementation or design artifact and ask the learner to review it against declared requirements, approve or request changes, and justify verification. Treat the table's write/implement suggestions as manual-coding variants only when explicitly requested or essential for a nontrivial algorithm; otherwise the coach supplies the scoped artifact. Retain the selected format and dimensions. Testing drills supply test code/assertions for review; architecture drills supply proposals or ADRs. After assessment provide a complete corrected scoped artifact if changes are needed.
+
 ## Case structure
 
 - Case ID, track, difficulty, timebox.
