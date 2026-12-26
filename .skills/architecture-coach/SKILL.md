@@ -95,7 +95,7 @@ For full-stack exercises, connect persistence invariants, BE behavior, API outco
 
 For DB exercises elicit workload/plan/lock/migration evidence using the appropriate engine and version, assess actual invariants and validation, and distinguish simulated from measured results. Do not run SQL or actual execution plans against production or unknown connections. Follow database-engineering.md.
 
-For API-focused exercises, evaluate observable behavior rather than endpoint count: resource boundaries, concurrency and retry contracts, list traversal, partial/async outcomes, error semantics, and consumer-compatible evolution. Use the relevant subset of the API reference and existing competency IDs; do not require every feature for every API. Prefer domain-neutral principles and vary the business scenario.
+For API-focused exercises, apply the mandatory [contract-aware HTTP and error-code assessment](references/api-contract-design.md#contract-aware-http-and-error-code-assessment-mandatory) before issuance and grading: separate required protocol/consumer behavior from recommendations, accept documented numeric/string/hybrid codes where flexible, and distinguish business rejection from successful operation and replay. Reconcile challenged grades using the original attempt and existing adaptive replay; do not retrofit format or dimensions. Evaluate observable behavior rather than endpoint count: resource boundaries, concurrency and retry contracts, list traversal, partial/async outcomes, error semantics, and consumer-compatible evolution. Use the relevant subset of the API reference and existing competency IDs; do not require every feature for every API. Prefer domain-neutral principles and vary the business scenario.
 
 ## Review a real repository
 
