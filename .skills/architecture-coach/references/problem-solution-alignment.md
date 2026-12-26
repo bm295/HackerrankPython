@@ -13,6 +13,12 @@ Mandatory for every Architecture Coach exercise, replacement and full-stack phas
 7. **Counterfactual Validation.** Remove the alleged required fix, leave everything else as specified, and replay the same normal/failure traces. If the requirement still holds, the fix is not necessary. Add the fix and test whether the failure truly disappears without violating another requirement. Validate each option independently (and required combinations for multiple choice); distinguish sufficient from necessary and reject ambiguous keys.
 8. **Responsibility Separation.** Identify who owns invariants, atomicity, side effects, domain decisions, conflict mapping, UI presentation and operational recovery. Do not substitute exception handling, HTTP error mapping, logging, client validation or monitoring for actual correctness guarantees; conversely do not demand persistence changes just to improve API or UI behavior.
 
+## Execution context alignment
+
+Apply the [Execution Context Completeness Gate](production-grade-question-design.md#execution-context-completeness-gate) within baseline correctness, problem existence, implicit behavior, counterfactual validation and responsibility separation. Derive the effective baseline from the supplied caller, call sequence, lifecycle, DI scope, transaction boundary, integration code and failure flow when relevant, not isolated method bodies. Map each requirement to a reachable runtime trace from the entry point through the observable outcome; distinguish independent scheduling from synchronous calls. Verify scope, commit visibility, acknowledgement and recovery at their actual boundaries.
+
+For each decision-critical omitted fact, test at least two plausible alternatives privately. If the same shown code could pass or fail depending on that fact, the question is not ready: expose the relevant neutral wiring/contract or narrow the requirement, then revalidate the key. Do not infer a missing implementation from an omitted excerpt or assume an unshown caller, transaction, retry, lifetime or ordering. Compare the baseline and candidate change under the same explicitly declared execution context. Include a valid no-change control when appropriate. If discovered after issuance and it undermines assessment, VOID with state restoration; if the existing question already establishes the semantics, neutral clarification is allowed without changing independence or the key. Never introduce a new decision-critical assumption retroactively to justify a grade.
+
 ## Private Counterfactual Validation worksheet
 
 Fill this for the actual drafted exercise; do not publish it or the source/key before the answer.
@@ -21,6 +27,7 @@ Fill this for the actual drafted exercise; do not publish it or the source/key b
 |---|---|
 | Explicit requirement | Actor, condition, expected observable result, relevant constraints; distinguish must-have from optional |
 | Baseline | Exact relevant code/config/schema/contracts and implicit defaults, versions/assumptions, actual guarantees and scope |
+| Execution context | Visible applicable caller, call sequence, lifecycle, DI scope, transaction boundary, integration code and failure flow; irrelevant dimensions scoped; alternative hidden contexts cannot change the key |
 | Concrete trace | Initial state → action/interleaving/failure → final state and observation; identify which requirement fails, or record PASS |
 | Proposed change | Mechanism, layer/responsibility, prerequisites, evidence; map to the exact failing requirement |
 | Without change | Repeat trace with candidate removed; does the requirement still hold? |
@@ -122,3 +129,59 @@ public sealed class NotificationService(IChannelRegistry registry)
 ```
 
 The registry is an existing abstraction that resolves channel registrations, not a mandatory new pattern. In this fixture the sender exposes synchronous validation and asynchronous send, the policy accepts a cancellation-aware callback, and each DI registration pairs one sender with that channel's configured retry policy. The faulty variant has the same registry, validation, interfaces, and behavior except for the shared policy invocation. Assert the review decisions against these two variants, not the presence of a pattern name.
+
+
+## Execution context regression: AC-20261226-010 (mentor only)
+
+Synthetic reconstruction of the SD3 IoT/C# outbox review at difficulty 4/10, not a learner record or live question. Preserve the selected format, layer, domain and adaptive metadata. The original two-method excerpt showed `DeviceService.RegisterAsync` writing a device and outbox record in one `SaveChangesAsync`, and `OutboxWorker.ProcessAsync` selecting pending rows, publishing with a message ID, then setting `ProcessedAt` and saving. The learner needed to know how the two methods were invoked and in what order.
+
+- **Reject question design:** isolated method bodies with insufficient caller, invocation ordering, lifetime and failure semantics to establish the required delivery behavior. Do not assume one calls the other, a poller exists, or a context is safely scoped. An answer depending on such omitted facts is not a valid key. If issued and underdetermined, VOID rather than penalize the learner.
+- **Accept question design:** present both methods, their minimal integration wiring below (or a semantically equivalent explicit sequence/contract), the requirements and assumptions. Ask for approval/request changes with evidence, without identifying the intended defect. Scope: registered device and event persist atomically (R1); committed events are eventually delivered at least once after recoverable failures (R2), with stable ID and idempotent downstream effect. No exactly-once broker delivery, immediate notification, multi-worker coordination or request idempotency requirement in this fixture.
+
+Illustrative mentor-only integration excerpt (method bodies described above; entities, provider, publisher implementation and HTTP error mapping supplied by contract, not compiled):
+
+```csharp
+// In app startup (relational provider configured, tracked queries):
+builder.Services.AddDbContext<AppDbContext>(ConfigureDatabase);
+builder.Services.AddScoped<DeviceService>();
+builder.Services.AddScoped<OutboxWorker>();
+builder.Services.AddHostedService<OutboxPoller>();
+
+app.MapPost("/devices", async (RegisterDeviceRequest request,
+    DeviceService service, CancellationToken ct) =>
+{
+    await service.RegisterAsync(request, ct);
+    return Results.NoContent();
+});
+
+public sealed class OutboxPoller(IServiceScopeFactory scopeFactory)
+    : BackgroundService
+{
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(5));
+        while (await timer.WaitForNextTickAsync(stoppingToken))
+        {
+            await using var scope = scopeFactory.CreateAsyncScope();
+            var worker = scope.ServiceProvider.GetRequiredService<OutboxWorker>();
+            try
+            {
+                await worker.ProcessAsync(stoppingToken);
+            }
+            catch (TransientDispatchException)
+            {
+                // Retry pending records on a later tick, with a fresh scope.
+            }
+        }
+    }
+}
+```
+
+Contract for this synthetic slice: the endpoint awaits registration in a request scope; HTTP success follows the transactional save. The worker is triggered independently by the hosted poller, not called by the endpoint. The single poller awaits each batch and uses/disposes a fresh DI scope and DbContext each tick, not the request context. Assume read-committed visibility, EF relational automatic transactions enabled, tracked pending rows, bounded fair batches, stable persisted event ID, atomic registration write, durable broker acknowledgement before marking processed, and a consumer with durable atomic deduplication of the effect by event ID. Publish and processed-state save are not in the registration transaction. Publisher and transient DB failures surface as TransientDispatchException in this scoped example (except cancellation); assume eventual dependency recovery, restart after termination, and no permanent poison messages. Unhandled failures stop the loop and are recovered by the stated restart policy; cancellation stops it. The omitted publisher registration is compatible with the scoped worker and its contract. Do not imply the code alone enforces these external assumptions.
+
+Normal trace: endpoint → RegisterAsync → atomic device/outbox commit → HTTP success; a worker tick may begin before or after commit (even before HTTP success). A pre-commit poll cannot see the uncommitted row; a later poll retrieves it → durable publish acknowledgement → mark processed → worker save. There is no mandatory ordering between HTTP return and polling. Failure flow: registration failure rolls back both writes; publish failure before durable acknowledgement leaves the row pending; crash after acknowledgement but before processed-state commit leaves it pending and a later tick retries with the same event ID; the consumer suppresses duplicate effects. If the processed save succeeds, later polls skip that row.
+
+- **Approve control:** with the stated wiring, guarantees and assumptions, R1 and R2 pass; do not require another transaction, synchronous call from the endpoint, or exactly-once delivery. The worker's repeated publication is allowed by R2.
+- **Request changes control:** same scope and wiring, except the worker persists ProcessedAt before a confirmed durable publish. Crash between that commit and publication leaves a permanently skipped, undelivered event. Move the marker save after acknowledgement; do not change the already correct registration transaction. Show the complete corrected scoped worker and its wiring after grading; proposed integration checks should cover rollback, poll before/after commit, publish failure and crash after acknowledgement.
+- **Counterfactual:** same original method bodies but no scheduled caller or a one-shot cold-start worker that never polls again: committed events may never be delivered. Or a singleton captures a request-scoped context: lifetime assumption invalid. The omitted wiring can change the review decision. Once the context is explicit, changing only marker order distinguishes the valid and defective controls; removing extra synchronous invocation does not break R2.
+- **Adaptive regression:** a synthetic prior valid SD3 correct attempt on 2026-12-26 yields 4/10 and due 2027-01-02. A provisional incorrect AC-20261226-010 would reduce it to 3/10; replacing that same attempt with VOID and replaying restores 4/10, prior due date and evidence count. No rotation credit, new score, or history write; keep synthetic fixtures out of study history. An incidental clarification that does not change a defensible key is not automatically VOID.
