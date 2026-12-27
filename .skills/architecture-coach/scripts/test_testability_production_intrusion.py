@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import unittest
 
-from adaptive import COMPETENCY_IDS, grade_choice, replay, transition
+from adaptive import COMPETENCY_IDS, grade_choice, issue_guard, replay, transition
 
 
 INCIDENT = datetime(2026, 12, 1, tzinfo=timezone.utc)
@@ -136,6 +136,84 @@ class TestabilityRegressionTests(unittest.TestCase):
             for gate in ("EF Core Idiomatic Concurrency Gate", "Affected Rows Semantic Validation",
                          "Concurrency Token Ownership & Propagation Gate", "Execution Context Completeness Gate"):
                 self.assertIn(gate, content, (name, gate))
+
+
+class ArchitectureConventionRegressionTests(unittest.TestCase):
+    """Model decision context and replay only; not actual .NET DI execution."""
+
+    def test_direct_clock_allowed_for_representative_cases(self):
+        now = DEADLINE
+        expires = (now - timedelta(days=1), now + timedelta(days=1))
+        for drift in (-SECOND, timedelta(0), SECOND):
+            self.assertEqual(tuple(now + drift >= t for t in expires), (True, False))
+
+    def test_required_shared_clock_changes_observable_decision(self):
+        # The application contract explicitly chooses the registered UTC source.
+        system = FixedClock(DEADLINE + SECOND)
+        shared = FixedClock(DEADLINE - SECOND)
+        self.assertTrue(system.read() >= DEADLINE)
+        self.assertFalse(shared.read() >= DEADLINE)
+
+    def test_reuse_registered_clock_without_new_global_wrapper(self):
+        selected = FixedClock(DEADLINE - SECOND)
+        def factory(clock):  # composition supplies existing dependency
+            return lambda expires: clock.read() >= expires
+        service = factory(selected)
+        self.assertFalse(service(DEADLINE))
+        selected.advance(SECOND)
+        self.assertTrue(service(DEADLINE))
+
+    def test_original_options_have_no_universal_correct_key(self):
+        # Fixture: C meets stated broad tests when direct UTC is permitted.
+        # It cannot satisfy a mandatory existing clock contract; none of A/B/D
+        # offers scoped reuse (A's rationale is false, B bypasses, D migrates globally).
+        options = {
+            # (true rationale, no test-only path, scoped change, uses shared clock)
+            "A": (False, True, True, False),
+            "B": (True, False, True, False),
+            "C": (True, True, True, False),
+            "D": (True, True, False, False),
+            "E": (True, True, True, True),  # corrected variant only
+        }
+        def defensible_options(shared_clock_required, offered):
+            return {label for label in offered
+                    if all(options[label][:3])
+                    and (not shared_clock_required or options[label][3])}
+        self.assertEqual(defensible_options(False, "ABCD"), {"C"})
+        self.assertEqual(defensible_options(True, "ABCD"), set())
+        self.assertEqual(defensible_options(True, "ABCE"), {"E"})
+
+    def test_void_replays_prior_valid_020_and_does_not_count_021(self):
+        prior = dict(question_id="AC-20261227-020", attempt_id="1", status="independent",
+                     primary_id="LD4", dimensions={"LD4": "incorrect"}, date="2026-12-27")
+        issued = dict(question_id="AC-20261227-021", attempt_id="1", status="independent",
+                      primary_id="LD4", dimensions={"LD4": "incorrect"}, date="2026-12-27")
+        self.assertEqual(replay([prior, issued])["LD4"]["difficulty"], 1)
+        corrected = dict(issued, status="void", dimensions={})
+        restored = replay([prior, corrected])
+        self.assertEqual(restored, replay([prior]))
+        self.assertEqual((restored["LD4"]["difficulty"], restored["LD4"]["count"],
+                          restored["LD4"]["due_date"]), (2, 1, "2026-12-28"))
+        self.assertFalse(issue_guard(restored["LD4"]["difficulty"], 1)["allowed"])
+        self.assertTrue(issue_guard(restored["LD4"]["difficulty"], 2)["allowed"])
+        self.assertEqual(set(restored), set(COMPETENCY_IDS))
+        self.assertEqual(len(restored), 15)
+        self.assertTrue(all(restored[c]["count"] == 0 for c in restored if c != "LD4"))
+        later = dict(question_id="replacement", attempt_id="1", primary_id="LD4",
+                     status="independent", dimensions={"LD4": "correct"}, date="2026-12-28")
+        self.assertEqual(replay([prior, corrected, later])["LD4"]["difficulty"], 3)
+
+    def test_gate_integrated_without_replacing_original(self):
+        root = Path(__file__).resolve().parents[1]
+        for name in ("SKILL.md", "references/testability-practice.md",
+                     "references/production-grade-question-design.md",
+                     "references/problem-solution-alignment.md",
+                     "references/assessment.md", "references/repository-driven-practice.md"):
+            self.assertIn("Existing Architecture & DI Convention Check",
+                          (root / name).read_text(encoding="utf-8"), name)
+        aligned = (root / "references/problem-solution-alignment.md").read_text(encoding="utf-8")
+        self.assertIn("AC-20261227-021", aligned)
+        self.assertIn("AC-20261227-020", aligned)
 
 
 if __name__ == "__main__":
