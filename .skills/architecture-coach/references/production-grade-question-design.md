@@ -89,6 +89,7 @@ Apply only relevant checks; a neutral architectural question need not invent a t
 - [ ] Exactly one defensible key for single choice; exact stated number of correct choices for multiple choice; plausible but distinguishable distractors under the stated assumptions. For open tasks, allow defensible alternatives and request evidence aligned with declared competency/rubric.
 - [ ] No misleading baseline, hidden necessary assumption, leaked key, grading anchors or hints; intentional defects follow rule 8 and are appropriate for the requested mode.
 - [ ] Where applicable, [Affected Rows Semantic Validation](problem-solution-alignment.md#affected-rows-semantic-validation) passed: verified count semantics and all feasible zero-row causes, explicit outcome/observation contract, deletion and follow-up read race considered, and scenario-correct vs production-ready claims separated.
+- [ ] For EF Core concurrency, the [Idiomatic Concurrency Gate](modern-persistence-practice.md#ef-core-idiomatic-concurrency-gate) passed: real contract, existing architecture, native and guarded alternatives, justified escalation, no contrived locking requirement, and scoped assessment.
 - [ ] Problem–Solution Alignment Gate passed: actual baseline guarantees and failure trace established; necessity/sufficiency and no-change alternative checked; each option/rubric mapped to the stated requirements; responsibilities separated.
 - [ ] If using the structured review response, its private response checks passed; the decision and reason keys are consistent and the number of correct reasons is not disclosed.
 - [ ] Primary difficulty matches reconstructed valid adaptive state or a documented explicit learner override; displayed level and actual calibrated scope agree.
@@ -143,6 +144,8 @@ Do not reproduce these examples mechanically or leak their corrections into a li
 ## Contextual .NET persistence quality check
 
 For relevant EF Core persistence scenarios, apply [modern-persistence-practice.md](modern-persistence-practice.md) within this gate: specify business preconditions, authoritative concurrency mechanism, affected-row contract, transaction ownership, bypass/retry semantics and test evidence as needed by the selected difficulty. Do not require unnecessary abstraction, raw SQL, a stored procedure or an extra token where the baseline already meets the invariant; do not equate mocked/sequential testing with provider concurrency proof. This does not change the existing eight rules, question style, rotation or adaptive scoring.
+
+The [EF Core Idiomatic Concurrency Gate](modern-persistence-practice.md#ef-core-idiomatic-concurrency-gate) is mandatory for applicable concurrency exercises: record the independently motivated business contract, compare native ORM/hook/UoW and guarded writes before escalating to provider-specific locking, and reject artificial classification requirements designed to force a particular answer. Use the AC-20261227-008 regression in the alignment reference; retain the original grade.
 
 ## Contextual API contract grading check
 
