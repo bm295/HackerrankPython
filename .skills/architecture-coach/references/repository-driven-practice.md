@@ -68,3 +68,7 @@ For an applicable selected EF Core DB/BE/API persistence exercise, use [modern-p
 ## Testability and time-dependent behavior evidence
 
 Use [Testability & Production Code Intrusion Gate](testability-practice.md) for testing/refactoring and nondeterministic dependencies. Inspect production behavior, actual tests/fixtures and existing seams at current verified refs; distinguish broad representative tests from exact-boundary/virtual-time tests. Compare sufficient no-change against justified refactoring and verify production DI/caller compatibility. Do not convert evidence of one repository's existing clock convention into an industry-wide requirement. State when tests were read but not executed; preserve existing provenance fallback, adaptive scope and rotation.
+
+### DI and architectural consistency research
+
+For [Existing Architecture & DI Convention Check](testability-practice.md#existing-architecture--di-convention-check), inspect composition root/registrations or convention-based discovery, actual DI consumer and test substitution, neighboring code and documented project rules where accessible. Distinguish application-specific obligations from general DI availability, native dependency existence or framework-local examples. Record current pinned paths, scope and limitations, including actual UTC/lifetime semantics, and compare a direct clock, existing compatible abstraction and local new seam under identical requirements. Do not infer prevalence from isolated examples.
