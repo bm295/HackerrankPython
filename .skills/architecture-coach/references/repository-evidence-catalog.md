@@ -61,3 +61,7 @@ Select the competency/domain/layer first and then find suitable maintained proje
 ## Modern .NET persistence survey
 
 See [modern-persistence-practice.md](modern-persistence-practice.md#repository-survey--inspected-2026-12-25-vietnam-date) for pinned fintech, inventory, e-commerce and EF Core framework implementation/test evidence, including direct conditional ExecuteUpdateAsync, Repository/Unit of Work, optimistic concurrency and stored procedure mapping. Distinguish application evidence from framework tests, mocked/sequential tests from real-provider concurrency, and sample projects from production systems.
+
+## Testability and production intrusion survey
+
+See [the testability evidence anchors](testability-practice.md#mentor-only-net-evidence--inspected-2026-12-27-vietnam-date) for pinned current-branch examples from ABP, nopCommerce, Orchard Core, ASP.NET Core and eShop, plus the official FakeTimeProvider guide. These distinguish direct timestamps, representative real-clock tests, existing clocks and deterministic native seams. Test assertions inspected but not executed; not a prevalence survey. Re-check the relevant source for each new exercise.
