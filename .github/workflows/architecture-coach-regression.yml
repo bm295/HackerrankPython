@@ -1,0 +1,32 @@
+name: Architecture Coach regression
+on:
+  pull_request:
+    paths:
+      - '.skills/architecture-coach/**'
+      - '.github/workflows/architecture-coach-regression.yml'
+  push:
+    branches: [master]
+    paths:
+      - '.skills/architecture-coach/**'
+      - '.github/workflows/architecture-coach-regression.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: .skills/architecture-coach
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Adaptive and rotation self-tests
+        run: |
+          python3 scripts/adaptive.py --self-test
+          python3 scripts/domain_rotation.py --self-test
+          python3 scripts/stack_rotation.py --self-test
+          python3 scripts/db_rotation.py --self-test
+      - name: Persistence semantic regression fixtures
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
