@@ -64,3 +64,7 @@ When teaching optimistic retries, a fresh context or deliberate reload/merge of 
 ## Modern .NET persistence evidence
 
 For an applicable selected EF Core DB/BE/API persistence exercise, use [modern-persistence-practice.md](modern-persistence-practice.md) as the additional contextual research and quality gate. Inspect the actual repository/UoW call chain and provider-backed test scope; distinguish conditional LINQ updates, tracked optimism and stored procedures. Do not change the selected topic, format or difficulty for evidence convenience. Explicitly disclose survey scope and test execution limits in feedback.
+
+## Testability and time-dependent behavior evidence
+
+Use [Testability & Production Code Intrusion Gate](testability-practice.md) for testing/refactoring and nondeterministic dependencies. Inspect production behavior, actual tests/fixtures and existing seams at current verified refs; distinguish broad representative tests from exact-boundary/virtual-time tests. Compare sufficient no-change against justified refactoring and verify production DI/caller compatibility. Do not convert evidence of one repository's existing clock convention into an industry-wide requirement. State when tests were read but not executed; preserve existing provenance fallback, adaptive scope and rotation.
