@@ -234,6 +234,32 @@ class AlignmentRegressionTests(unittest.TestCase):
                          {"difficulty": 3, "count": 2, "last_result": "correct",
                           "last_date": "2026-12-27", "due_date": "2027-01-03"})
 
+    def test_pending_batch_replay_is_stable_after_sync(self):
+        saved = self.row("synthetic-saved", "incorrect")
+        pending1 = {**self.row("synthetic-pending-1"), "date": "2026-12-26"}
+        pending2 = {**self.row("synthetic-pending-2"), "date": "2026-12-27"}
+        before_sync = replay([saved, pending1, pending2])
+        self.assertEqual(before_sync["SD2"],
+                         {"difficulty": 4, "count": 3, "last_result": "correct",
+                          "last_date": "2026-12-27", "due_date": "2027-01-03"})
+        self.assertTrue(issue_guard(before_sync["SD2"]["difficulty"], 4)["allowed"])
+        # Fresh master already contains the first pending attempt; a stale local
+        # checkpoint may repeat it, but it must never advance the level twice.
+        self.assertEqual(replay([saved, pending1, pending1, pending2]), before_sync)
+        self.assertEqual(replay([saved, pending1, pending2, pending1, pending2]), before_sync)
+        self.assertEqual(len(before_sync), 15)
+
+    def test_pending_void_requires_reconciliation_before_replay(self):
+        saved = self.row("synthetic-saved", "incorrect")
+        original = self.row("synthetic-pending")
+        corrected = {**original, "status": "void"}
+        later = self.row("synthetic-later")
+        with self.assertRaises(ValueError):
+            replay([saved, original, corrected, later])
+        effective = replay([saved, corrected, later])
+        self.assertEqual((effective["SD2"]["difficulty"], effective["SD2"]["count"]), (3, 2))
+        self.assertEqual(replay([saved, corrected, later, corrected, later]), effective)
+
     def test_void_at_bounds_is_not_inverse_delta(self):
         for boundary, verdict in [(1, "incorrect"), (10, "correct")]:
             prior = self.row("prior", verdict, override=boundary)
