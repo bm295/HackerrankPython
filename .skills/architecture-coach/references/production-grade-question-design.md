@@ -38,14 +38,14 @@ Apply the seven [implementation-first review rules](../SKILL.md#implementation-f
 - [ ] **Solution Code:** a complete corrected scoped artifact and verification are prepared for feedback if warranted, never shown as the answer key before submission.
 - [ ] **Adaptive Complexity:** review complexity fits the existing selected level and format; no new dimension or requirement to type boilerplate.
 
-## Structured review response check
+## Historical structured review response check
 
-When the existing focused single-competency architecture-review slot uses [Review Decision + Reasoning Selection](../SKILL.md#review-decision--reasoning-selection), extend the current implementation-first checklist privately:
+When assessing a previously issued architecture review that uses [Review Decision + Reasoning Selection](../SKILL.md#review-decision--reasoning-selection), extend the current implementation-first checklist privately:
 
 - [ ] Both parts refer to the same complete artifact and requirements; the decision key follows from the baseline and counterfactual, not a stylistic preference.
 - [ ] Offer 6–10 separately testable reasoning statements, with at least one correct and one incorrect option. A correct reason is true, relevant and supports the expected review; avoid mixing a valid fact with an unqualified or unnecessary change. A Request Changes key identifies actual unmet mandatory requirements and a justified minimal correction where relevant; an Approve key explains why no required change is needed. Validate every reason using the same execution context, and vary the hidden number/position of valid reasons between questions.
 - [ ] The learner sees no required correct count, selection cap, preselection, answer key, hint or intermediate correctness. Accept any subset, including explicitly empty, and collect both parts before feedback or final scoring. A missing part is pending, not an incorrect submission.
-- [ ] Use the single existing competency and one attempt/transition/rotation slot. No changes to ordinary multiple-choice announced count, open review or other format scoring. All applicable Execution Context Completeness and Problem–Solution Alignment checks still pass.
+- [ ] Use the single existing competency and one attempt/transition/rotation slot. Use its original scoring. All applicable Execution Context Completeness and Problem–Solution Alignment checks still pass.
 
 ## Execution Context Completeness Gate
 
@@ -86,7 +86,7 @@ Apply only relevant checks; a neutral architectural question need not invent a t
 - [ ] Code/config/query/pseudocode is realistic and consistent with declared stack, relevant version and settings; no unrelated accidental defects; no unsupported claims about execution or performance.
 - [ ] Execution Context Completeness Gate passed: applicable caller, call sequence, lifecycle, DI scope, transaction boundary, integration code and failure flow are visible; no competing plausible hidden context changes the answer.
 - [ ] Walk through expected normal and adverse paths with concrete sample inputs; verify transaction/state transitions, results and failure behavior. For concurrency, check a feasible interleaving; for migration, check old/new compatibility if relevant.
-- [ ] Exactly one defensible key for single choice; exact stated number of correct choices for multiple choice; plausible but distinguishable distractors under the stated assumptions. For open tasks, allow defensible alternatives and request evidence aligned with declared competency/rubric.
+- [ ] Every newly issued question uses Multiple Choice and has a privately validated key with plausible but distinguishable distractors. The public stem, instructions, options and controls give no correct-answer count, target, cap, preselection or correctness hints. The submission accepts any explicitly finalized subset.
 - [ ] No misleading baseline, hidden necessary assumption, leaked key, grading anchors or hints; intentional defects follow rule 8 and are appropriate for the requested mode.
 - [ ] Where applicable, [Affected Rows Semantic Validation](problem-solution-alignment.md#affected-rows-semantic-validation) passed: verified count semantics and all feasible zero-row causes, explicit outcome/observation contract, deletion and follow-up read race considered, and scenario-correct vs production-ready claims separated.
 - [ ] For EF Core concurrency, the [Idiomatic Concurrency Gate](modern-persistence-practice.md#ef-core-idiomatic-concurrency-gate) passed: real contract, existing architecture, native and guarded alternatives, justified escalation, no contrived locking requirement, and scoped assessment.
