@@ -48,8 +48,9 @@ class ReviewDesignTests(unittest.TestCase):
 
     def test_review_is_presentation_not_new_scoring(self):
         adaptive = (ROOT / "references/adaptive-learning.md").read_text()
-        self.assertIn("Do not convert it into the architecture-review format", adaptive)
-        self.assertIn("Explicit manual coding requests remain valid", adaptive)
+        self.assertIn("All newly issued questions and replacements use Multiple Choice", adaptive)
+        self.assertIn("After adaptive selection", adaptive)
+        self.assertIn("no new method metadata, separate mastery score, format cycle, or competency", adaptive)
         assessment = (ROOT / "references/assessment.md").read_text()
         self.assertIn("Choice scoring remains unchanged", assessment)
         self.assertIn("No new review score", assessment)
@@ -235,8 +236,8 @@ class StructuredReviewTests(unittest.TestCase):
         fixture = (ROOT / "references/problem-solution-alignment.md").read_text().split(
             "## Structured review regression: AC-20261226-011")[1]
         for text, markers in (
-                (skill, ("6–10", "no selection limit", "pending", "without feedback")),
-                (gate, ("no required correct count", "selection cap", "Execution Context Completeness")),
+                (skill, ("Mandatory question format", "no selection quota", "only for a question previously issued in that format")),
+                (gate, ("Historical structured review response check", "6–10", "selection cap", "Execution Context Completeness")),
                 (assessment, ("25%", "75%", "exactly equals key", "retry")),
                 (adaptive, ("one logical attempt", "one transition", "no new rotation bucket")),
                 (fixture, ("Approve control", "Request changes control", "Counterfactual",
@@ -246,3 +247,4 @@ class StructuredReviewTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
