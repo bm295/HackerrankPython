@@ -65,3 +65,7 @@ See [modern-persistence-practice.md](modern-persistence-practice.md#repository-s
 ## Testability and production intrusion survey
 
 See [the testability evidence anchors](testability-practice.md#mentor-only-net-evidence--inspected-2026-12-27-vietnam-date) for pinned current-branch examples from ABP, nopCommerce, Orchard Core, ASP.NET Core and eShop, plus the official FakeTimeProvider guide. These distinguish direct timestamps, representative real-clock tests, existing clocks and deterministic native seams. Test assertions inspected but not executed; not a prevalence survey. Re-check the relevant source for each new exercise.
+
+## Exception handling placement survey
+
+See [pinned exception placement evidence](modern-persistence-practice.md#exception-placement-evidence--inspected-2026-12-29-vietnam-date): Jason Taylor CleanArchitecture, Ardalis CleanArchitecture/Specification, Microsoft eShop, ABP Framework and ASP.NET Core Identity. These source slices distinguish direct propagation, transaction rollback/rethrow, typed infrastructure translation and result mapping. They do not prove adoption rates, the entire pipeline of every repository, or actual duplicate-webhook semantics. No external tests executed; revalidate the applicable source/ref and test assertions before adapting.
