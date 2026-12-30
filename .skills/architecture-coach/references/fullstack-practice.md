@@ -37,7 +37,7 @@ These weights target sustained unrestricted **issued questions**, not a short se
 
 ## Language and technology rotation
 
-Use stable profile IDs below as coherent defaults, not mandatory dependencies. For language-specific exercises choose the actual primary assessed language, not all languages in the stack. SQL dialect differences must be specified; PostgreSQL SQL is not necessarily SQL Server T-SQL. TypeScript is not a framework. Node.js is a runtime; React is a UI library. Kubernetes is optional and only relevant when orchestration is justified.
+Use stable profile IDs below as coherent defaults, not mandatory dependencies. Resolve decision-critical versions through the [Technology Lifecycle Gate](technology-lifecycle.md) after selecting the existing language/stack pair. These IDs remain version-independent; keep the verified version tuple across a sustained sequence unless an explicit compatible modernization is agreed. For language-specific exercises choose the actual primary assessed language, not all languages in the stack. SQL dialect differences must be specified; PostgreSQL SQL is not necessarily SQL Server T-SQL. TypeScript is not a framework. Node.js is a runtime; React is a UI library. Kubernetes is optional and only relevant when orchestration is justified.
 
 | Stack ID | DB | Backend | Frontend | Infrastructure options |
 |---|---|---|---|---|

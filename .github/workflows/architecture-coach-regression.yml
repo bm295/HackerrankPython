@@ -28,5 +28,5 @@ jobs:
           python3 scripts/domain_rotation.py --self-test
           python3 scripts/stack_rotation.py --self-test
           python3 scripts/db_rotation.py --self-test
-      - name: Persistence semantic regression fixtures
+      - name: Semantic and lifecycle regression fixtures
         run: python3 -m unittest discover -s scripts -p 'test_*.py' -v

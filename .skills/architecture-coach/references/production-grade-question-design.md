@@ -80,6 +80,8 @@ Apply only relevant checks; a neutral architectural question need not invent a t
 
 ## Mandatory private pre-issue checklist
 
+- [ ] [Technology Lifecycle Gate (TLG-01–TLG-08)](technology-lifecycle.md) resolved after rotation and revalidated after repository evidence: current official support/GA and compatible relevant versions/patches established, actual repository ref/version distinguished from synthetic target, justified legacy or neutral/fallback scope disclosed, and no unnecessary version-specific change or historical/pending regrade.
+
 - [ ] Selected competency, difficulty, type, domain, layer and metadata are unchanged by the quality gate; scope fits the timebox.
 - [ ] Naming, types, units, entity grain, ownership and lifecycle are coherent and consistent across the entire artifact.
 - [ ] Schema/contracts express relevant invariants and constraints; dependencies or omissions are explicitly scoped; no contradictions between stated requirements and supplied examples.
