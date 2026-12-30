@@ -1,6 +1,6 @@
 # Checked repository evidence catalog
 
-Initial inspection: 2026-12-25 (Vietnam local date). These are pinned starting points, not a fixed question bank or a ranking of implementation quality. Revalidate relevant source, caller, tests, release and issue/PR status when generating a new question; do not confuse the snapshot with a released version. Tests below were inspected, not run. Ordinary behavior tests are not labeled bug-specific regression tests. The coach must adapt evidence to the selected domain/layer rather than defaulting to commerce.
+Initial inspection: 2026-12-25 (Vietnam local date). These are pinned starting points, not a fixed question bank or a ranking of implementation quality. Apply the [Technology Lifecycle Gate](technology-lifecycle.md) before adapting any catalog entry: pinned historical refs are not default current versions, and manifests, supported target versions and version-specific behavior must be revalidated; keep actual upstream version and synthetic baseline distinct. Revalidate relevant source, caller, tests, release and issue/PR status when generating a new question; do not confuse the snapshot with a released version. Tests below were inspected, not run. Ordinary behavior tests are not labeled bug-specific regression tests. The coach must adapt evidence to the selected domain/layer rather than defaulting to commerce.
 
 ## DB and backend: reservation, ORM and concurrency
 
