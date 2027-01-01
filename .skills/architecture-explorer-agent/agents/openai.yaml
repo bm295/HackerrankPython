@@ -1,4 +1,0 @@
-interface:
-  display_name: "Architecture Explorer Agent"
-  short_description: "Analyze and improve repo architecture"
-  default_prompt: "Use $architecture-explorer-agent to analyze the current repository or make a focused, test-protected architecture improvement."

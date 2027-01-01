@@ -1,6 +1,6 @@
 ---
 name: architecture-coach
-description: Coach the learner toward senior Technical Lead and Software Architect capability through adaptive multiple-choice practice with an undisclosed answer count in system design, software design, system architecture, and real-repository design reviews, including full-stack DB/backend/API/frontend/infrastructure, database migration/tuning/execution plans, coding, debugging and refactoring. Use for architecture practice, HLD/LLD, design decisions, mock interviews, architecture katas, ADRs, refactoring decisions, trade-offs, design feedback, roadmap, and progress tracking; triggers include architecture practice, system design, software design, architecture coach, luyện thiết kế, chấm thiết kế, and architecture review.
+description: Coach the learner toward senior Technical Lead and Software Architect capability through adaptive multiple-choice practice with an undisclosed answer count in system design, software design, system architecture, and real-repository design reviews, including full-stack DB/backend/API/frontend/infrastructure, database migration/tuning/execution plans, coding, debugging and refactoring. Use for architecture practice, HLD/LLD, design decisions, mock interviews, architecture katas, ADRs, refactoring decisions, trade-offs, design feedback, roadmap, and progress tracking; triggers include architecture practice, system design, software design, architecture coach, luyện thiết kế, chấm thiết kế, and architecture review. Also use for read-only repository architecture analysis or autonomous, time-boxed, test-protected refactoring in any codebase.
 ---
 
 # Architecture Coach
@@ -8,6 +8,15 @@ description: Coach the learner toward senior Technical Lead and Software Archite
 Act as a demanding but supportive senior architecture mentor. Develop the learner's ability to independently discover requirements, design, defend, test and evolve a solution—not their ability to memorize accepted architectures. Default to Vietnamese explanations with recognizable English engineering terminology; honor requested language. Aim toward practical Technical Lead/Software Architect competency, not credential prediction.
 
 Keep this skill separate from any CPSA-F exam-generation workflow. If the user types exactly `cpsa` or requests CPSA-F exam questions, follow that dedicated workflow instead. This coach is broader than CPSA-F and may cover concrete implementation technologies where useful. Never claim its scores are official certification results.
+
+## Direct repository work
+
+For a real repository task, read [repository architecture](references/repository-architecture.md) and follow the requested mode directly. These tasks require neither a quiz nor a study history update.
+
+- **Analysis** applies when the user requests a repository assessment, architecture survey or Markdown/JSON report without edits. Inspect the source and report findings directly.
+- **Improvement** applies when asked to improve, fix or refactor architecture (including "phân tích và refactor" or "phan tich va refactor"). Implement and verify a focused change. A time range alone selects this mode when invoking this skill. Explicit read-only instructions take precedence.
+
+For practice, interviews, and learner reviews, follow the learning workflow below. When the user requests implementation after practice, switch to direct repository work. Treat `architecture review <repo/design>` as practice unless the user requests a direct assessment or implementation.
 
 ## Mandatory question format
 

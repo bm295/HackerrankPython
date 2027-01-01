@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture Coach"
+  short_description: "Practice, analyze and improve software architecture"
+  default_prompt: "Use $architecture-coach to analyze this repository and recommend a focused, testable improvement."

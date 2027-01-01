@@ -7,7 +7,7 @@ description: Improve a repository toward market readiness by using evidence, doc
 
 Use this skill when the user wants Codex to work directly inside the current repository and improve its readiness for commercialization, support, reliability, and maintainability.
 
-This skill is for one focused improvement cycle in a specific repository. It is not for broad architecture surveys or open-ended refactors. If the request is really about large-scale architecture analysis, prefer `architecture-explorer-agent` instead.
+This skill is for one focused improvement cycle in a specific repository. It is not for broad architecture surveys or open-ended refactors. If the request is really about large-scale architecture analysis, prefer `architecture-coach` instead.
 
 ## Core Goal
 

@@ -1,30 +1,25 @@
----
-name: architecture-explorer-agent
-description: Analyze a repository or run one autonomous, test-protected architecture improvement workflow from a single Architecture Explorer Agent skill. Use for focused architecture analysis and refactors in any codebase.
----
+# Repository architecture
 
-# Architecture Explorer Agent
+Use the target path supplied by the user or the current workspace. Follow repository instructions and the requested scope. Inspect the working tree and preserve existing edits.
 
-Use this skill when the user invokes `Architecture Explorer Agent` for repository architecture work in any repository.
+## Read-only analysis
 
-This is the Codex skill for architecture analysis and focused architectural improvement.
+Inspect the repository using the discovery checklist below. Trace an entry point through modules, interfaces, data stores and external dependencies. Compare actual dependencies with documented rules and tests. Use the requested topic when supplied. Otherwise select a concern supported by the strongest evidence. For catalog selection use the topics below, for hybrid selection consider both those topics and patterns discovered in the code.
 
-If the user asks to improve, refactor, fix architecture, run for a time budget, or says "phan tich va refactor", perform the autonomous improvement workflow directly as Codex in the target repository.
+Use read-only source inspection. Avoid commands that generate files, modify state or contact external services. Report the target, inspected revision and scope, architecture and dependency direction. Rank findings by impact and likelihood. Cite files and lines, explain quality impact and trade-offs, and give a reproducible scenario, proposed improvements and verification steps. Distinguish confirmed findings from hypotheses and flag gaps. Return Markdown by default. For JSON return a valid object with `target`, `revision`, `scope`, `architecture`, `findings` and `limitations`. Include `topic`, `evidence`, `impact`, `recommendation` and `verification` for each finding. Write a report file only when requested.
 
 ## Autonomous Improvement Mode
 
-Use this mode when the user asks Codex to work directly inside an existing repository, identify an architectural weakness from source evidence, protect behavior with tests, make a small refactoring, verify it, and optionally repeat if time allows.
-
-The user may provide only a time range, for example `5-10 minutes`, plus optional constraints. In that case:
+Apply these defaults even when the user supplies only a time range and optional constraints:
 
 - infer the target repository from the current workspace unless the user gives a path;
-- treat the time range as a hard budget;
-- select exactly one architecture topic automatically from source evidence;
+- when given a time range, track elapsed time from the start of discovery. Continue until the minimum while meaningful safe work remains. Reserve time for verification and reporting and stop before the maximum;
+- select one architecture topic per iteration from source evidence unless the user specifies one;
 - add characterization tests before changing production code;
 - refactor only code covered by those tests or by equivalent existing tests;
 - run relevant tests after refactoring and repair regressions before continuing;
 - add post-refactoring tests where they protect the improved boundary or behavior;
-- for `5-10 minutes`, perform at most one focused iteration;
+- for `5-10 minutes`, perform at most one focused iteration. For `10-20 minutes`, consider a second only after a clean first iteration;
 - if the budget is too small for a safe production refactor, spend the run on characterization or conformance tests and report why production code was not changed.
 
 Optional user conditions override these defaults when safe, such as preferred folders, areas to avoid, no new dependencies, public API restrictions, validation commands, or maximum iterations.
@@ -41,6 +36,7 @@ Optional user conditions override these defaults when safe, such as preferred fo
 - Do not introduce abstractions without repository evidence.
 - Do not weaken or delete tests to make the run green.
 - Do not make broad rewrites during short budgets.
+- Respect existing conventions, avoid unrelated stack changes and leave generated files alone unless the project maintains them directly. Avoid destructive version-control operations and redact secrets.
 
 ## Autonomous Workflow
 
@@ -119,7 +115,7 @@ Favor evidence such as:
 - repeated conditional logic that suggests a real boundary;
 - unstable dependencies or informal conventions that can easily regress.
 
-For each candidate, ask whether the benefit is worth the added abstraction or complexity, and whether behavior can be protected with automated tests.
+Check for temporal coupling, interfaces exposing implementation details and changes scattered across unrelated files. Identify which future change the structure makes difficult. For each candidate, ask whether the benefit is worth the added abstraction or complexity, and whether behavior can be protected with automated tests.
 
 ### 4. State the architectural hypothesis
 
@@ -138,7 +134,9 @@ Before changing targeted production behavior, add or strengthen tests around the
 
 Prefer observable behavior over implementation details. Cover normal behavior, boundary cases, error paths, important branches, and interactions across the boundary being changed where relevant.
 
-Run the relevant tests and confirm they pass against the pre-refactoring implementation, except for clearly identified baseline failures. A test created after the production change does not satisfy this pre-refactor gate.
+Run the relevant tests and confirm they pass against the pre-refactoring implementation, except for clearly identified baseline failures. If the targeted behavior lacks passing coverage, stop at characterization. A test created after the production change does not satisfy this pre-refactor gate.
+
+If the design blocks characterization, use the smallest test seam needed to observe the current behavior. Verify the baseline before the architectural change.
 
 #### Scenario-based fault injection (when selected)
 
@@ -168,6 +166,7 @@ Good refactorings include:
 - introducing an adapter;
 - isolating external communication;
 - encapsulating global or shared mutable state;
+- centralizing a genuine cross-cutting concern or removing temporal coupling;
 - enforcing an existing architectural rule.
 
 Preserve observable behavior unless fixing a clearly demonstrated bug. Avoid unrelated formatting changes, unnecessary dependency upgrades, and public API changes unless architecturally justified.
@@ -195,23 +194,9 @@ At least one post-refactor test is required when the new boundary or extracted b
 
 Only consider an iteration successful when the improvement is concrete enough to justify its cost. Start another iteration only if the remaining time can fit discovery, tests, refactor, and verification.
 
+Each iteration must address a substantially different architectural concern. Inspect another area and record the impact on dependencies, quality and tests before continuing.
+
 Near the end of the budget, finish the current safe change, verify it, document findings, and avoid starting new risky work.
-
-## Invocation Defaults
-
-If the user says:
-
-```text
-Use the architecture-explorer-agent skill to analyze and refactor this repository for 5-10 minutes.
-```
-
-Interpret it as:
-
-- run Autonomous Improvement Mode;
-- minimum 5 minutes and maximum 10 minutes;
-- maximum 1 focused iteration unless there is clearly enough time for more;
-- discover the architecture topic automatically;
-- add characterization tests, refactor, verify, then add post-refactor tests.
 
 ## Final Report
 
@@ -227,6 +212,7 @@ For autonomous improvement, finish with a concise report containing:
 - when scenario-based fault injection is selected, the injected failure, expected outcome, observed before/after behavior, and evidence of improved resilience or isolation;
 - files changed;
 - known failures or unverified areas;
+- rejected topics and reasons;
 - recommended next topics.
 
 If any required gate cannot be completed within the budget, do not claim a completed refactor. Report `Refactor not completed`, identify the missing gate, and include only verified work.
