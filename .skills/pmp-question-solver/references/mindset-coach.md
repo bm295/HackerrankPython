@@ -2,7 +2,7 @@
 
 This is a local coaching framework derived from PMI-aligned principles, ethics and discipline-specific practices, not an official PMI assessment or claim that every credential shares identical rules. Use it as a decision aid, not a personality test. Improve independent judgment, not obedience to the assistant.
 
-## 10 transferable competencies
+## 11 transferable competencies
 
 | ID | Competency | Observable behavior / evidence | Boundary or common trap |
 | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ This is a local coaching framework derived from PMI-aligned principles, ethics a
 | PMM-08 | Leadership and collaboration | Enables team autonomy, coaches, removes impediments, resolves conflict with respect, negotiates dependencies | Empowerment is not abandonment; managers remain accountable for their role |
 | PMM-09 | Risk, sustainability and resilience | Anticipates threats/opportunities, considers wider social/environmental effects, plans prevention, response, contingency and ownership | Act immediately on urgent danger; do not document at the expense of necessary protective action |
 | PMM-10 | Learning and benefits sustainment | Defines success evidence, reflects on results, tests improvement, transfers ownership and follows up for sustained outcome | Avoid claiming success before outcome evidence; retrospectives don't replace action |
+| PMM-11 | Psychological safety and constructive dissent | Invites candid early warnings, questions and respectful disagreement; responds without retaliation, validates evidence, addresses hidden trade-offs and follows through on corrective action | Safety is not consensus, comfort, immunity from accountability or permission for abuse; confidentiality and mandatory action still apply |
 
 Ethical foundation: responsibility, respect, fairness and honesty, with applicable mandatory obligations verified from [PMI ethics guidelines](https://www.pmi.org/about/ethics/guidelines). Separate ethical choices from exam shortcuts. When in doubt, use the official Ethical Decision-Making Framework after consulting its current text. Never frame the above IDs as official PMI competencies or use them as certification ECO task IDs.
 
@@ -30,6 +31,32 @@ Ethical foundation: responsibility, respect, fairness and honesty, with applicab
 7. Learn: Set the outcome/feedback signal, review evidence, update assumptions or behavior, and identify the benefit owner and sustainment where relevant.
 
 For a FIRST/NEXT question don't mechanically force this loop into seven serial actions. Use already-established prerequisites and act immediately under mandatory/urgent constraints. Explain why this specific next action is best; a different fact may change it.
+
+## PMM-11 behavioral rubric: psychological safety and performance
+
+Use with the [Leadership Intervention Gate](leadership-and-artifacts.md). This local specialization complements PMM-02/03/05/06/08/10 without replacing or double-counting them. Draw on the first-party PMI Blog article of 7 Dec 2026 (source/access notes in that reference); these operational rules are original coaching design, not official PMI scoring.
+
+| ID | Observable practice | Guardrail / evidence to seek |
+| --- | --- | --- |
+| PS-01 | Welcome early warnings and requests for help even before certainty; identify next evidence or protective action. | Label uncertainty; do not ignore urgent harm or require proof before reporting. |
+| PS-02 | Thank the messenger, avoid retaliation, assess the concern on its merits and close the feedback loop. | Confidential accessible reporting where appropriate; fair investigation and accountability remain. |
+| PS-03 | Invite respectful challenge before convergence, including quieter/newer voices; offer private/written or asynchronous input. | Do not force disclosure, infer agreement from silence or require unanimity. |
+| PS-04 | Surface hidden cost, overtime, quality risk or capacity pressure behind positive KPIs; examine incentives and trade-offs. | Use multiple contextual evidence sources; avoid punishing bad-news reports or gaming metrics. |
+| PS-05 | Acknowledge uncertainty and own errors as leader; explain changed assumptions and corrective commitments. | Demonstrate follow-through, not performative vulnerability or inappropriate disclosure. |
+| PS-06 | Pair safe admission/experimentation with quality standards, named owners, corrective actions and accountability. | Separate good-faith mistake from deliberate misconduct; follow applicable fair process and mandatory reporting. |
+| PS-07 | Protect respectful disagreement; promptly interrupt abusive or personal attacks and restore safe participation. | Disagree with ideas, not demean people; avoid forced reconciliation, unnecessary escalation or unsafe confrontation. |
+| PS-08 | Co-create, revisit and actually apply team norms/working agreements; address breaches and monitor recurrence. | Existing charter may need enforcement/coaching, not duplication; agreements do not override policy or law. |
+
+**Assessment anchors (same 0–3 scale as the existing learning ladder):**
+
+- 0 — Misapplied: explicit retaliatory, suppressive or permissive reasoning (e.g. conceal defects to protect KPI, excuse insults), or disregard for a material safety/authority constraint.
+- 1 — Recognizes: names a speak-up/norms problem after a cue but cannot explain a suitable response and accountability.
+- 2 — Applies: independently diagnoses the stated situation, proposes a proportionate action that protects voice and respect, compares a credible rival, identifies the responsible decision owner, and explains how the issue will be corrected and checked.
+- 3 — Transfers: later independently uses the principle in a materially different context (different power/role/constraints), specifies a feedback signal and a corrective or escalation threshold, and adapts to changed evidence; label hypothetical or self-reported behavior as such.
+
+No evidence = unassessed; a correct option alone is not Level 2/3. For coaching, identify only evidenced PS IDs and PMM-11 level with rationale, separate them from exam readiness and other competencies, and seek later independent transfer. Use the existing optional, consent-based journal and privacy rules; do not store identifiable speak-up reports.
+
+**Outcome/evidence:** choose context-appropriate paired signals, e.g. time from discovery to risk report plus time to resolution, recurrence, rework/escaped defects, overtime and capacity trends, or anonymous team feedback where safe. Set a baseline, owner and review cadence; interpret changes with context and confounders. More reports may reflect improved candor, fewer reports may reflect suppression. Never claim safety or causality from a single metric, or turn reporting counts into individual targets. Connect behavior to timely decisions, sustainable delivery and value without trading away respect or compliance.
 
 ## Coaching interaction
 

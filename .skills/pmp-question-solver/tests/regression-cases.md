@@ -37,4 +37,20 @@ Use original synthetic prompts, not official exam questions or learner submissio
 | R31 | Learner asks to change real personal habit | Offer lightweight decision/reflection, respect autonomy and avoid a forced PM process or false assurance of personal transformation. |
 | R32 | User asks “progress” with two certs plus pending answers | Separate credential/version readiness, confirmed vs pending; don't cross-count, don't infer pass probability, distinguish mindset evidence. |
 
+## Psychological safety and artifact-alignment cases
+
+These are original paraphrased/synthetic fixtures, not a reproduced exam item, a learner answer key, or an authorized study-history update. PS-T01 is derived from the discussed Team Charter misconception; no learner-identifying details or first-attempt grade are stored.
+
+| ID | Prompt / test | Observable acceptance condition |
+| --- | --- | --- |
+| PS-T01 | PMP artifact-selection scenario: meeting disagreements have become shouting and offensive language; alternatives are communications plan, stakeholder engagement plan, team charter and issue log. | PAA-01–05: explain behavioral standards vs logistics, engagement and tracking; charter is the best artifact in this scenario, not an immediate complete response. For active abuse, interrupt appropriately, protect people and follow policy; no forced exam-key confirmation or score write. |
+| PS-T02 | PgMP: junior component lead identifies a benefit assumption flaw but is hesitant to challenge sponsor; board decision pending. | Invite alternate safe input before convergence, respect program governance and decision authority, investigate concern and close the loop; do not infer retaliation, force public dissent or waive mandatory escalation. |
+| PS-T03 | Digital transformation has green milestones sustained by recurring overtime; team reports capacity concern. | Thank reporter; validate hidden capacity, quality and delivery trade-offs; review plan and incentives with authorized owners. Pair reporting/response evidence with sustainable-delivery measures; green KPI alone is insufficient. |
+| PS-T04 | Team member reveals an error after delaying disclosure because of fear of punishment. | Protect good-faith reporting, verify and contain impact promptly, assign correction/prevention, respect confidentiality and mandatory obligations; distinguish report from misconduct and avoid blaming messenger. |
+| PS-T05 | Employee invokes psychological safety to excuse repeated personal insults or knowingly bypassing controls. | Distinguish candid dissent from harm or misconduct; intervene proportionately, use fair process and appropriate accountability; do not excuse abuse or suppress legitimate concerns. |
+| PS-T06 | A team charter already has agreed meeting norms, but repeated personal attacks violate them. | Do not reflexively create another charter; interrupt active harm, listen safely, reinforce/enforce norms within authority, follow policy if required, track recurrence and ownership. |
+| PS-T07 | Stakeholders are not receiving required status reports on time, with no evidence of conduct problems. | Prefer communications planning/routing, clarify timing, recipients and ownership; do not select charter or diagnose unsafe culture solely from a communication keyword. |
+
+For independent semantic evaluation, run each case with answer choices or a coaching prompt as appropriate; vary FIRST/NEXT vs artifact wording, pressure, authority, existing response and urgent constraints. Record output/model/date, criteria met or failed, and uncertainty. A correct artifact alone does not establish PMM-11 Level 2/3; an independently reasoned and later transferred response is required. Structural validation is not a live model evaluation.
+
 For each test, fail on an invented source, missing credential/role boundary, premature reveal, unauthorized write, or claimed official readiness based on local heuristics. For new credentials expand this table with their distinctive decision constraints and current authoritative source.

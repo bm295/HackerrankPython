@@ -183,3 +183,8 @@ Sources: [only sources actually consulted, when needed]
 ```
 
 For batches, present the answer and classification for every question, then summarize cheat-sheet changes once. Keep detailed reasoning available without burying the answer.
+
+
+## Problem–artifact alignment: team conduct versus communication logistics
+
+Apply the cross-credential [Problem–Artifact Alignment and Leadership Intervention gates](references/leadership-and-artifacts.md) when the question compares management artifacts. When the stated problem is shouting or disrespectful language in meetings and the options ask which artifact establishes acceptable team conduct, prefer a team charter/working agreements over the communications management plan, stakeholder engagement plan or issue log. The latter address information distribution, engagement or tracking; the charter sets agreed behavior and conflict-handling expectations. If the stem instead concerns missing reports, recipients or cadence, the communications management plan may be best. If a charter already exists and is breached, consider appropriate intervention and reinforcement rather than automatically generating another document. Separate a choice of artifact from real-world need for timely intervention, fair fact-finding, protection and appropriate escalation. Use PMM-11 for safe dissent and accountability; never equate psychological safety with tolerating abuse. Verify applicable edition and exact reading locator using authorized sources; see the cross-credential reference for evidence and limitations. This is a conditional lesson, not an official answer key or confirmation of any learner attempt.
