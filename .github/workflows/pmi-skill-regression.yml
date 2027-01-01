@@ -1,0 +1,24 @@
+name: PMI skill regression
+on:
+  pull_request:
+    paths:
+      - '.skills/pmp-question-solver/**'
+      - '.github/workflows/pmi-skill-regression.yml'
+  push:
+    branches: [master]
+    paths:
+      - '.skills/pmp-question-solver/**'
+      - '.github/workflows/pmi-skill-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  structural-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate skill structure, legacy snapshot and regression inventory
+        run: python3 .skills/pmp-question-solver/tests/validate_skill.py
