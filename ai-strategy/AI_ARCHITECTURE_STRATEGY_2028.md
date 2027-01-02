@@ -1,6 +1,6 @@
 # Chiến lược AI cá nhân đến 2028
 
-**Phiên bản 1.4.3 · Cập nhật 01/01/2027**
+**Phiên bản 1.4.4 · Cập nhật 02/01/2027**
 
 [Roadmap và danh sách công việc](TODO.md) · [Checklist 2027](TODO_2027.md)
 
@@ -174,6 +174,16 @@ Giả thuyết liên kết P28-01/02/04, PU-02/03: thực hành thay đổi mộ
 
 **Lộ trình:** bắt đầu 06/01/2027 từ T270106C/D và T270107–110: 06/01 học TP/TN/FP/FN trên trace development, 07/01 dùng Ollama tính precision/recall/F1/FPR, Python đối chiếu và fixture replay chỉ đọc cho mô hình AI, 08/01 kiểm tra ground truth độc lập và tỷ lệ cửa sổ đã chạy mô hình, 09/01 khóa thiết kế và scorecard development, 10/01 giữ T270105 theo quyết định ngày 01/01, dừng A/B và ghi N/A cho lượt mới; giữ tháng 3 (T270308/310/311/312/313) cho spaced repetition, transfer sang tình huống mới, ngưỡng và đánh giá nâng cao/rollback, shadow inference tháng 6 (T270620), audit độc lập tháng 12 (T271217). Thực hiện trong task hiện có và ngân sách 25/55/10 phút; ưu tiên milestone gameplay, thu nhỏ hoặc mô phỏng trên giấy nếu không đủ dữ liệu/giờ. Coding chỉ tại childhoodgame, không thêm hạ tầng, không gọi Codex CLI/API. Đo riêng năng lực người học tự xác định tiêu chí kiểm chứng, phân biệt FP/FN, phát hiện leakage và giải thích một ca không AI.
 
+#### Process-Level Evaluation & Harness Complexity Trade-off — mở rộng PA-07/08
+
+**Nguồn, phạm vi và giả thuyết.** S12 (Wang và cộng sự, *A Process-Level Evaluation of LLM Discovery Agents*, Microsoft Research, 12/2026) nghiên cứu các discovery agent lặp lại thao tác chỉnh mã và nhận đánh giá. Nghiên cứu dùng 6 mô hình, 24 nhiệm vụ, 4 cấu hình harness, 1.728 trajectory; đánh giá behavioral profile và intermediate milestone bên cạnh kết quả cuối. Kết quả được nhóm tác giả báo cáo: hiệu quả harness phụ thuộc bài toán, và hai agent có thể đạt điểm cuối tương tự qua các cách tìm kiếm rất khác nhau. Đây **không phải** bằng chứng hiệu quả trên Bát Giới, không phải thước đo tiến bộ trí tuệ người học và không yêu cầu tái hiện benchmark. Phần dưới là cách vận dụng quy mô nhỏ trên evidence sẵn có.
+
+- **Đánh giá quá trình, không thay thế outcome:** tách (1) kết quả cuối — boss HP, thắng/thua, pha cuối; (2) milestone tiến triển — lần vào pha, hạ chuột, thời gian vượt đoạn; (3) safety/regression — HP mất, chết, bị bắt, invariant; (4) hiệu quả tìm phương án — số candidate, lần sửa không cải thiện, hồi quy, hoàn nguyên, công review và thời gian/chi phí đã có. Chỉ số là nhóm riêng, không cộng thành một điểm tổng hoặc dùng tiến triển trung gian để tuyên bố chiến thắng. Ghi cỡ mẫu, thiếu dữ liệu và cửa sổ hợp lệ; `unknown`/`N/A` không được đổi thành 0 hay pass.
+- **Trace của quá trình cải tiến:** gắn mỗi candidate với baseline và hash/manifest, giả thuyết đã chốt, diff hoặc prompt, test/gate, quan sát development, quyết định giữ/bác bỏ/rollback và lý do. Khi có đủ evidence thì ghi milestone đầu tiên, plateau, số lần thử không cải thiện, regression/revert và số lần đổi hướng chiến lược; không suy diễn quan hệ nhân quả từ một gameplay run. Tách process của AI hỗ trợ phân tích (prompt/response, revision, review) với policy Rust và các khung lệnh bot trong game. Không thu thập thêm telemetry chỉ để làm đẹp scorecard.
+- **Ladder để so harness khi đủ điều kiện:** H0 = baseline prompt/workflow; H1 = H0 cộng phản hồi evaluator đã kiểm chứng; H2 = thêm lịch sử trajectory và cho phép chọn sửa nhỏ hay viết lại trong phạm vi đã duyệt; H3 = thêm bản tổng kết reflection theo chu kỳ. Đây là **các cấu hình vận dụng minh họa**, không yêu cầu dùng đủ bốn, không mặc định cấp cao tốt hơn. Chỉ kiểm tra H0/H1 hoặc H0/H2 ở task shadow hiện có nếu giữ được cùng model, input, evaluator, quyền, ngân sách; ghi riêng độ dài context, token/latency, lỗi mới và effort review. Không suy từ lợi ích trên một task sang mọi task; nếu tăng độ phức tạp nhưng không cải thiện evidence thì giữ baseline.
+- **Bằng chứng và gate:** đo contract correctness và chất lượng dẫn chứng trước khi đánh giá giải thích tự do; đáp án A/B/C đúng định dạng không chứng minh lời giải thích đúng. Với T270110J/K, tận dụng `phase_one`, `decision_case`, trace và phản hồi Ollama hiện có; phân biệt tiến bộ né đòn với tiến bộ hạ quái. Đối chiếu chỉ đọc; không thay prompt/script đang chạy, điều kiện 0,30 giây, evaluator, policy Rust, lịch A/B đã dừng hay G0–G4 vì S12. Candidate chỉ được chọn trên development, giữ holdout/G3 độc lập và người học quyết định thay đổi. Nếu thiếu evidence, báo không thể kết luận.
+- **Lộ trình không tăng tải:** T270110J ghi milestone/hiệu quả hành vi từ summary sẵn có, T270110K đánh giá chứng cứ và phản ví dụ trong lời giải thích; T270311 đánh giá regression/revert của candidate trong ca sẵn; T270615 thiết kế đối chứng harness đơn giản và có feedback/history; T270617 ghi quỹ đạo sửa cùng công review khi chạy shadow trong ngân sách; T271217 tự audit một chuỗi quyết định có bằng chứng không AI. Không tạo task ID, lượt gameplay, hạ tầng, giờ hay điểm học mới; giữ North Star, P28-01–04, 50/50, evidence 10–15%, lịch 52 tuần và mốc Bát Giới.
+
 #### Monitoring Assurance — kiểm chứng độ tin cậy của hệ thống giám sát (PA-07)
 
 **Nguồn, phạm vi và giới hạn.** S11 (METR; David Rein, Asa Cooper-Stickland và Hjalmar Wijk, 22/12/2026) đánh giá độc lập hệ thống kiểm soát và giám sát agent nội bộ của Anthropic trong giai đoạn 08/10–11/12/2026. Các thử nghiệm red-team chỉ ra cách vượt qua một số cơ chế chặn, lỗ hổng trong monitoring và escalation. Báo cáo không kiểm chứng khả năng agent tự thực hiện toàn bộ chuỗi phá hoại hoặc động cơ gây hại; đây không phải kết quả áp dụng cho Bát Giới. Các bước dưới đây là đề xuất thực hành quy mô nhỏ, không tái hiện cơ chế tấn công của nghiên cứu.
@@ -337,6 +347,8 @@ Các nguồn dưới đây là cơ sở cho các quyết định thiết kế v�
 
 | S11 | AI Safety; Monitoring Assurance | [David Rein, Asa Cooper-Stickland & Hjalmar Wijk (METR), Independent Assessment of Anthropic’s Agent Control and Monitoring Systems](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) | 22/12/2026 / 01/01/2027 | Báo cáo độc lập; đối chiếu [toàn văn](https://metr.org/anthropic-control-assessment-dec-2026.pdf) và executive summary. Khảo sát điểm mù của blocking/async monitoring và khả năng cảnh báo đến người review; không thử thành công toàn bộ chuỗi gây hại, không phải kết quả thực nghiệm Bát Giới. Tham chiếu PA-07 và mục 8.3. |
 
+| S12 | AI Agent Evaluation; AI Architecture & Engineering | [Haorui Wang, Yuanqi Du, Hao Cheng, Baolin Peng, Chao Zhang, Weizhu Chen & Yelong Shen, A Process-Level Evaluation of LLM Discovery Agents](https://www.microsoft.com/en-us/research/publication/a-process-level-evaluation-of-llm-discovery-agents/) | 12/2026 / 02/01/2027 | Microsoft Research, công bố tháng 12 không xác định ngày cụ thể; 6 model, 24 task, 4 harness và 1.728 trajectory. Dùng để tham khảo process-level metric, intermediate milestone và trade-off độ phức tạp harness trong PA-07/08 mục 8.3; không suy kết quả sang gameplay hoặc người học. |
+
 ### 18. Lịch sử cập nhật
 
 | Phiên bản | Ngày | Nguồn | Thay đổi |
@@ -351,6 +363,7 @@ Các nguồn dưới đây là cơ sở cho các quyết định thiết kế v�
 | 1.4.2 | 31/12/2026 | S10 | Mở rộng mục 8.3: Causal Evaluation & Experimental Design; kiểm soát biến nhiễu/thứ tự, đối chứng ghép cặp, hiệu ứng model/harness và tương tác 2×2 tùy chọn; tách kết quả detector offline khỏi tác động gameplay. Tích hợp T270109, T270110, T270620, không thêm task/ngày/giờ/hạ tầng hay thay đổi gate. |
 
 | 1.4.3 | 01/01/2027 | S11 | Mở rộng PA-07/mục 8.3 với Monitoring Assurance: trace coverage, evidence/evaluator integrity, alert routing, phân biệt pass/fail/unknown và human review. Tích hợp T270109/110/311; không thay DONE, task ID, giờ, G0–G4 hoặc mốc Bát Giới. |
+| 1.4.4 | 02/01/2027 | S12 | Bổ sung Process-Level Evaluation và Harness Complexity Trade-off; đánh giá trajectory, milestone, regression/revert và công review từ evidence cũ, tích hợp vào sáu task mở mà không thêm lượt, giờ hay hạ tầng; giữ DONE và gate cũ. |
 
 **Điều chỉnh thực thi 20/12/2026 (cùng revision 1.2.0 đang review):** giảm tải các task tháng 12 chưa hoàn thành; chuyển bounded repair, rollback, manifest và compatibility sang Q1/2027, pinning sang Q3; giữ nguyên evidence, mục tiêu và phụ thuộc cấp chiến lược. Bổ sung TODO cả năm 2027.
 
